@@ -50,23 +50,29 @@ Documentação completa: [README.md](README.md) → `docs/`.
 
 ## 5. Stack (resumo, detalhes em `docs/tecnico/01-arquitetura.md`)
 
-Flutter (stable) · Dart 3 · Riverpod (com codegen) · go_router · freezed + json_serializable · Drift (SQLite; WASM na Web) · flutter_secure_storage · pdf + printing · share_plus · file_picker · http (com streaming SSE).
+Flutter 3.50.2 (stable) · Dart 3.14.2 · `material_ui` (`package:material_ui/material_ui.dart` — `package:flutter/material.dart` foi deprecado nesta versão) · Riverpod (com codegen) · go_router · freezed + json_serializable · Drift (SQLite; WASM na Web) · flutter_secure_storage · pdf + printing · share_plus · file_picker · http (com streaming SSE).
 
 Novas dependências exigem justificativa no PR e verificação de suporte a **Android e Web**.
 
 ## 6. Comandos
 
-> Serão confirmados no marco M0 (o Flutter ainda não está instalado na máquina de desenvolvimento).
+> Confirmados no marco M0 com **Flutter 3.50.2** (Dart 3.14.2) e JDK 17.
 
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs   # codegen (freezed, riverpod, drift)
+flutter gen-l10n
+dart run build_runner build                                # codegen (freezed, riverpod, drift)
+dart format --output=none --set-exit-if-changed lib test packages tool
 flutter analyze                                            # deve passar sem warnings
 flutter test                                               # app
+(cd packages/content_model && dart test)                   # modelos
 (cd packages/dnd_rules && dart test)                       # motor de regras
+(cd packages/brom_ai && dart test)                         # mestre IA
 dart run tool/content_pipeline/bin/build.dart              # regenera assets/content/srd-5.1
-flutter run -d chrome        # Web
-flutter run -d <android-id>  # Android
+flutter build web --release                                # build Web + WASM
+flutter build apk --debug                                  # build Android
+flutter run -d chrome                                      # Web
+flutter run -d <android-id>                                # Android
 ```
 
 ## 7. Definição de pronto (DoD)

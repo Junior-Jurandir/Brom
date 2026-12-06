@@ -1,0 +1,59 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Brom",
+  "appSubtitle": "Companheiro de D&D 5e (SRD 5.1) e Mestre IA",
+
+  "navHome": "Início",
+  "navCharacters": "Personagens",
+  "navCompendium": "Compêndio",
+  "navCampaigns": "Campanhas",
+  "navBrom": "Brom",
+
+  "homeGreetingTitle": "Bem-vindo à lareira, viajante",
+  "homeGreetingBody": "O Brom está sendo preparado para a sua mesa com as regras do SRD 5.1 em português.",
+  "homeActiveSourcesCardTitle": "Fontes de conteúdo",
+  "homeActiveSourcesSummary": "SRD 5.1 ativo (base padrão)",
+  "homeOpenSources": "Gerenciar fontes",
+  "homeOpenSettings": "Configurações",
+  "homeOpenAbout": "Sobre e licenças",
+
+  "sourcesTitle": "Fontes de conteúdo",
+  "sourcesBuiltInLabel": "Embutida",
+  "sourcesSrdDescription": "System Reference Document 5.1 (D&D 5e 2014) em pt-BR sob licença CC-BY-4.0.",
+  "sourcesImportHint": "No marco M1 você poderá importar pacotes adicionais (.brompack.json) e gerenciar o Meu Conteúdo.",
+
+  "charactersTitle": "Personagens",
+  "charactersEmptyTitle": "Nenhum personagem ainda",
+  "charactersEmptyBody": "O construtor guiado de fichas (SRD 5.1) chegará no marco M2.",
+
+  "compendiumTitle": "Compêndio",
+  "compendiumTabSpells": "Magias",
+  "compendiumTabItems": "Itens",
+  "compendiumSpellsEmptyBody": "As 319 magias do SRD 5.1 em pt-BR e a criação de magias personalizadas entram no marco M1.",
+  "compendiumItemsEmptyBody": "O catálogo de armas, armaduras e itens mágicos em pt-BR entra no marco M1.",
+
+  "campaignsTitle": "Campanhas",
+  "campaignsEmptyTitle": "Nenhuma campanha registrada",
+  "campaignsEmptyBody": "O registro de campanhas, diário de sessões e vínculo de fichas entra no marco M5.",
+
+  "bromTitle": "Brom · Mestre IA",
+  "bromQuote": "\"Puxe uma cadeira, viajante. A lareira ainda tem brasas, e eu ainda tenho histórias.\"",
+  "bromSetupHint": "As sessões solo com o Brom e a configuração de chaves (Groq, Hugging Face e Anthropic) entram no marco M6.",
+
+  "settingsTitle": "Configurações",
+  "settingsThemeSection": "Aparência",
+  "settingsThemeLight": "Claro (Pergaminho)",
+  "settingsThemeDark": "Escuro (Noite)",
+  "settingsThemeSystem": "Seguir sistema",
+  "settingsUnitsSection": "Unidades de medida",
+  "settingsUnitsMetric": "Métrico (1,5 m / 0,5 kg)",
+  "settingsUnitsImperial": "Imperial (5 ft / 1 lb)",
+  "settingsAboutTile": "Sobre o Brom e licenças",
+
+  "aboutTitle": "Sobre o Brom",
+  "aboutVersionLabel": "Versão 0.1.0 (Fundação M0)",
+  "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
+  "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
+  "aboutTranslationTitle": "Tradução pt-BR",
+  "aboutTranslationBody": "Traduções baseadas no módulo decito/dnd5e-pt-br (decito, java3040, MagelaCE), usadas com permissão."
+}

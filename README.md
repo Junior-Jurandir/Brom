@@ -37,7 +37,7 @@ O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; 
 
 ## 🚦 Status
 
-**Fase atual:** planejamento e documentação (pré-M0). Ver [Roadmap](docs/produto/04-roadmap.md).
+**Fase atual:** M0 (Fundação) concluído — próximo marco: **M1 (Conteúdo e Compêndio)**. Ver [Roadmap](docs/produto/04-roadmap.md).
 
 ## ⚖️ Licença e atribuição
 

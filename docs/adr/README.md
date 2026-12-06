@@ -18,6 +18,7 @@ Este diretório registra as decisões técnicas e de produto importantes do proj
 | [0004](0004-motor-de-regras-em-pacote-dart-puro.md) | Motor de regras determinístico em pacote Dart puro e persistência de escolhas | Aceita | 2026-12-05 |
 | [0005](0005-brom-persona-e-arquitetura-com-ferramentas.md) | Persona do Brom e princípio "a IA narra; o app decide" | Aceita | 2026-12-05 |
 | [0006](0006-exportacao-pdf-layout-proprio.md) | Exportação de ficha em PDF com layout próprio de 3 páginas | Aceita | 2026-12-05 |
+| [0007](0007-spikes-m0-web-cors-drift-pdf.md) | Resultados dos spikes do M0 (Web CORS, Secure Storage, Drift WASM e PDF) | Aceita | 2026-12-06 |
 
 ---
 

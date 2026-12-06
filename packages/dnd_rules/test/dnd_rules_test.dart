@@ -15,6 +15,15 @@ void main() {
       expect(abilityModifier(15), 2);
       expect(abilityModifier(20), 5);
       expect(abilityModifier(24), 7);
+
+      const expectedTable = [
+        -5, -4, -4, -3, -3, -2, -2, -1, -1, 0, // 1..10
+        0, 1, 1, 2, 2, 3, 3, 4, 4, 5, // 11..20
+        5, 6, 6, 7, 7, 8, 8, 9, 9, 10, // 21..30
+      ];
+      for (var score = 1; score <= 30; score++) {
+        expect(abilityModifier(score), expectedTable[score - 1]);
+      }
     });
 
     test('proficiencyBonus matches SRD 5.1 levels 1..20', () {

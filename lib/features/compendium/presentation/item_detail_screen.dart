@@ -1,12 +1,15 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/core/widgets/simple_markdown_view.dart';
 import 'package:brom/core/widgets/source_badge.dart';
+import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:content_model/content_model.dart';
+import 'package:dnd_rules/dnd_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.itemId});
@@ -290,6 +293,12 @@ class ItemDetailScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 24),
+              FilledButton.tonalIcon(
+                onPressed: () => _openAddToInventorySheet(context, ref, item),
+                icon: const Icon(Icons.backpack_outlined),
+                label: Text(l10n.compendiumAddToInventoryCta),
+              ),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () async {
                   final copy = await repo.duplicateItemAsCustom(item);
@@ -336,6 +345,114 @@ class ItemDetailScreen extends ConsumerWidget {
       await ref.read(contentRepositoryProvider).deleteCustomItem(item.id);
       if (context.mounted) context.pop();
     }
+  }
+
+  Future<void> _openAddToInventorySheet(
+    BuildContext context,
+    WidgetRef ref,
+    ItemEntry item,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final chars = ref.read(charactersProvider).value ?? const [];
+    final content = ref.read(activeContentIndexProvider).value;
+    if (chars.isEmpty || content == null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.compendiumNoCharactersHint)),
+        );
+      }
+      return;
+    }
+
+    var qty = 1;
+    final noteCtrl = TextEditingController();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (modalContext) => StatefulBuilder(
+        builder: (context, setModalState) => SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              4,
+              16,
+              20 + MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.compendiumAddToInventoryCta,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text('${l10n.sheetAmountPrompt}: '),
+                    IconButton(
+                      onPressed: qty > 1
+                          ? () => setModalState(() => qty--)
+                          : null,
+                      icon: const Icon(Icons.remove),
+                    ),
+                    Text('$qty'),
+                    IconButton(
+                      onPressed: () => setModalState(() => qty++),
+                      icon: const Icon(Icons.add),
+                    ),
+                  ],
+                ),
+                TextField(
+                  controller: noteCtrl,
+                  decoration: InputDecoration(
+                    hintText: l10n.sheetItemNotesHint,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final summary in chars)
+                  ListTile(
+                    title: Text(summary.name),
+                    subtitle: Text(summary.summary),
+                    trailing: const Icon(Icons.add_circle_outline),
+                    onTap: () async {
+                      final charRepo = ref.read(characterRepositoryProvider);
+                      final doc = await charRepo.getById(summary.id);
+                      if (doc == null) return;
+                      final updated = addItemToInventory(
+                        doc,
+                        item.id,
+                        entryId: const Uuid().v4(),
+                        qty: qty,
+                        notes: noteCtrl.text,
+                        now: DateTime.now(),
+                      );
+                      await charRepo.save(
+                        updated,
+                        summary: buildCharacterSummary(updated, content),
+                      );
+                      if (modalContext.mounted) {
+                        Navigator.of(modalContext).pop();
+                      }
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              l10n.compendiumAddedItemSnackbar(doc.name),
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    noteCtrl.dispose();
   }
 }
 

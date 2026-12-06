@@ -668,7 +668,7 @@ abstract class AppLocalizations {
   /// No description provided for @builderAbilitiesHelpTooltip.
   ///
   /// In pt, this message translates to:
-  /// **'Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.'**
+  /// **'Compra de Pontos dá 27 pontos (valores 8 a 15, regra oficial 5e). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado. Com Modo Livre ativado, o modo Manual permite definir valores base até 20.'**
   String get builderAbilitiesHelpTooltip;
 
   /// No description provided for @builderMethodPointBuy.
@@ -688,6 +688,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Rolar 4d6'**
   String get builderMethodRolled;
+
+  /// No description provided for @builderMethodManual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manual'**
+  String get builderMethodManual;
+
+  /// No description provided for @builderPointBuyOfficialHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelo SRD 5.1, a compra vai de 8 a 15 antes dos bônus raciais. Ative o Modo Livre acima para definir valores manualmente até 20.'**
+  String get builderPointBuyOfficialHint;
+
+  /// No description provided for @builderManualModeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo Manual ativo: ajuste livremente cada atributo base entre 1 e 20.'**
+  String get builderManualModeHint;
 
   /// No description provided for @builderPointsRemaining.
   ///
@@ -1248,6 +1266,396 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Personagem não encontrado.'**
   String get sheetNotFound;
+
+  /// No description provided for @sheetTempHpAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'PV Temp'**
+  String get sheetTempHpAction;
+
+  /// No description provided for @sheetInspirationLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inspiração'**
+  String get sheetInspirationLabel;
+
+  /// No description provided for @sheetXpLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'XP: {xp} / {next}'**
+  String sheetXpLabel(int xp, String next);
+
+  /// No description provided for @sheetMilestoneLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Progressão por Marco'**
+  String get sheetMilestoneLabel;
+
+  /// No description provided for @sheetAddXpAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'+XP'**
+  String get sheetAddXpAction;
+
+  /// No description provided for @sheetProgressionToggleTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alternar XP / Marco'**
+  String get sheetProgressionToggleTooltip;
+
+  /// No description provided for @sheetLevelUpAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subir de nível'**
+  String get sheetLevelUpAction;
+
+  /// No description provided for @sheetUndoLevelAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer último nível'**
+  String get sheetUndoLevelAction;
+
+  /// No description provided for @sheetUndoLevelTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer último nível?'**
+  String get sheetUndoLevelTitle;
+
+  /// No description provided for @sheetUndoLevelBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Isso removerá o nível mais recente, suas melhorias e ajustes de PV.'**
+  String get sheetUndoLevelBody;
+
+  /// No description provided for @sheetDeathSavesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvaguardas contra Morte'**
+  String get sheetDeathSavesTitle;
+
+  /// No description provided for @sheetDeathSuccesses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sucessos'**
+  String get sheetDeathSuccesses;
+
+  /// No description provided for @sheetDeathFailures.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falhas'**
+  String get sheetDeathFailures;
+
+  /// No description provided for @sheetResourcesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recursos de classe e raça'**
+  String get sheetResourcesSection;
+
+  /// No description provided for @sheetConditionsSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Condições'**
+  String get sheetConditionsSection;
+
+  /// No description provided for @sheetExhaustionLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exaustão: Nível {level}'**
+  String sheetExhaustionLabel(int level);
+
+  /// No description provided for @sheetLinkSpellAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular magia'**
+  String get sheetLinkSpellAction;
+
+  /// No description provided for @sheetLinkSpellTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular magia ({className})'**
+  String sheetLinkSpellTitle(String className);
+
+  /// No description provided for @sheetPreparedCounter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparadas: {used}/{limit}'**
+  String sheetPreparedCounter(int used, int limit);
+
+  /// No description provided for @sheetSpellPreparedLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparada'**
+  String get sheetSpellPreparedLabel;
+
+  /// No description provided for @sheetSpellInSpellbookLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grimório'**
+  String get sheetSpellInSpellbookLabel;
+
+  /// No description provided for @sheetAddItemAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar item'**
+  String get sheetAddItemAction;
+
+  /// No description provided for @sheetAddItemTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar item ao inventário'**
+  String get sheetAddItemTitle;
+
+  /// No description provided for @sheetEditCurrencyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Moedas'**
+  String get sheetEditCurrencyTitle;
+
+  /// No description provided for @sheetConsolidateCoinsAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Consolidar moedas'**
+  String get sheetConsolidateCoinsAction;
+
+  /// No description provided for @sheetItemNotesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota do item (opcional)'**
+  String get sheetItemNotesHint;
+
+  /// No description provided for @sheetEditItemNoteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar nota do item'**
+  String get sheetEditItemNoteTitle;
+
+  /// No description provided for @sheetAttunementLimitSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite de 3 itens sintonizados atingido (remova um ou ative Modo Livre).'**
+  String get sheetAttunementLimitSnackbar;
+
+  /// No description provided for @sheetNotesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas'**
+  String get sheetNotesSection;
+
+  /// No description provided for @sheetNotesSavedSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas salvas.'**
+  String get sheetNotesSavedSnackbar;
+
+  /// No description provided for @sheetPortraitAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar retrato'**
+  String get sheetPortraitAction;
+
+  /// No description provided for @sheetPortraitClearAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover retrato'**
+  String get sheetPortraitClearAction;
+
+  /// No description provided for @diceRollerTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolador de dados'**
+  String get diceRollerTitle;
+
+  /// No description provided for @diceModeNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normal'**
+  String get diceModeNormal;
+
+  /// No description provided for @diceModeAdvantage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vantagem'**
+  String get diceModeAdvantage;
+
+  /// No description provided for @diceModeDisadvantage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desvantagem'**
+  String get diceModeDisadvantage;
+
+  /// No description provided for @diceRollAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar novamente'**
+  String get diceRollAgain;
+
+  /// No description provided for @diceRollDamage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar dano'**
+  String get diceRollDamage;
+
+  /// No description provided for @diceNaturalRoll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Natural'**
+  String get diceNaturalRoll;
+
+  /// No description provided for @diceCritLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'CRÍTICO!'**
+  String get diceCritLabel;
+
+  /// No description provided for @diceFumbleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'FALHA CRÍTICA'**
+  String get diceFumbleLabel;
+
+  /// No description provided for @diceTotalResult.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resultado: {total}'**
+  String diceTotalResult(int total);
+
+  /// No description provided for @diceViewBreakdown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver cálculo'**
+  String get diceViewBreakdown;
+
+  /// No description provided for @diceFreeRollButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar'**
+  String get diceFreeRollButton;
+
+  /// No description provided for @diceCountLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantidade'**
+  String get diceCountLabel;
+
+  /// No description provided for @diceModifierLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modificador'**
+  String get diceModifierLabel;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subir de nível ({from} → {to})'**
+  String levelUpTitle(int from, int to);
+
+  /// No description provided for @levelUpChooseClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha a classe para este nível'**
+  String get levelUpChooseClass;
+
+  /// No description provided for @levelUpClassLevelTag.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vai ao nível {level}'**
+  String levelUpClassLevelTag(int level);
+
+  /// No description provided for @levelUpMulticlassPrereqWarning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pré-requisito de multiclasse não atendido'**
+  String get levelUpMulticlassPrereqWarning;
+
+  /// No description provided for @levelUpHpTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos de Vida do nível'**
+  String get levelUpHpTitle;
+
+  /// No description provided for @levelUpHpAverageOption.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média (+{avg})'**
+  String levelUpHpAverageOption(int avg);
+
+  /// No description provided for @levelUpHpRollOption.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar d{die}'**
+  String levelUpHpRollOption(int die);
+
+  /// No description provided for @levelUpRollDieButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar'**
+  String get levelUpRollDieButton;
+
+  /// No description provided for @levelUpSubclassTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha sua Subclasse'**
+  String get levelUpSubclassTitle;
+
+  /// No description provided for @levelUpAsiTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aumento no Valor de Atributo (+2 pontos)'**
+  String get levelUpAsiTitle;
+
+  /// No description provided for @levelUpMulticlassSkillsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias de multiclasse ({chosen}/{max})'**
+  String levelUpMulticlassSkillsTitle(int chosen, int max);
+
+  /// No description provided for @levelUpUnlockedFeaturesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novas características desbloqueadas'**
+  String get levelUpUnlockedFeaturesTitle;
+
+  /// No description provided for @levelUpConfirmButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar Nível {level}'**
+  String levelUpConfirmButton(int level);
+
+  /// No description provided for @compendiumLinkSpellCta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular a um personagem'**
+  String get compendiumLinkSpellCta;
+
+  /// No description provided for @compendiumAddToInventoryCta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar ao inventário'**
+  String get compendiumAddToInventoryCta;
+
+  /// No description provided for @compendiumNoCharactersHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie um personagem primeiro para vincular.'**
+  String get compendiumNoCharactersHint;
+
+  /// No description provided for @compendiumLinkedSpellSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magia vinculada a {name}.'**
+  String compendiumLinkedSpellSnackbar(String name);
+
+  /// No description provided for @compendiumAddedItemSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Item adicionado ao inventário de {name}.'**
+  String compendiumAddedItemSnackbar(String name);
+
+  /// No description provided for @compendiumSpellNotEligibleTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restrição SRD 5.1'**
+  String get compendiumSpellNotEligibleTitle;
 
   /// No description provided for @compendiumTitle.
   ///
@@ -1870,7 +2278,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)'**
+  /// **'Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

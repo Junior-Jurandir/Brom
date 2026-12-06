@@ -338,7 +338,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get builderAbilitiesHelpTooltip =>
-      'Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.';
+      'Compra de Pontos dá 27 pontos (valores 8 a 15, regra oficial 5e). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado. Com Modo Livre ativado, o modo Manual permite definir valores base até 20.';
 
   @override
   String get builderMethodPointBuy => 'Compra (27 pts)';
@@ -348,6 +348,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get builderMethodRolled => 'Rolar 4d6';
+
+  @override
+  String get builderMethodManual => 'Manual';
+
+  @override
+  String get builderPointBuyOfficialHint =>
+      'Pelo SRD 5.1, a compra vai de 8 a 15 antes dos bônus raciais. Ative o Modo Livre acima para definir valores manualmente até 20.';
+
+  @override
+  String get builderManualModeHint =>
+      'Modo Manual ativo: ajuste livremente cada atributo base entre 1 e 20.';
 
   @override
   String builderPointsRemaining(int points) {
@@ -689,6 +700,232 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sheetNotFound => 'Personagem não encontrado.';
 
   @override
+  String get sheetTempHpAction => 'PV Temp';
+
+  @override
+  String get sheetInspirationLabel => 'Inspiração';
+
+  @override
+  String sheetXpLabel(int xp, String next) {
+    return 'XP: $xp / $next';
+  }
+
+  @override
+  String get sheetMilestoneLabel => 'Progressão por Marco';
+
+  @override
+  String get sheetAddXpAction => '+XP';
+
+  @override
+  String get sheetProgressionToggleTooltip => 'Alternar XP / Marco';
+
+  @override
+  String get sheetLevelUpAction => 'Subir de nível';
+
+  @override
+  String get sheetUndoLevelAction => 'Desfazer último nível';
+
+  @override
+  String get sheetUndoLevelTitle => 'Desfazer último nível?';
+
+  @override
+  String get sheetUndoLevelBody =>
+      'Isso removerá o nível mais recente, suas melhorias e ajustes de PV.';
+
+  @override
+  String get sheetDeathSavesTitle => 'Salvaguardas contra Morte';
+
+  @override
+  String get sheetDeathSuccesses => 'Sucessos';
+
+  @override
+  String get sheetDeathFailures => 'Falhas';
+
+  @override
+  String get sheetResourcesSection => 'Recursos de classe e raça';
+
+  @override
+  String get sheetConditionsSection => 'Condições';
+
+  @override
+  String sheetExhaustionLabel(int level) {
+    return 'Exaustão: Nível $level';
+  }
+
+  @override
+  String get sheetLinkSpellAction => 'Vincular magia';
+
+  @override
+  String sheetLinkSpellTitle(String className) {
+    return 'Vincular magia ($className)';
+  }
+
+  @override
+  String sheetPreparedCounter(int used, int limit) {
+    return 'Preparadas: $used/$limit';
+  }
+
+  @override
+  String get sheetSpellPreparedLabel => 'Preparada';
+
+  @override
+  String get sheetSpellInSpellbookLabel => 'Grimório';
+
+  @override
+  String get sheetAddItemAction => 'Adicionar item';
+
+  @override
+  String get sheetAddItemTitle => 'Adicionar item ao inventário';
+
+  @override
+  String get sheetEditCurrencyTitle => 'Moedas';
+
+  @override
+  String get sheetConsolidateCoinsAction => 'Consolidar moedas';
+
+  @override
+  String get sheetItemNotesHint => 'Nota do item (opcional)';
+
+  @override
+  String get sheetEditItemNoteTitle => 'Editar nota do item';
+
+  @override
+  String get sheetAttunementLimitSnackbar =>
+      'Limite de 3 itens sintonizados atingido (remova um ou ative Modo Livre).';
+
+  @override
+  String get sheetNotesSection => 'Notas';
+
+  @override
+  String get sheetNotesSavedSnackbar => 'Notas salvas.';
+
+  @override
+  String get sheetPortraitAction => 'Alterar retrato';
+
+  @override
+  String get sheetPortraitClearAction => 'Remover retrato';
+
+  @override
+  String get diceRollerTitle => 'Rolador de dados';
+
+  @override
+  String get diceModeNormal => 'Normal';
+
+  @override
+  String get diceModeAdvantage => 'Vantagem';
+
+  @override
+  String get diceModeDisadvantage => 'Desvantagem';
+
+  @override
+  String get diceRollAgain => 'Rolar novamente';
+
+  @override
+  String get diceRollDamage => 'Rolar dano';
+
+  @override
+  String get diceNaturalRoll => 'Natural';
+
+  @override
+  String get diceCritLabel => 'CRÍTICO!';
+
+  @override
+  String get diceFumbleLabel => 'FALHA CRÍTICA';
+
+  @override
+  String diceTotalResult(int total) {
+    return 'Resultado: $total';
+  }
+
+  @override
+  String get diceViewBreakdown => 'Ver cálculo';
+
+  @override
+  String get diceFreeRollButton => 'Rolar';
+
+  @override
+  String get diceCountLabel => 'Quantidade';
+
+  @override
+  String get diceModifierLabel => 'Modificador';
+
+  @override
+  String levelUpTitle(int from, int to) {
+    return 'Subir de nível ($from → $to)';
+  }
+
+  @override
+  String get levelUpChooseClass => 'Escolha a classe para este nível';
+
+  @override
+  String levelUpClassLevelTag(int level) {
+    return 'Vai ao nível $level';
+  }
+
+  @override
+  String get levelUpMulticlassPrereqWarning =>
+      'Pré-requisito de multiclasse não atendido';
+
+  @override
+  String get levelUpHpTitle => 'Pontos de Vida do nível';
+
+  @override
+  String levelUpHpAverageOption(int avg) {
+    return 'Média (+$avg)';
+  }
+
+  @override
+  String levelUpHpRollOption(int die) {
+    return 'Rolar d$die';
+  }
+
+  @override
+  String get levelUpRollDieButton => 'Rolar';
+
+  @override
+  String get levelUpSubclassTitle => 'Escolha sua Subclasse';
+
+  @override
+  String get levelUpAsiTitle => 'Aumento no Valor de Atributo (+2 pontos)';
+
+  @override
+  String levelUpMulticlassSkillsTitle(int chosen, int max) {
+    return 'Perícias de multiclasse ($chosen/$max)';
+  }
+
+  @override
+  String get levelUpUnlockedFeaturesTitle =>
+      'Novas características desbloqueadas';
+
+  @override
+  String levelUpConfirmButton(int level) {
+    return 'Confirmar Nível $level';
+  }
+
+  @override
+  String get compendiumLinkSpellCta => 'Vincular a um personagem';
+
+  @override
+  String get compendiumAddToInventoryCta => 'Adicionar ao inventário';
+
+  @override
+  String get compendiumNoCharactersHint =>
+      'Crie um personagem primeiro para vincular.';
+
+  @override
+  String compendiumLinkedSpellSnackbar(String name) {
+    return 'Magia vinculada a $name.';
+  }
+
+  @override
+  String compendiumAddedItemSnackbar(String name) {
+    return 'Item adicionado ao inventário de $name.';
+  }
+
+  @override
+  String get compendiumSpellNotEligibleTitle => 'Restrição SRD 5.1';
+
+  @override
   String get compendiumTitle => 'Compêndio';
 
   @override
@@ -1009,7 +1246,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutVersionLabel =>
-      'Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)';
+      'Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

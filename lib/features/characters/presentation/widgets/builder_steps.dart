@@ -327,6 +327,7 @@ class BuilderAbilitiesStep extends StatelessWidget {
   const BuilderAbilitiesStep({
     super.key,
     required this.method,
+    required this.freeMode,
     required this.baseAbilities,
     required this.finalAbilities,
     required this.race,
@@ -339,6 +340,7 @@ class BuilderAbilitiesStep extends StatelessWidget {
   });
 
   final AbilityGenerationMethod method;
+  final bool freeMode;
   final Map<Ability, int> baseAbilities;
   final Map<Ability, int> finalAbilities;
   final RaceEntry? race;
@@ -356,6 +358,8 @@ class BuilderAbilitiesStep extends StatelessWidget {
     final remaining = method == AbilityGenerationMethod.pointBuy
         ? pointBuyBudget - _safePointBuyCost(baseAbilities)
         : 0;
+    final minScore = method == AbilityGenerationMethod.manual ? 1 : 8;
+    final maxScore = method == AbilityGenerationMethod.manual ? 20 : 15;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -387,6 +391,14 @@ class BuilderAbilitiesStep extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  if (freeMode)
+                    ButtonSegment(
+                      value: AbilityGenerationMethod.manual,
+                      label: Text(
+                        l10n.builderMethodManual,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                 ],
                 selected: {method},
                 onSelectionChanged: (set) => onChangeMethod(set.first),
@@ -401,14 +413,33 @@ class BuilderAbilitiesStep extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        if (method == AbilityGenerationMethod.pointBuy)
+        if (method == AbilityGenerationMethod.pointBuy) ...[
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 6),
             child: Chip(
               label: Text(l10n.builderPointsRemaining(remaining)),
               backgroundColor: remaining < 0
                   ? colors.errorContainer
                   : colors.secondaryContainer,
+            ),
+          ),
+          if (!freeMode)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                l10n.builderPointBuyOfficialHint,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ),
+        ],
+        if (method == AbilityGenerationMethod.manual)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              l10n.builderManualModeHint,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.onSurfaceVariant),
             ),
           ),
         if (method == AbilityGenerationMethod.rolled)
@@ -429,10 +460,12 @@ class BuilderAbilitiesStep extends StatelessWidget {
             baseScore: baseAbilities[ability] ?? 10,
             finalScore: finalAbilities[ability] ?? 10,
             method: method,
+            minScore: minScore,
+            maxScore: maxScore,
             allBaseAbilities: baseAbilities,
             onStep: (delta) {
               final next = (baseAbilities[ability] ?? 8) + delta;
-              if (next >= 8 && next <= 15) {
+              if (next >= minScore && next <= maxScore) {
                 onSetBaseScore(ability, next);
               }
             },
@@ -478,6 +511,8 @@ class _AbilityRow extends StatelessWidget {
     required this.baseScore,
     required this.finalScore,
     required this.method,
+    required this.minScore,
+    required this.maxScore,
     required this.allBaseAbilities,
     required this.onStep,
     required this.onSwapWith,
@@ -487,6 +522,8 @@ class _AbilityRow extends StatelessWidget {
   final int baseScore;
   final int finalScore;
   final AbilityGenerationMethod method;
+  final int minScore;
+  final int maxScore;
   final Map<Ability, int> allBaseAbilities;
   final ValueChanged<int> onStep;
   final ValueChanged<Ability> onSwapWith;
@@ -521,9 +558,10 @@ class _AbilityRow extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            if (method == AbilityGenerationMethod.pointBuy) ...[
+            if (method == AbilityGenerationMethod.pointBuy ||
+                method == AbilityGenerationMethod.manual) ...[
               IconButton(
-                onPressed: baseScore > 8 ? () => onStep(-1) : null,
+                onPressed: baseScore > minScore ? () => onStep(-1) : null,
                 icon: const Icon(Icons.remove_circle_outline),
               ),
               SizedBox(
@@ -535,7 +573,7 @@ class _AbilityRow extends StatelessWidget {
                 ),
               ),
               IconButton(
-                onPressed: baseScore < 15 ? () => onStep(1) : null,
+                onPressed: baseScore < maxScore ? () => onStep(1) : null,
                 icon: const Icon(Icons.add_circle_outline),
               ),
             ] else ...[

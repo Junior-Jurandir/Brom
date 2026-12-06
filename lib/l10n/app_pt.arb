@@ -165,10 +165,13 @@
     }
   },
   "builderClassHelpTooltip": "Seu Dado de Vida define os Pontos de Vida no 1º nível (máximo do dado + mod. de CON). Algumas classes escolhem sua subclasse já no nível 1.",
-  "builderAbilitiesHelpTooltip": "Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.",
+  "builderAbilitiesHelpTooltip": "Compra de Pontos dá 27 pontos (valores 8 a 15, regra oficial 5e). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado. Com Modo Livre ativado, o modo Manual permite definir valores base até 20.",
   "builderMethodPointBuy": "Compra (27 pts)",
   "builderMethodStandardArray": "Conjunto Padrão",
   "builderMethodRolled": "Rolar 4d6",
+  "builderMethodManual": "Manual",
+  "builderPointBuyOfficialHint": "Pelo SRD 5.1, a compra vai de 8 a 15 antes dos bônus raciais. Ative o Modo Livre acima para definir valores manualmente até 20.",
+  "builderManualModeHint": "Modo Manual ativo: ajuste livremente cada atributo base entre 1 e 20.",
   "builderPointsRemaining": "Pontos restantes: {points}",
   "@builderPointsRemaining": {
     "placeholders": {
@@ -391,6 +394,144 @@
   "sheetProficienciesSection": "Proficiências",
   "sheetNotFound": "Personagem não encontrado.",
 
+  "sheetTempHpAction": "PV Temp",
+  "sheetInspirationLabel": "Inspiração",
+  "sheetXpLabel": "XP: {xp} / {next}",
+  "@sheetXpLabel": {
+    "placeholders": {
+      "xp": { "type": "int" },
+      "next": { "type": "String" }
+    }
+  },
+  "sheetMilestoneLabel": "Progressão por Marco",
+  "sheetAddXpAction": "+XP",
+  "sheetProgressionToggleTooltip": "Alternar XP / Marco",
+  "sheetLevelUpAction": "Subir de nível",
+  "sheetUndoLevelAction": "Desfazer último nível",
+  "sheetUndoLevelTitle": "Desfazer último nível?",
+  "sheetUndoLevelBody": "Isso removerá o nível mais recente, suas melhorias e ajustes de PV.",
+  "sheetDeathSavesTitle": "Salvaguardas contra Morte",
+  "sheetDeathSuccesses": "Sucessos",
+  "sheetDeathFailures": "Falhas",
+  "sheetResourcesSection": "Recursos de classe e raça",
+  "sheetConditionsSection": "Condições",
+  "sheetExhaustionLabel": "Exaustão: Nível {level}",
+  "@sheetExhaustionLabel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "sheetLinkSpellAction": "Vincular magia",
+  "sheetLinkSpellTitle": "Vincular magia ({className})",
+  "@sheetLinkSpellTitle": {
+    "placeholders": {
+      "className": { "type": "String" }
+    }
+  },
+  "sheetPreparedCounter": "Preparadas: {used}/{limit}",
+  "@sheetPreparedCounter": {
+    "placeholders": {
+      "used": { "type": "int" },
+      "limit": { "type": "int" }
+    }
+  },
+  "sheetSpellPreparedLabel": "Preparada",
+  "sheetSpellInSpellbookLabel": "Grimório",
+  "sheetAddItemAction": "Adicionar item",
+  "sheetAddItemTitle": "Adicionar item ao inventário",
+  "sheetEditCurrencyTitle": "Moedas",
+  "sheetConsolidateCoinsAction": "Consolidar moedas",
+  "sheetItemNotesHint": "Nota do item (opcional)",
+  "sheetEditItemNoteTitle": "Editar nota do item",
+  "sheetAttunementLimitSnackbar": "Limite de 3 itens sintonizados atingido (remova um ou ative Modo Livre).",
+  "sheetNotesSection": "Notas",
+  "sheetNotesSavedSnackbar": "Notas salvas.",
+  "sheetPortraitAction": "Alterar retrato",
+  "sheetPortraitClearAction": "Remover retrato",
+
+  "diceRollerTitle": "Rolador de dados",
+  "diceModeNormal": "Normal",
+  "diceModeAdvantage": "Vantagem",
+  "diceModeDisadvantage": "Desvantagem",
+  "diceRollAgain": "Rolar novamente",
+  "diceRollDamage": "Rolar dano",
+  "diceNaturalRoll": "Natural",
+  "diceCritLabel": "CRÍTICO!",
+  "diceFumbleLabel": "FALHA CRÍTICA",
+  "diceTotalResult": "Resultado: {total}",
+  "@diceTotalResult": {
+    "placeholders": {
+      "total": { "type": "int" }
+    }
+  },
+  "diceViewBreakdown": "Ver cálculo",
+  "diceFreeRollButton": "Rolar",
+  "diceCountLabel": "Quantidade",
+  "diceModifierLabel": "Modificador",
+
+  "levelUpTitle": "Subir de nível ({from} → {to})",
+  "@levelUpTitle": {
+    "placeholders": {
+      "from": { "type": "int" },
+      "to": { "type": "int" }
+    }
+  },
+  "levelUpChooseClass": "Escolha a classe para este nível",
+  "levelUpClassLevelTag": "Vai ao nível {level}",
+  "@levelUpClassLevelTag": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "levelUpMulticlassPrereqWarning": "Pré-requisito de multiclasse não atendido",
+  "levelUpHpTitle": "Pontos de Vida do nível",
+  "levelUpHpAverageOption": "Média (+{avg})",
+  "@levelUpHpAverageOption": {
+    "placeholders": {
+      "avg": { "type": "int" }
+    }
+  },
+  "levelUpHpRollOption": "Rolar d{die}",
+  "@levelUpHpRollOption": {
+    "placeholders": {
+      "die": { "type": "int" }
+    }
+  },
+  "levelUpRollDieButton": "Rolar",
+  "levelUpSubclassTitle": "Escolha sua Subclasse",
+  "levelUpAsiTitle": "Aumento no Valor de Atributo (+2 pontos)",
+  "levelUpMulticlassSkillsTitle": "Perícias de multiclasse ({chosen}/{max})",
+  "@levelUpMulticlassSkillsTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "levelUpUnlockedFeaturesTitle": "Novas características desbloqueadas",
+  "levelUpConfirmButton": "Confirmar Nível {level}",
+  "@levelUpConfirmButton": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+
+  "compendiumLinkSpellCta": "Vincular a um personagem",
+  "compendiumAddToInventoryCta": "Adicionar ao inventário",
+  "compendiumNoCharactersHint": "Crie um personagem primeiro para vincular.",
+  "compendiumLinkedSpellSnackbar": "Magia vinculada a {name}.",
+  "@compendiumLinkedSpellSnackbar": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "compendiumAddedItemSnackbar": "Item adicionado ao inventário de {name}.",
+  "@compendiumAddedItemSnackbar": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "compendiumSpellNotEligibleTitle": "Restrição SRD 5.1",
+
   "compendiumTitle": "Compêndio",
   "compendiumTabSpells": "Magias",
   "compendiumTabItems": "Itens",
@@ -517,7 +658,7 @@
   "settingsAboutTile": "Sobre o Brom e licenças",
 
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)",
+  "aboutVersionLabel": "Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

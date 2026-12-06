@@ -240,3 +240,32 @@ RuleIssue? canLearnSpell({
 
   return null;
 }
+
+/// Filters [content.spells] down to spells [doc] can legally learn or prepare
+/// for [forClass] (RF-MAG-020: enforces class list & isolated class circle).
+List<SpellEntry> eligibleSpellsForClass({
+  required CharacterDocument doc,
+  required ClassEntry forClass,
+  required ContentIndex content,
+  bool ignoreRules = false,
+}) {
+  final eligible = <SpellEntry>[];
+  for (final spell in content.spells.values) {
+    final issue = canLearnSpell(
+      doc: doc,
+      spell: spell,
+      forClass: forClass,
+      content: content,
+      ignoreRules: ignoreRules,
+    );
+    if (issue == null) {
+      eligible.add(spell);
+    }
+  }
+  eligible.sort((a, b) {
+    final lvl = a.level.compareTo(b.level);
+    if (lvl != 0) return lvl;
+    return a.name.resolve().text.compareTo(b.name.resolve().text);
+  });
+  return eligible;
+}

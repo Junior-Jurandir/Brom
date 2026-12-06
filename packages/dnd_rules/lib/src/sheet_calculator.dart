@@ -154,6 +154,16 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
       );
     }
   }
+  if (doc.abilityMethod == AbilityGenerationMethod.manual && !doc.freeMode) {
+    issues.add(
+      const RuleIssue(
+        code: 'manual_requires_free_mode',
+        severity: RuleSeverity.warning,
+        messagePtBr: 'O método Manual de atributos exige o Modo Livre ativado.',
+        stepHint: 'abilities',
+      ),
+    );
+  }
 
   final chosenRaceAbilityBonuses = _choiceValues(
     doc.choices,
@@ -1028,11 +1038,12 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
     );
   }
 
-  // Check for pending spells if the caster has cantrip/known slots open at lvl 1
+  // Check for pending spells if the caster has cantrip/known slots open
   for (final sc in spellcastingByClass.values) {
     final knownForClass = doc.spells.where((s) => s.classRef == sc.classId);
     var cantripCount = 0;
     var leveledCount = 0;
+    var preparedLeveledCount = 0;
     for (final s in knownForClass) {
       final entry = content.spellById(s.spellRef);
       if (entry == null) continue;
@@ -1040,6 +1051,7 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
         cantripCount++;
       } else if (!s.alwaysPrepared) {
         leveledCount++;
+        if (s.prepared) preparedLeveledCount++;
       }
     }
     if (cantripCount < sc.cantripsAllowed) {
@@ -1053,13 +1065,29 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
         ),
       );
     }
-    if (sc.spellsAllowed != null && leveledCount < sc.spellsAllowed!) {
+    if (sc.spellsAllowed != null &&
+        !sc.isSpellbook &&
+        leveledCount < sc.spellsAllowed!) {
       issues.add(
         RuleIssue(
           code: 'pending_spells_known',
           severity: RuleSeverity.warning,
           messagePtBr:
               'Escolha ${sc.spellsAllowed! - leveledCount} magia(s) conhecida(s) para ${sc.classNamePtBr}.',
+          stepHint: 'spells',
+        ),
+      );
+    }
+    if (!doc.freeMode &&
+        sc.preparedLimit != null &&
+        preparedLeveledCount > sc.preparedLimit!) {
+      issues.add(
+        RuleIssue(
+          code: 'too_many_prepared_spells',
+          severity: RuleSeverity.warning,
+          messagePtBr:
+              'Magias preparadas acima do limite para ${sc.classNamePtBr} '
+              '($preparedLeveledCount de ${sc.preparedLimit}).',
           stepHint: 'spells',
         ),
       );
@@ -1169,6 +1197,13 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
     );
   }
 
+  // 10. Trackable Class & Racial Resources (SRD 5.1)
+  final resources = _computeResources(
+    doc: doc,
+    classLevels: classLevels,
+    abilityModifiers: abilityModifiers,
+  );
+
   return ComputedSheet(
     totalLevel: totalLevel,
     proficiencyBonus: pb,
@@ -1201,6 +1236,7 @@ ComputedSheet computeSheet(CharacterDocument doc, ContentIndex content) {
     isEncumbered: isEncumbered,
     attunedCount: attunedCount,
     attunedLimit: attunedLimit,
+    resources: resources,
     issues: issues,
   );
 }
@@ -1332,4 +1368,195 @@ class _AcCandidate {
   final int baseTotal;
   final bool allowShield;
   final List<BreakdownPart> parts;
+}
+
+List<ComputedResource> _computeResources({
+  required CharacterDocument doc,
+  required Map<String, int> classLevels,
+  required Map<Ability, int> abilityModifiers,
+}) {
+  final out = <ComputedResource>[];
+
+  final barb = classLevels['srd-5.1:class:barbarian'] ?? 0;
+  if (barb > 0) {
+    final uses = barb >= 20
+        ? 99
+        : barb >= 17
+        ? 6
+        : barb >= 12
+        ? 5
+        : barb >= 6
+        ? 4
+        : barb >= 3
+        ? 3
+        : 2;
+    out.add(
+      ComputedResource(
+        id: 'rage',
+        namePtBr: 'Fúria',
+        maxUses: uses,
+        recoverOnShortRest: false,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final bard = classLevels['srd-5.1:class:bard'] ?? 0;
+  if (bard > 0) {
+    out.add(
+      ComputedResource(
+        id: 'bardic_inspiration',
+        namePtBr: 'Inspiração de Bardo',
+        maxUses: max(1, abilityModifiers[Ability.cha] ?? 0),
+        recoverOnShortRest: bard >= 5,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final cleric = classLevels['srd-5.1:class:cleric'] ?? 0;
+  if (cleric >= 2) {
+    out.add(
+      ComputedResource(
+        id: 'channel_divinity',
+        namePtBr: 'Canalizar Divindade',
+        maxUses: cleric >= 18
+            ? 3
+            : cleric >= 6
+            ? 2
+            : 1,
+        recoverOnShortRest: true,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final druid = classLevels['srd-5.1:class:druid'] ?? 0;
+  if (druid >= 2) {
+    out.add(
+      const ComputedResource(
+        id: 'wild_shape',
+        namePtBr: 'Forma Selvagem',
+        maxUses: 2,
+        recoverOnShortRest: true,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final fighter = classLevels['srd-5.1:class:fighter'] ?? 0;
+  if (fighter > 0) {
+    out.add(
+      const ComputedResource(
+        id: 'second_wind',
+        namePtBr: 'Retomar o Fôlego',
+        maxUses: 1,
+        recoverOnShortRest: true,
+        recoverOnLongRest: true,
+      ),
+    );
+    if (fighter >= 2) {
+      out.add(
+        ComputedResource(
+          id: 'action_surge',
+          namePtBr: 'Surto de Ação',
+          maxUses: fighter >= 17 ? 2 : 1,
+          recoverOnShortRest: true,
+          recoverOnLongRest: true,
+        ),
+      );
+    }
+    if (fighter >= 9) {
+      out.add(
+        ComputedResource(
+          id: 'indomitable',
+          namePtBr: 'Indomável',
+          maxUses: fighter >= 17
+              ? 3
+              : fighter >= 13
+              ? 2
+              : 1,
+          recoverOnShortRest: false,
+          recoverOnLongRest: true,
+        ),
+      );
+    }
+  }
+
+  final monk = classLevels['srd-5.1:class:monk'] ?? 0;
+  if (monk >= 2) {
+    out.add(
+      ComputedResource(
+        id: 'ki',
+        namePtBr: 'Pontos de Ki',
+        maxUses: monk,
+        recoverOnShortRest: true,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final paladin = classLevels['srd-5.1:class:paladin'] ?? 0;
+  if (paladin > 0) {
+    out.add(
+      ComputedResource(
+        id: 'lay_on_hands',
+        namePtBr: 'Cura pelas Mãos (PV)',
+        maxUses: paladin * 5,
+        recoverOnShortRest: false,
+        recoverOnLongRest: true,
+      ),
+    );
+    if (paladin >= 3) {
+      out.add(
+        const ComputedResource(
+          id: 'paladin_channel_divinity',
+          namePtBr: 'Canalizar Divindade (Paladino)',
+          maxUses: 1,
+          recoverOnShortRest: true,
+          recoverOnLongRest: true,
+        ),
+      );
+    }
+  }
+
+  final sorcerer = classLevels['srd-5.1:class:sorcerer'] ?? 0;
+  if (sorcerer >= 2) {
+    out.add(
+      ComputedResource(
+        id: 'sorcery_points',
+        namePtBr: 'Pontos de Feitiçaria',
+        maxUses: sorcerer,
+        recoverOnShortRest: false,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  final wizard = classLevels['srd-5.1:class:wizard'] ?? 0;
+  if (wizard > 0) {
+    out.add(
+      const ComputedResource(
+        id: 'arcane_recovery',
+        namePtBr: 'Recuperação Arcana',
+        maxUses: 1,
+        recoverOnShortRest: false,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  if (doc.raceRef == 'srd-5.1:race:dragonborn') {
+    out.add(
+      const ComputedResource(
+        id: 'breath_weapon',
+        namePtBr: 'Arma de Sopro',
+        maxUses: 1,
+        recoverOnShortRest: true,
+        recoverOnLongRest: true,
+      ),
+    );
+  }
+
+  return out;
 }

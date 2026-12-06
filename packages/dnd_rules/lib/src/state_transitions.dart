@@ -175,11 +175,19 @@ CharacterDocument shortRest(
       ? min(sheet.hpMax.total, doc.state.hpCurrent + healed)
       : doc.state.hpCurrent;
 
+  final updatedResources = Map<String, int>.from(doc.state.resourcesSpent);
+  for (final res in sheet.resources) {
+    if (res.recoverOnShortRest) {
+      updatedResources.remove(res.id);
+    }
+  }
+
   return doc.copyWith(
     state: doc.state.copyWith(
       hpCurrent: newHp,
       hitDiceSpent: spentMap,
       pactSlotsSpent: 0,
+      resourcesSpent: updatedResources,
     ),
     updatedAt: now,
   );
@@ -232,6 +240,277 @@ CharacterDocument longRest(
     ),
     updatedAt: now,
   );
+}
+
+/// Restores one spent spell slot of [circle] (or one Pact Magic slot).
+CharacterDocument restoreSpellSlot(
+  CharacterDocument doc,
+  int circle, {
+  bool isPact = false,
+  required DateTime now,
+}) {
+  if (isPact) {
+    if (doc.state.pactSlotsSpent <= 0) return doc;
+    return doc.copyWith(
+      state: doc.state.copyWith(pactSlotsSpent: doc.state.pactSlotsSpent - 1),
+      updatedAt: now,
+    );
+  }
+  final spent = doc.state.slotsSpent[circle] ?? 0;
+  if (spent <= 0) return doc;
+  final nextSlots = Map<int, int>.from(doc.state.slotsSpent)
+    ..[circle] = spent - 1;
+  return doc.copyWith(
+    state: doc.state.copyWith(slotsSpent: nextSlots),
+    updatedAt: now,
+  );
+}
+
+/// Spends [amount] uses of a tracked [resourceId] up to [maxUses].
+CharacterDocument spendResource(
+  CharacterDocument doc,
+  String resourceId,
+  int maxUses, {
+  int amount = 1,
+  required DateTime now,
+}) {
+  final spent = doc.state.resourcesSpent[resourceId] ?? 0;
+  final nextSpent = min(maxUses, spent + amount);
+  if (nextSpent == spent) return doc;
+  final nextMap = Map<String, int>.from(doc.state.resourcesSpent)
+    ..[resourceId] = nextSpent;
+  return doc.copyWith(
+    state: doc.state.copyWith(resourcesSpent: nextMap),
+    updatedAt: now,
+  );
+}
+
+/// Restores [amount] uses of a tracked [resourceId] down to 0 spent.
+CharacterDocument restoreResource(
+  CharacterDocument doc,
+  String resourceId, {
+  int amount = 1,
+  required DateTime now,
+}) {
+  final spent = doc.state.resourcesSpent[resourceId] ?? 0;
+  final nextSpent = max(0, spent - amount);
+  if (nextSpent == spent) return doc;
+  final nextMap = Map<String, int>.from(doc.state.resourcesSpent)
+    ..[resourceId] = nextSpent;
+  return doc.copyWith(
+    state: doc.state.copyWith(resourcesSpent: nextMap),
+    updatedAt: now,
+  );
+}
+
+/// Toggles an active [Condition] on [doc].
+CharacterDocument toggleCondition(
+  CharacterDocument doc,
+  Condition condition, {
+  required DateTime now,
+}) {
+  final list = List<Condition>.from(doc.state.conditions);
+  if (list.contains(condition)) {
+    list.remove(condition);
+  } else {
+    list.add(condition);
+  }
+  return doc.copyWith(
+    state: doc.state.copyWith(conditions: list),
+    updatedAt: now,
+  );
+}
+
+/// Sets exhaustion level clamped between `0` and `6` (SRD 5.1 Exhaustion).
+CharacterDocument setExhaustion(
+  CharacterDocument doc,
+  int level, {
+  required DateTime now,
+}) {
+  final clamped = level.clamp(0, 6);
+  return doc.copyWith(
+    state: doc.state.copyWith(exhaustion: clamped),
+    updatedAt: now,
+  );
+}
+
+/// Toggles Heroic Inspiration on [doc].
+CharacterDocument toggleInspiration(
+  CharacterDocument doc, {
+  required DateTime now,
+}) {
+  return doc.copyWith(
+    state: doc.state.copyWith(inspiration: !doc.state.inspiration),
+    updatedAt: now,
+  );
+}
+
+/// Updates death saving throw counters (`0..3`).
+CharacterDocument setDeathSaves(
+  CharacterDocument doc, {
+  int? successes,
+  int? failures,
+  required DateTime now,
+}) {
+  return doc.copyWith(
+    state: doc.state.copyWith(
+      deathSaveSuccesses: (successes ?? doc.state.deathSaveSuccesses).clamp(
+        0,
+        3,
+      ),
+      deathSaveFailures: (failures ?? doc.state.deathSaveFailures).clamp(0, 3),
+    ),
+    updatedAt: now,
+  );
+}
+
+/// Links [spell] to [doc] attributed to [forClass] (`RF-MAG-020..022`).
+CharacterDocument linkSpellToCharacter(
+  CharacterDocument doc,
+  SpellEntry spell,
+  ClassEntry forClass, {
+  bool? prepared,
+  bool? inSpellbook,
+  required DateTime now,
+}) {
+  final isBook =
+      inSpellbook ??
+      (forClass.spellcasting?.preparation == SpellPreparationMode.spellbook &&
+          spell.level > 0);
+  final isPrep =
+      prepared ??
+      (spell.level == 0 ||
+          forClass.spellcasting?.preparation != SpellPreparationMode.prepared);
+
+  final list = List<CharacterSpellEntry>.from(doc.spells);
+  final idx = list.indexWhere(
+    (e) => e.spellRef == spell.id && e.classRef == forClass.id,
+  );
+  if (idx >= 0) return doc;
+
+  list.add(
+    CharacterSpellEntry(
+      spellRef: spell.id,
+      classRef: forClass.id,
+      prepared: isPrep,
+      inSpellbook: isBook,
+    ),
+  );
+  return doc.copyWith(spells: list, updatedAt: now);
+}
+
+/// Removes a linked spell from [doc] unless marked [alwaysPrepared].
+CharacterDocument unlinkSpellFromCharacter(
+  CharacterDocument doc,
+  String spellRef,
+  String classRef, {
+  required DateTime now,
+}) {
+  final list = doc.spells
+      .where(
+        (e) =>
+            !(e.spellRef == spellRef &&
+                e.classRef == classRef &&
+                !e.alwaysPrepared),
+      )
+      .toList();
+  return doc.copyWith(spells: list, updatedAt: now);
+}
+
+/// Toggles `prepared` status for a non-`alwaysPrepared` spell.
+CharacterDocument toggleSpellPrepared(
+  CharacterDocument doc,
+  String spellRef,
+  String classRef, {
+  required DateTime now,
+}) {
+  final list = doc.spells.map((e) {
+    if (e.spellRef == spellRef && e.classRef == classRef && !e.alwaysPrepared) {
+      return e.copyWith(prepared: !e.prepared);
+    }
+    return e;
+  }).toList();
+  return doc.copyWith(spells: list, updatedAt: now);
+}
+
+/// Adds an item to [doc.inventory] (merging quantity when notes are empty and
+/// an entry with the same [itemRef] & empty notes already exists).
+CharacterDocument addItemToInventory(
+  CharacterDocument doc,
+  String itemRef, {
+  required String entryId,
+  int qty = 1,
+  String notes = '',
+  required DateTime now,
+}) {
+  final list = List<InventoryItemEntry>.from(doc.inventory);
+  if (notes.trim().isEmpty) {
+    final existingIdx = list.indexWhere(
+      (e) => e.itemRef == itemRef && e.notes.trim().isEmpty,
+    );
+    if (existingIdx >= 0) {
+      list[existingIdx] = list[existingIdx].copyWith(
+        qty: list[existingIdx].qty + qty,
+      );
+      return doc.copyWith(inventory: list, updatedAt: now);
+    }
+  }
+  list.add(
+    InventoryItemEntry(
+      id: entryId,
+      itemRef: itemRef,
+      qty: max(1, qty),
+      notes: notes.trim(),
+    ),
+  );
+  return doc.copyWith(inventory: list, updatedAt: now);
+}
+
+/// Updates quantity, equipped, attuned, or notes on an inventory entry.
+CharacterDocument updateInventoryEntry(
+  CharacterDocument doc,
+  String entryId, {
+  int? qty,
+  bool? equipped,
+  bool? attuned,
+  String? notes,
+  required DateTime now,
+}) {
+  final list = doc.inventory.map((e) {
+    if (e.id != entryId) return e;
+    return e.copyWith(
+      qty: qty != null ? max(1, qty) : e.qty,
+      equipped: equipped ?? e.equipped,
+      attuned: attuned ?? e.attuned,
+      notes: notes ?? e.notes,
+    );
+  }).toList();
+  return doc.copyWith(inventory: list, updatedAt: now);
+}
+
+/// Removes an inventory entry by [entryId].
+CharacterDocument removeInventoryEntry(
+  CharacterDocument doc,
+  String entryId, {
+  required DateTime now,
+}) {
+  final list = doc.inventory.where((e) => e.id != entryId).toList();
+  return doc.copyWith(inventory: list, updatedAt: now);
+}
+
+/// Consolidates coins up to GP/SP/CP (and optionally PP) per SRD 5.1 rates.
+Currency consolidateCurrency(Currency c, {bool convertToPlatinum = false}) {
+  var remaining = c.totalCp;
+  var pp = 0;
+  if (convertToPlatinum) {
+    pp = remaining ~/ 1000;
+    remaining %= 1000;
+  }
+  final gp = remaining ~/ 100;
+  remaining %= 100;
+  final sp = remaining ~/ 10;
+  final cp = remaining % 10;
+  return Currency(pp: pp, gp: gp, ep: 0, sp: sp, cp: cp);
 }
 
 /// Recomputes [sheet] with [computeSheet] for convenience after state mutations.

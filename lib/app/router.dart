@@ -5,6 +5,7 @@ import 'package:brom/features/campaigns/presentation/campaigns_screen.dart';
 import 'package:brom/features/characters/presentation/character_builder_screen.dart';
 import 'package:brom/features/characters/presentation/character_sheet_screen.dart';
 import 'package:brom/features/characters/presentation/characters_screen.dart';
+import 'package:brom/features/characters/presentation/level_up_screen.dart';
 import 'package:brom/features/compendium/presentation/compendium_screen.dart';
 import 'package:brom/features/compendium/presentation/item_detail_screen.dart';
 import 'package:brom/features/compendium/presentation/item_editor_screen.dart';
@@ -112,6 +113,15 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
         parentNavigatorKey: _rootNavigatorKey,
         path: '/characters/:characterId',
         builder: (context, state) => CharacterSheetScreen(
+          characterId: Uri.decodeComponent(
+            state.pathParameters['characterId']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/characters/:characterId/level-up',
+        builder: (context, state) => LevelUpScreen(
           characterId: Uri.decodeComponent(
             state.pathParameters['characterId']!,
           ),

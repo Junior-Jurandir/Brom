@@ -424,6 +424,11 @@ class _CharacterBuilderScreenState
         };
       } else if (method == AbilityGenerationMethod.rolled) {
         _rerollAbilities();
+      } else if (method == AbilityGenerationMethod.manual) {
+        _baseAbilities = {
+          for (final a in Ability.values)
+            a: (_baseAbilities[a] ?? 10).clamp(1, 20),
+        };
       }
     });
   }
@@ -494,7 +499,17 @@ class _CharacterBuilderScreenState
                 ),
                 Switch(
                   value: _freeMode,
-                  onChanged: (v) => setState(() => _freeMode = v),
+                  onChanged: (v) => setState(() {
+                    _freeMode = v;
+                    if (!v &&
+                        _abilityMethod == AbilityGenerationMethod.manual) {
+                      _abilityMethod = AbilityGenerationMethod.pointBuy;
+                      _baseAbilities = {
+                        for (final a in Ability.values)
+                          a: (_baseAbilities[a] ?? 10).clamp(8, 15),
+                      };
+                    }
+                  }),
                 ),
               ],
             ),
@@ -608,6 +623,7 @@ class _CharacterBuilderScreenState
                   ),
                   2 => BuilderAbilitiesStep(
                     method: _abilityMethod,
+                    freeMode: _freeMode,
                     baseAbilities: _baseAbilities,
                     finalAbilities: sheet.abilities,
                     race: race,

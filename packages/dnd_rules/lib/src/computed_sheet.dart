@@ -76,6 +76,23 @@ class ComputedSpellcasting {
   final bool isPact;
 }
 
+/// Trackable class or racial feature resource with short/long rest recovery.
+class ComputedResource {
+  const ComputedResource({
+    required this.id,
+    required this.namePtBr,
+    required this.maxUses,
+    required this.recoverOnShortRest,
+    required this.recoverOnLongRest,
+  });
+
+  final String id;
+  final String namePtBr;
+  final int maxUses;
+  final bool recoverOnShortRest;
+  final bool recoverOnLongRest;
+}
+
 /// Complete derived character sheet produced by [computeSheet].
 /// Never persisted directly; always recomputed from [CharacterDocument] + [ContentIndex].
 class ComputedSheet {
@@ -111,6 +128,7 @@ class ComputedSheet {
     required this.isEncumbered,
     required this.attunedCount,
     required this.attunedLimit,
+    this.resources = const [],
     required this.issues,
   });
 
@@ -145,6 +163,7 @@ class ComputedSheet {
   final bool isEncumbered;
   final int attunedCount;
   final int attunedLimit;
+  final List<ComputedResource> resources;
   final List<RuleIssue> issues;
 
   bool get hasPendingIssues =>

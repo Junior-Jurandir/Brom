@@ -604,5 +604,46 @@ void main() {
         contains('Mapas Secretos'),
       );
     });
+
+    test(
+      'Manual ability method supports up to 20 in freeMode and warns otherwise',
+      () {
+        final manualFree =
+            _baseDoc(
+              raceRef: 'srd-5.1:race:human',
+              baseAbilities: const {
+                Ability.str: 20,
+                Ability.dex: 14,
+                Ability.con: 12,
+                Ability.intel: 10,
+                Ability.wis: 10,
+                Ability.cha: 8,
+              },
+              levels: const [
+                ClassLevelEntry(classRef: 'srd-5.1:class:fighter'),
+              ],
+            ).copyWith(
+              freeMode: true,
+              abilityMethod: AbilityGenerationMethod.manual,
+            );
+        final freeSheet = computeSheet(manualFree, content);
+        expect(freeSheet.abilities[Ability.str], greaterThanOrEqualTo(20));
+        expect(
+          freeSheet.abilityModifiers[Ability.str],
+          greaterThanOrEqualTo(5),
+        );
+        expect(
+          freeSheet.issues.where((i) => i.code == 'manual_requires_free_mode'),
+          isEmpty,
+        );
+
+        final manualStrict = manualFree.copyWith(freeMode: false);
+        final strictSheet = computeSheet(manualStrict, content);
+        expect(
+          strictSheet.issues.map((i) => i.code),
+          contains('manual_requires_free_mode'),
+        );
+      },
+    );
   });
 }

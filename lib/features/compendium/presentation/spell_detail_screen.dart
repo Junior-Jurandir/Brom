@@ -1,10 +1,12 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/core/widgets/simple_markdown_view.dart';
 import 'package:brom/core/widgets/source_badge.dart';
+import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/features/compendium/presentation/compendium_filters.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:content_model/content_model.dart';
+import 'package:dnd_rules/dnd_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -153,6 +155,12 @@ class SpellDetailScreen extends ConsumerWidget {
                 SimpleMarkdownView(data: higher.text),
               ],
               const SizedBox(height: 24),
+              FilledButton.tonalIcon(
+                onPressed: () => _openLinkToCharacterSheet(context, ref, spell),
+                icon: const Icon(Icons.person_add_alt_1_outlined),
+                label: Text(l10n.compendiumLinkSpellCta),
+              ),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () async {
                   final copy = await repo.duplicateSpellAsCustom(spell);
@@ -199,6 +207,119 @@ class SpellDetailScreen extends ConsumerWidget {
       await ref.read(contentRepositoryProvider).deleteCustomSpell(spell.id);
       if (context.mounted) context.pop();
     }
+  }
+
+  Future<void> _openLinkToCharacterSheet(
+    BuildContext context,
+    WidgetRef ref,
+    SpellEntry spell,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final chars = ref.read(charactersProvider).value ?? const [];
+    final content = ref.read(activeContentIndexProvider).value;
+    if (chars.isEmpty || content == null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.compendiumNoCharactersHint)),
+        );
+      }
+      return;
+    }
+
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (modalContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+          children: [
+            Text(
+              l10n.compendiumLinkSpellCta,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            for (final summary in chars)
+              ListTile(
+                title: Text(summary.name),
+                subtitle: Text(summary.summary),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  final charRepo = ref.read(characterRepositoryProvider);
+                  final doc = await charRepo.getById(summary.id);
+                  if (doc == null) return;
+                  final classIds = doc.levels.map((l) => l.classRef).toSet();
+                  ClassEntry? targetClass;
+                  RuleIssue? lastIssue;
+                  for (final cid in classIds) {
+                    final cls = content.classById(cid);
+                    if (cls?.spellcasting == null) continue;
+                    final issue = canLearnSpell(
+                      doc: doc,
+                      spell: spell,
+                      forClass: cls!,
+                      content: content,
+                      ignoreRules: doc.freeMode,
+                    );
+                    if (issue == null) {
+                      targetClass = cls;
+                      break;
+                    }
+                    lastIssue = issue;
+                  }
+                  if (targetClass == null) {
+                    if (modalContext.mounted) {
+                      Navigator.of(modalContext).pop();
+                    }
+                    if (context.mounted) {
+                      await showDialog<void>(
+                        context: context,
+                        builder: (dCtx) => AlertDialog(
+                          title: Text(l10n.compendiumSpellNotEligibleTitle),
+                          content: Text(
+                            lastIssue?.messagePtBr ??
+                                l10n.builderSpellsNotCasterLvl1,
+                          ),
+                          actions: [
+                            FilledButton(
+                              onPressed: () => Navigator.of(dCtx).pop(),
+                              child: Text(l10n.commonConfirm),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    return;
+                  }
+
+                  final updated = linkSpellToCharacter(
+                    doc,
+                    spell,
+                    targetClass,
+                    now: DateTime.now(),
+                  );
+                  await charRepo.save(
+                    updated,
+                    summary: buildCharacterSummary(updated, content),
+                  );
+                  if (modalContext.mounted) {
+                    Navigator.of(modalContext).pop();
+                  }
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          l10n.compendiumLinkedSpellSnackbar(doc.name),
+                        ),
+                      ),
+                    );
+                  }
+                },
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

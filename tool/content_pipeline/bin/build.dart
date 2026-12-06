@@ -19,10 +19,14 @@ Future<void> main(List<String> args) async {
   }
 
   final stats = await SrdBuilder.build(repoRoot: root);
+  final cs = stats.characterStats;
   stdout.writeln(
     'SRD 5.1 build complete: '
-    '${stats.spellsTranslated}/${stats.spellsTotal} magias pt-BR, '
-    '${stats.itemsTranslated}/${stats.itemsTotal} itens pt-BR '
-    '(${stats.untranslatedItems.length} fallback EN).',
+    '${stats.spellsTranslated}/${stats.spellsTotal} magias, '
+    '${stats.itemsTranslated}/${stats.itemsTotal} itens (${stats.untranslatedItems.length} fallback EN), '
+    '${cs.racesTranslated}/${cs.racesTotal} raças, '
+    '${cs.classesTranslated}/${cs.classesTotal} classes, '
+    '${cs.subclassesTranslated}/${cs.subclassesTotal} subclasses, '
+    '${cs.backgroundsTranslated}/${cs.backgroundsTotal} antecedentes.',
   );
 }

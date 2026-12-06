@@ -4,6 +4,10 @@
 |---|---:|---:|---:|
 | Magias | 319 | 319 | 100.0% |
 | Itens | 532 | 622 | 85.5% |
+| Raças | 9 | 9 | 100.0% |
+| Classes | 12 | 12 | 100.0% |
+| Subclasses | 12 | 12 | 100.0% |
+| Antecedentes | 1 | 1 | 100.0% |
 
 ## Itens em fallback EN (90)
 

@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "srd-5.1:race:dragonborn",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Dragonborn",
+      "pt-BR": "Draconato"
+    },
+    "description": {
+      "en": "Young dragonborn grow quickly. They walk hours after hatching, attain the size and development of a 10-year-old human child by the age of 3, and reach adulthood by 15. They live to be around 80.\n\nDragonborn tend to extremes, making a conscious choice for one side or the other in the cosmic war between good and evil. Most dragonborn are good, but those who side with evil can be terrible villains.\n\nDragonborn are taller and heavier than humans, standing well over 6 feet tall and averaging almost 250 pounds. Your size is Medium.\n\nYou can speak, read, and write Common and Draconic. Draconic is thought to be one of the oldest languages and is often used in the study of magic. The language sounds harsh to most other creatures and includes numerous hard consonants and sibilants.",
+      "pt-BR": "*Sua herança dracônica se manifesta em vários traços que você partilha com outros draconatos.*\n\n***Aumento no Valor de Atributo.***Seu valor de Força aumenta em 2 e seu valor de Carisma aumenta em 1.\n\n***Idade.*** Draconatos jovens crescem rapidamente. Eles caminham horas após nascerem, adquirindo o tamanho e desenvolvimento semelhante a de uma criança humana de 10 anos com 3 anos de idade e alcançam a maturidade aos 15. Eles costumam viver até os 80.\n\n***Alinhamento.*** Os draconatos tendem aos extremos, realizando uma escolha consciente de um lado ou do outro da guerra cósmica entre o bem e o mal. A maioria dos draconatos é boa, mas os que vão para o lado de Tiamat podem se tornar vilões terríveis.\n\n***Tamanho.*** Os draconatos são mais altos e mais pesados que os humanos, geralmente possuindo mais de 1,80 metro e normalmente pesando mais de 125 kg. Seu tamanho é Médio.\n\n***Deslocamento.*** Seu deslocamento base de caminhada é 9 metros.\n\n***Herança Dracônica.*** Você possui uma linhagem dracônica. Escolha um tipo de dragão da tabela Herança Dracônica. Sua arma de sopro e resistência a dano são determinadas pelo tipo de dragão, como mostrado na tabela.\n\nHerança Dracônica\n\n| Dragão\n\n| Tipo de Dano\n\n| Ataque de Sopro\n\n|\n\n| Azul\n\n| Elétrico\n\n| Linha de 1,5m x 9 m (svg. Des)\n\n|\n| Branco\n\n| Gélido\n\n| Cone de 4,5 m (svg. Con)\n\n|\n| Bronze\n\n| Elétrico\n\n| Linha de 1,5 m x 9 m (svg. Des)\n\n|\n| Cobre\n\n| Ácido\n\n| Linha de 1,5 m x 9 m (svg. Des)\n\n|\n| Latão\n\n| Ígneo\n\n| Linha de 1,5 m x 9 m (svg. Des)\n\n|\n| Negro\n\n| Ácido\n\n| Linha de 1,5 m x 9 m (svg. Des)\n\n|\n| Ouro\n\n| Ígneo\n\n| Cone de 4,5 m (svg. Des)\n\n|\n| Prata\n\n| Gélido\n\n| Cone de 4,5 m (svg. Con)\n\n|\n| Verde\n\n| Venenoso\n\n| Cone de 4,5 m (svg. Con)\n\n|\n| Vermelho\n\n| Ígneo\n\n| Cone de 4,5 m (svg. Des)\n\n|\n\n***Arma de Sopro.** Você pode usar uma ação para exalar energia destrutiva. Sua herança dracônica determina o tamanho, formado e tipo de dano que você expele.\n\nQuando você usa sua arma de sopro, cada criatura na área exalada deve realizar uma salvaguarda, o tipo do teste é determinado pelo sua herança dracônica. A CD do teste de salvaguarda é 8 + seu modificador de Constituição + seu bônus de proficiência. Uma criatura sofre 2d6 de dano num fracasso e metade desse dano num sucesso. O dano aumenta para 3d6 no 6° nível, 4d6 no 11° nível e 5d6 no 16° nível.\n\nDepois de usar sua arma de sopro, você não poderá utilizá-la novamente até completar um descanso curto ou longo.\n\n**Resistência a Dano.** Você possui resistência ao tipo de dano associado ao sua herança dracônica.\n\n**Idiomas.***Você pode falar, ler e escrever Comum e Dracônico. O idioma Dracônico é conhecido por ser uma das mais antigas línguas e ainda é usado no estudo de magia. A linguagem soa áspera para a maioria das criaturas, incluindo várias consoantes e silabas firmes."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": null,
+    "abilityBonuses": {
+      "str": 2,
+      "cha": 1
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:draconic-ancestry",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Draconic Ancestry",
+          "pt-BR": "Ancestralidade Dracônica"
+        },
+        "description": {
+          "en": "You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.",
+          "pt-BR": "Você possui ancestralidade dracônica. Escolha um tipo de dragão para definir sua Arma de Sopro e sua resistência a dano."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:breath-weapon",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Breath Weapon",
+          "pt-BR": "Arma de Sopro"
+        },
+        "description": {
+          "en": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation.\n\nWhen you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level.\n\nAfter you use your breath weapon, you cannot use it again until you complete a short or long rest.",
+          "pt-BR": "Você pode usar uma ação para emitir energia destrutiva. Sua Ancestralidade Dracônica determina a quantidade, forma e tipo de dano causado.\n\nQuando você usa seu ataque de sopro, cada criatura na área atingida precisa realizar uma salvaguarda, cujo tipo também será determinado por sua Ancestralidade Dracônica. A CD para o teste de salvaguarda é igual a 8 + seu modificador de Constituição + bônus de proficiência. Uma criatura sofre 2d6 pontos de dano ao falhar na salvaguarda, e metade desse dano ao ser bem-sucedida. O dano aumenta para 3d6 no 6° nível, 4d6 no 11º e 5d6 no 16°\n\nDepois de usar seu ataque de sopro, você não pode tornar a usá-lo até completar um descanso curto ou longo."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:damage-resistance",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Damage Resistance",
+          "pt-BR": "Resistência a Dano"
+        },
+        "description": {
+          "en": "You have resistance to the damage type associated with your draconic ancestry.",
+          "pt-BR": "Você possui resistência ao tipo de dano associado ao seu ancestral dracônico."
+        },
+        "level": null,
+        "effects": []
+      }
+    ],
+    "subraces": []
+  },
+  {
+    "id": "srd-5.1:race:dwarf",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Dwarf",
+      "pt-BR": "Anão"
+    },
+    "description": {
+      "en": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.\n\nMost dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order.\n\nDwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.\n\nYou can speak, read, and write Common and Dwarvish. Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak.",
+      "pt-BR": "*Um personagem anão possui uma variedade de Atributos inatas, parte integrante da natureza dos anões.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Constituição aumenta em 2.\n\n***Idade.*** Anões tornam-se maduros na mesma proporção que os humanos, mas são considerados jovens até atingirem a idade de 50 anos. Em média, eles vivem 350 anos.\n\n***Alinhamento.*** A maioria dos anões é leal, pois acreditam firmemente nos benefícios de uma sociedade bem organizada. Eles tendem para o bem, com um forte senso de honestidade e uma crença de que todos merecem compartilhar os benefícios de uma ordem social justa.\n\n***Tamanho.***Anões estão entre 1,20 e 1,50 metro de altura e pesam cerca de 75 kg. Seu tamanho é Médio.\n\n***Deslocamento.***Seu deslocamento base de caminhada é de 7,5 metros. Seu deslocamento não é reduzido quando estiver usando armadura pesada.\n\n***Visão no Escuro.*** Acostumado à vida subterrânea, você tem uma visão superior no escuro e na penumbra. Você enxerga na penumbra a até 18 metros como se fosse luz plena, e no escuro como se fosse na penumbra. Você não pode discernir cores no escuro, apenas tons de cinza.\n\n***Resiliência Anã.*** Resiliência Anã Você possui vantagem em testes de resistência contra venenos e resistência contra dano de veneno.\n\n***Treinamento Anão em Combate.*** Você tem proficiência com machados de batalha, machadinhas, martelos leves e martelos de guerra.\n\n***Proficiência com Ferramentas.*** Você tem proficiência em uma ferramenta de artesão à sua escolha entre: ferramentas de ferreiro, suprimentos de cervejeiro ou ferramentas de pedreiro.\n\n***Especialização em Rochas.*** Especialização em Rochas Sempre que você realizar um teste de Inteligência (História) relacionado à origem de um trabalho em pedra, você é considerado proficiente na perícia História e adiciona o dobro do seu bônus de proficiência ao teste, ao invés do seu bônus de proficiência normal.\n\n***Idiomas.*** Você pode falar, ler e escrever Comum e Anão. O idioma Anão é repleto de consoantes duras e sons guturais, e essa característica influencia, como um sotaque, qualquer outro idioma que o anão falar."
+    },
+    "size": "medium",
+    "speedFt": 25,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "con": 2
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Dwarvish"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:dwarven-resilience",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Dwarven Resilience",
+          "pt-BR": "Resistência a Toxinas"
+        },
+        "description": {
+          "en": "You have advantage on saving throws against poison, and you have resistance against poison damage.",
+          "pt-BR": "Você possui vantagem em salvaguardas contra venenos e resistência contra dano venenoso."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "resistance",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": null,
+            "target": "poison",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:stonecunning",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Stonecunning",
+          "pt-BR": "Conhecimento de Pedras"
+        },
+        "description": {
+          "en": "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus.",
+          "pt-BR": "Sempre que você fizer um teste de Inteligência (História) relacionado à origem de um trabalho em pedra, você é considerado proficiente na perícia História e, no lugar do bônus de proficiência normal, deve somar o dobro desse bônus ao teste."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:dwarven-combat-training",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Dwarven Combat Training",
+          "pt-BR": "Treinamento Anão em Combate"
+        },
+        "description": {
+          "en": "You have proficiency with the battleaxe, handaxe, light hammer, and warhammer.",
+          "pt-BR": "Você tem proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:tool-proficiency",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Tool Proficiency",
+          "pt-BR": "Proficiência com Ferramenta"
+        },
+        "description": {
+          "en": "You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies, or mason's tools.",
+          "pt-BR": "Você adquire proficiência com uma ferramenta de artesão à sua escolha: ferramentas de ferreiro, suprimentos de cervejeiro ou ferramentas de pedreiro."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:dwarven-speed",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Speed",
+          "pt-BR": "Deslocamento Anão"
+        },
+        "description": {
+          "en": "Your speed is not reduced by wearing heavy armor.",
+          "pt-BR": "Seu deslocamento não é reduzido por vestir armadura pesada."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "heavyArmorSpeedIgnore",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": null,
+            "target": null,
+            "note": "Armadura pesada não reduz deslocamento"
+          }
+        ]
+      }
+    ],
+    "subraces": [
+      {
+        "id": "srd-5.1:subrace:hill-dwarf",
+        "raceId": "srd-5.1:race:dwarf",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Hill Dwarf",
+          "pt-BR": "Anão da Colina"
+        },
+        "description": {
+          "en": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+          "pt-BR": "*Como um anão da colina, você tem sentidos aguçados, maior intuição e notável resiliência.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Sabedoria aumenta em 1.\n\n***Tenacidade Anã.*** Seu máximo de pontos de vida aumentam em 1, e cada vez que o anão da colina sobe um nível, ele recebe 1 ponto de vida adicional."
+        },
+        "abilityBonuses": {
+          "wis": 1
+        },
+        "proficiencies": [],
+        "languages": [],
+        "languageChoices": 0,
+        "cantripChoices": 0,
+        "cantripClassRef": null,
+        "traits": [
+          {
+            "id": "srd-5.1:trait:dwarven-toughness",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Dwarven Toughness",
+              "pt-BR": "Tenacidade Anã"
+            },
+            "description": {
+              "en": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+            },
+            "level": null,
+            "effects": [
+              {
+                "kind": "hpPerLevel",
+                "formula": null,
+                "when": null,
+                "allowShield": true,
+                "intValue": 1,
+                "target": null,
+                "note": "Tenacidade Anã (+1 PV/nível)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "srd-5.1:race:elf",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Elf",
+      "pt-BR": "Elfo"
+    },
+    "description": {
+      "en": "Although elves reach physical maturity at about the same age as humans, the elven understanding of adulthood goes beyond physical growth to encompass worldly experience. An elf typically claims adulthood and an adult name around the age of 100 and can live to be 750 years old.\n\nElves love freedom, variety, and self-expression, so they lean strongly toward the gentler aspects of chaos. They value and protect others' freedom as well as their own, and they are more often good than not.\n\nElves range from under 5 to over 6 feet tall and have slender builds. Your size is Medium.\n\nYou can speak, read, and write Common and Elvish. Elvish is fluid, with subtle intonations and intricate grammar. Elven literature is rich and varied, and their songs and poems are famous among other races. Many bards learn their language so they can add Elvish ballads to their repertoires.",
+      "pt-BR": "*Seu elfo tem uma variedade de Atributos naturais, resultado de milhares de anos de refinamento élfico.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Destreza aumenta em 2.\n\n***Idade.*** Embora os elfos atinjam a maturidade física com praticamente a mesma idade dos humanos, a compreensão élfica da idade adulta vai além da maturidade física, abrangendo sua experiência sobre o mundo. Um elfo tipicamente assume a idade adulta e um nome adulto com cerca de 100 anos de idade e pode viver 750 anos.\n\n***Alinhamento***. Elfos amam a liberdade, a diversidade e a expressão pessoal, então eles inclinam-se forte e suavemente para aspectos do caos. Eles valorizam e protegem a liberdade dos outros como a sua própria, e são geralmente mais bondosos que o contrário. Os drow são exceção. Seu exílio no Subterrâneo fez deles perversos e perigosos.\n\n***Tamanho.*** Elfos medem entre 1,50 a 1,80 metro de altura e possuem constituição delgada. Seu tamanho é Médio.\n\n***Deslocamento.*** Seu deslocamento base de caminhada é 9 metros.\n\n***Visão no Escuro.*** Acostumado às florestas crepusculares e ao céu noturno, você possui uma visão superior em condições de escuridão e na penumbra. Você pode enxergar na penumbra a até 18 metros como se fosse na luz plena, e no escuro como se fosse na penumbra. Você não pode discernir cores no escuro, apenas tons de cinza.\n\n***Sentidos Aguçados.*** Você tem proficiência na perícia Percepção.\n\n***Ancestral Feérico.*** Ancestral Feérico Você tem vantagem nos testes de resistência para resistir a ser enfeitiçado e magias não podem colocá-lo para dormir.\n\n***Transe.*** Elfos não precisam dormir. Ao invés disso, eles meditam profundamente, permanecendo semiconscientes, durante 4 horas por dia. (A palavra em idioma comum para tal meditação é \"transe\".) Enquanto medita, um elfo é capaz de sonhar de certo modo. Esses sonhos na verdade são exercícios mentais que se tornam reflexos através de anos de prática. Depois de descansar dessa forma, você ganha os mesmos benefícios que um humano depois de 8 horas de sono.\n\n***Idiomas.*** Você pode falar, ler e escrever Comum e Élfico. O Élfico é um idioma fluido, com entonações sutis e gramática complexa. A literatura élfica é rica e diversa, e suas canções e poemas são famosos entre outras raças. Muitos bardos aprendem essa língua para que possam adicionar canções élficas ao seu repertório."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "dex": 2
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Elvish"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:fey-ancestry",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Fey Ancestry",
+          "pt-BR": "Ancestralidade Feérica"
+        },
+        "description": {
+          "en": "You have advantage on saving throws against being charmed, and magic cannot put you to sleep.",
+          "pt-BR": "Você tem vantagem em salvaguardas para resistir a ser enfeitiçado e magias não podem colocá-lo para dormir."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:trance",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Trance",
+          "pt-BR": "Transe"
+        },
+        "description": {
+          "en": "Elves do not need to sleep. Instead, they meditate deeply, remaining semiconscious, for 4 hours a day. (The Common word for such meditation is \"trance.\") While meditating, you can dream after a fashion; such dreams are actually mental exercises that have become reflexive through years of practice. After resting this way, you gain the same benefit that a human does from 8 hours of sleep.",
+          "pt-BR": "Elfos não precisam dormir. Em vez disso, meditam profundamente, permanecendo semiconscientes 4 horas ao dia. (A expressão comum para tal meditação é \"transe\"). Enquanto medita,você pode sonhar, de certo modo; tais sonhos são, na verdade, exercícios mentais que passaram a ser quase involuntários após anos de prática. Depois de descansar dessa forma, você obtém os mesmos benefícios que um ser humano obtém após 8 horas de sono."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:keen-senses",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Keen Senses",
+          "pt-BR": "Sentidos Aguçados"
+        },
+        "description": {
+          "en": "You have proficiency in the Perception skill.",
+          "pt-BR": "Você tem proficiência na perícia Percepção."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "proficiency",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": null,
+            "target": "skill:perception",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "subraces": [
+      {
+        "id": "srd-5.1:subrace:high-elf",
+        "raceId": "srd-5.1:race:elf",
+        "source": "srd-5.1",
+        "name": {
+          "en": "High Elf",
+          "pt-BR": "Alto Elfo"
+        },
+        "description": {
+          "en": "As a high elf, you have a keen mind and a mastery of at least the basics of magic. In many fantasy gaming worlds, there are two kinds of high elves. One type is haughty and reclusive, believing themselves to be superior to non-elves and even other elves. The other type is more common and more friendly, and often encountered among humans and other races.",
+          "pt-BR": "*Como alto elfo, você possui uma mente afiada e um domínio da magia básico. Em muitos dos mundos de D&D, existem dois tipos de altos elfos. Um tipo são arrogantes e reclusos, acreditando serem superiores aos não elfos e até mesmo a outros elfos. O outro tipo são mais comuns e amigáveis, e muitas vezes encontrados entre humanos e outras raças.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Inteligência aumenta em 1.\n\n***Treinamento Élfico com Armas.*** Você possui proficiência com espadas longas, espadas curtas, arcos longos e arcos curtos.\n\n***Truque.*** Você conhece um truque, à sua escolha, da lista de truques do mago. Inteligência é a Atributo usado para conjurar este truque.\n\n***Idioma Adicional.*** Você pode falar, ler e escrever um idioma adicional à sua escolha."
+        },
+        "abilityBonuses": {
+          "int": 1
+        },
+        "proficiencies": [],
+        "languages": [],
+        "languageChoices": 0,
+        "cantripChoices": 1,
+        "cantripClassRef": "srd-5.1:class:wizard",
+        "traits": [
+          {
+            "id": "srd-5.1:trait:elf-weapon-training",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Elf Weapon Training",
+              "pt-BR": "Treinamento Élfico com Armas"
+            },
+            "description": {
+              "en": "You have proficiency with the longsword, shortsword, shortbow, and longbow."
+            },
+            "level": null,
+            "effects": []
+          },
+          {
+            "id": "srd-5.1:trait:high-elf-cantrip",
+            "source": "srd-5.1",
+            "name": {
+              "en": "High Elf Cantrip",
+              "pt-BR": "Truque de Alto Elfo"
+            },
+            "description": {
+              "en": "You know one cantrip of your choice form the wizard spell list. Intelligence is your spellcasting ability for it."
+            },
+            "level": null,
+            "effects": []
+          },
+          {
+            "id": "srd-5.1:trait:extra-language",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Extra Language",
+              "pt-BR": "Idioma Adicional"
+            },
+            "description": {
+              "en": "You can speak, read, and write one extra language of your choice."
+            },
+            "level": null,
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "srd-5.1:race:gnome",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Gnome",
+      "pt-BR": "Gnomo"
+    },
+    "description": {
+      "en": "Gnomes mature at the same rate humans do, and most are expected to settle down into an adult life by around age 40. They can live 350 to almost 500 years.\n\nGnomes are most often good. Those who tend toward law are sages, engineers, researchers, scholars, investigators, or inventors. Those who tend toward chaos are minstrels, tricksters, wanderers, or fanciful jewelers. Gnomes are good-hearted, and even the tricksters among them are more playful than vicious.\n\nGnomes are between 3 and 4 feet tall and average about 40 pounds. Your size is Small.\n\nYou can speak, read, and write Common and Gnomish. The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world.",
+      "pt-BR": "*Seu personagem gnomo possui certas características em comum com todos os outros gnomos.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Inteligência aumenta em 2.\n\n***Idade.*** Gnomos amadurecem a mesma proporção que os humanos e, a maioria, atinge a idade adulta por volta dos 40 anos. Eles podem viver entre 350 e 500 anos.\n\n***Alinhamento.*** Os gnomos geralmente são bons. Os que tendem para a ordem são sábios, engenheiros, pesquisadores, escolásticos, investigadores ou inventores. Os que tendem ao caos são menestréis, engenhoqueiros, andarilhos ou joalheiros caprichosos. Gnomos são bons de coração e, até mesmo os trapaceiros entre eles tendem a ser mais brincalhões que perversos.\n\n***Tamanho.***Os gnomos tem entre 0,90 e 1,20 metro e seu peso médio é de 20 kg. Seu tamanho é Pequeno.\n\n***Visão no Escuro.***Acostumado à vida subterrânea, você tem uma visão superior no escuro e na penumbra. Você enxerga na penumbra a até 18 metros como se fosse luz plena, e no escuro como se fosse na penumbra. Você não pode discernir cores no escuro, apenas tons de cinza.\n\n***Esperteza Gnômica.***Esperteza Gnômica Você possui vantagem em todos os testes de resistência de Inteligência, Sabedoria e Carisma contra magia.\n\n***Idiomas.*** Você sabe falar, ler e escrever Comum e Gnômico. A linguagem Gnômica, que usa o alfabeto Anão, é conhecida por suas técnicas de dissertação e por seus catálogos de conhecimento sobre o mundo natural."
+    },
+    "size": "small",
+    "speedFt": 25,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "int": 2
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Gnomish"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:gnome-cunning",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Gnome Cunning",
+          "pt-BR": "Astúcia de Gnomo"
+        },
+        "description": {
+          "en": "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic.",
+          "pt-BR": "Você possui vantagem em todos as salvaguardas de Inteligência, Sabedoria e Carisma contra magia."
+        },
+        "level": null,
+        "effects": []
+      }
+    ],
+    "subraces": [
+      {
+        "id": "srd-5.1:subrace:rock-gnome",
+        "raceId": "srd-5.1:race:gnome",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Rock Gnome",
+          "pt-BR": "Gnomo das Rochas"
+        },
+        "description": {
+          "en": "As a rock gnome, you have a natural inventiveness and hardiness beyond that of other gnomes.",
+          "pt-BR": "*Como um gnomo das rochas, você possui uma inventividade e resistência naturais acima dos outros gnomos.*\n\n***Aumento no Valor de Atributo.***Seu valor de Constituição aumenta em 1.\n\n***Conhecimento de Artífice.** Toda vez que você fizer um teste de Inteligência (História) relacionado a itens mágicos, objetos alquímicos ou mecanismos tecnológicos, você pode adicionar o dobro do seu bônus de proficiência.\n\n**Engenhoqueiro.** Você possui proficiência com ferramentas de artesão (ferramentas de engenhoqueiro). Usando essas ferramentas, você pode gastar 1 hora e 10 PO em materiais para construir um mecanismo Minúsculo (CA 5, 1 pv). O mecanismo para de funcionar após 24 horas (a não ser que você gaste 1 hora reparando-o para manter o mecanismo funcionando), ou quando você usa sua ação para desmantelá-lo; nesse momento, você pode recuperar o material usado para criá-lo. Você pode ter até três desses mecanismos ativos ao mesmo tempo. Quando você criar um mecanismo, escolha uma das seguintes opções:\n\nBrinquedo Mecânico:* Esse brinquedo é um animal, monstro ou pessoa mecânica, como um sapo, rato, pássaro, dragão ou soldado. Quando colocado no chão, o brinquedo se move 1,5 metro pelo chão em cada um dos seus turnos em uma direção aleatória. Ele faz barulhos apropriados a criatura que ele representa.\n\n*Isqueiro Mecânico:* O mecanismo produz uma miniatura de chama, que você pode usar para acender uma vela, tocha ou fogueira. Usar o mecanismo requer uma ação.\n\n*Caixa de Música:* Quando aberta, essa caixa de música toca uma canção a um volume moderado. A caixa para de tocar quando alcança o fim da música ou quando é fechada."
+        },
+        "abilityBonuses": {
+          "con": 1
+        },
+        "proficiencies": [],
+        "languages": [],
+        "languageChoices": 0,
+        "cantripChoices": 0,
+        "cantripClassRef": null,
+        "traits": [
+          {
+            "id": "srd-5.1:trait:artificers-lore",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Artificer's Lore",
+              "pt-BR": "Conhecimento de Artífice"
+            },
+            "description": {
+              "en": "Whenever you make an Intelligence (History) check related to magic items, alchemical objects, or technological devices, you can add twice your proficiency bonus, instead of any proficiency bonus you normally apply.",
+              "pt-BR": "Toda vez que você fizer um teste de Inteligência (História) relacionado a itens mágicos, objetos alquímicos ou mecanismos tecnológicos, você pode adicionar o dobro do seu bônus de proficiência."
+            },
+            "level": null,
+            "effects": []
+          },
+          {
+            "id": "srd-5.1:trait:tinker",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Tinker",
+              "pt-BR": "Engenhoqueiro"
+            },
+            "description": {
+              "en": "You have proficiency with artisan's tools (tinker's tools). Using those tools, you can spend 1 hour and 10 gp worth of materials to construct a Tiny clockwork device (AC 5, 1 hp). The device ceases to function after 24 hours (unless you spend 1 hour repairing it to keep the device functioning), or when you use your action to dismantle it; at that time, you can reclaim the materials used to create it. You can have up to three such devices active at a time.\n\nWhen you create a device, choose one of the following options:\n\nClockwork Toy: This toy is a clockwork animal, monster, or person, such as a frog, mouse, bird, dragon, or soldier. When placed on the ground, the toy moves 5 feet across the ground on each of your turns in a random direction. It makes noises as appropriate to the creature it represents.\n\nFire Starter: The device produces a miniature flame, which you can use to light a candle, torch, or campfire. Using the device requires your action.\n\nMusic Box: When opened, this music box plays a single song at a moderate volume. The box stops playing when it reaches the song's end or when it is closed.",
+              "pt-BR": "Você possui proficiência com ferramentas de artesão (ferramentas de engenhoqueiro). Usando essas ferramentas, você pode gastar 1 hora e 10 PO em materiais para construir um mecanismo Minúsculo (CA 5, 1 pv). O mecanismo para de funcionar após 24 horas (a não ser que você gaste 1 hora reparando-o para manter o mecanismo funcionando), ou quando você usa sua ação para desmantelá-lo; nesse momento, você pode recuperar o material usado para criá-lo. Você pode ter até três desses mecanismos ativos ao mesmo tempo. Quando você criar um mecanismo, escolha uma das seguintes opções:\n\n*Brinquedo Mecânico:* Esse brinquedo é um animal, monstro ou pessoa mecânica, como um sapo, rato, pássaro, dragão ou soldado. Quando colocado no chão, o brinquedo se move 1,5 metro pelo chão em cada um dos seus turnos em uma direção aleatória. Ele faz barulhos apropriados a criatura que ele representa.\n\n*Isqueiro Mecânico:* O mecanismo produz uma miniatura de chama, que você pode usar para acender uma vela, tocha ou fogueira. Usar o mecanismo requer uma ação.\n\n*Caixa de Música:* Quando aberta, essa caixa de música toca uma canção a um volume moderado. A caixa para de tocar quando alcança o fim da música ou quando é fechada."
+            },
+            "level": null,
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "srd-5.1:race:half-elf",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Half-Elf",
+      "pt-BR": "Meio-Elfo"
+    },
+    "description": {
+      "en": "Half-elves mature at the same rate humans do and reach adulthood around the age of 20. They live much longer than humans, however, often exceeding 180 years.\n\nHalf-elves share the chaotic bent of their elven heritage. They value both personal freedom and creative expression, demonstrating neither love of leaders nor desire for followers. They chafe at rules, resent others' demands, and sometimes prove unreliable, or at least unpredictable.\n\nHalf-elves are about the same size as humans, ranging from 5 to 6 feet tall. Your size is Medium.\n\nYou can speak, read, and write Common, Elvish, and one extra language of your choice.",
+      "pt-BR": "*Seu personagem meio-elfo possui algumas qualidades em comum com os elfos e algumas são exclusivas dos meio-elfos.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Carisma aumenta em 2 e outros dois valores de Atributo, à sua escolha, aumentam em 1.\n\n***Idade.*** Meio-elfos atingem a maturidade ao mesmo tempo que os humanos atingem a idade adulta, por volta dos 20 anos. Eles vivem muito mais que os humanos, no entanto, raramente ultrapassam os 180 anos.\n\n***Alinhamento.*** Meio-elfos compartilham a veia caótica da sua herança élfica. Eles valorizam tanto a sua liberdade quanto sua expressão criativa, não demonstrando qualquer apresso por líderes ou seguidores. Eles se irritam com regras, ressentindo com exigências de outros e, as vezes, se provam incertos, ou pelo menos, imprevisíveis.\n\n***Tamanho.*** Meio-elfos tem aproximadamente a mesma altura dos humanos, variando entre 1,50 metro e 1,80 metro. Seu tamanho é Médio.\n\n***Deslocamento.*** Seu deslocamento base de caminhada é 9 metros.\n\n***Visão no Escuro.*** Graças ao seu sangue élfico, você possui uma visão superior no escuro. Você consegue enxergar até 18 metros na meia-luz como se fosse dia e, na escuridão, como se fosse meia-luz. Na escuridão você só consegue discernir tons de cinza.\n\n***Ancestralidade Feérica.** Você tem vantagem em salvaguardas para resistir a ser enfeitiçado e magias não podem colocá-lo para dormir.\n\n**Versatilidade em Perícias.*** Você ganha proficiência em duas perícias, à sua escolha.\n\n***Idiomas.*** Você sabe falar, ler e escrever Comum, Élfico e um idioma adicional, à sua escolha."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "cha": 2
+    },
+    "abilityBonusChoices": 2,
+    "abilityBonusExcluded": [
+      "cha"
+    ],
+    "languages": [
+      "Common",
+      "Elvish"
+    ],
+    "languageChoices": 1,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:fey-ancestry",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Fey Ancestry",
+          "pt-BR": "Ancestralidade Feérica"
+        },
+        "description": {
+          "en": "You have advantage on saving throws against being charmed, and magic cannot put you to sleep.",
+          "pt-BR": "Você tem vantagem em salvaguardas para resistir a ser enfeitiçado e magias não podem colocá-lo para dormir."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:skill-versatility",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Skill Versatility",
+          "pt-BR": "Versatilidade em Perícia"
+        },
+        "description": {
+          "en": "You gain proficiency in two skills of your choice.",
+          "pt-BR": "Você adquire proficiência em duas perícias à sua escolha."
+        },
+        "level": null,
+        "effects": []
+      }
+    ],
+    "subraces": []
+  },
+  {
+    "id": "srd-5.1:race:half-orc",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Half-Orc",
+      "pt-BR": "Meio-Orc"
+    },
+    "description": {
+      "en": "Half-orcs mature a little faster than humans, reaching adulthood around age 14. They age noticeably faster and rarely live longer than 75 years.\n\nHalf-orcs inherit a tendency toward chaos from their orc parents and are not strongly inclined toward good. Half-orcs raised among orcs and willing to live out their lives among them are usually evil.\n\nHalf-orcs are somewhat larger and bulkier than humans, and they range from 5 to well over 6 feet tall. Your size is Medium.\n\nYou can speak, read, and write Common and Orc. Orc is a harsh, grating language with hard consonants. It has no script of its own but is written in the Dwarvish script.",
+      "pt-BR": "*Seu personagem meio-orc possui certas características derivadas da sua ancestralidade orc.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Força aumenta em 2 e seu valor de Constituição aumenta em 1.\n\n***Idade.*** Os meio-orcs amadurecem um pouco antes dos humanos, atingindo a idade adulta aos 14 anos. Eles envelhecem notavelmente mais rápido e, raramente, vivem mais de 75 anos.\n\n***Alinhamento.*** Meio-orcs tem um alinhamento inato ao caos devido aos seus parentes orcs e não são muito inclinados ao bem. Meio-orcs que cresceram entre orcs e desejam viver e estão dispostos a passar sua vida entre eles, tendem a ser malignos.\n\n***Tamanho.*** Meio-orcs são de certa forma maiores e mais largos que os humanos, medindo entre 1,80 metro e 2,10 metros. Seu tamanho é Médio.\n\n***Deslocamento.*** Seu deslocamento base de caminhada é 9 metros.\n\n***Visão no Escuro.*** Graças ao seu sangue ore, você possui uma visão superior no escuro. Você consegue enxergar até 18 metros na meia-luz como se fosse dia e, na escuridão, como se fosse meia-luz. Na escuridão você só consegue discernir tons de cinza.\n\n***Ameaçador.*** Você adquire proficiência na perícia Intimidação.\n\n***Vigor Implacável.*** Quando você é reduzido a 0 pontos de vida mas não é completamente morto, você pode voltar para 1 ponto de vida. Você não pode usar essa característica novamente até completar um descanso longo.\n\n***Ataques Selvagens.*** Ao obter um acerto crítico em um ataque com uma arma de combate corpo a corpo, você pode jogar novamente um dos dados de dano e adicionar o resultado ao dano extra do acerto crítico.\n\n***Idiomas.*** Você sabe falar, ler e escrever Comum, Orc. O Orc é um idioma ríspido, possuindo uma linguagem de consoantes duras. Ele não possui alfabeto próprio, mas usa o alfabeto Anão."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "str": 2,
+      "con": 1
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Orc"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:savage-attacks",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Savage Attacks",
+          "pt-BR": "Ataques Selvagens"
+        },
+        "description": {
+          "en": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.",
+          "pt-BR": "Ao obter um acerto crítico em um ataque com uma arma de combate corpo a corpo, você pode jogar novamente um dos dados de dano e adicionar o resultado ao dano extra do acerto crítico."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:relentless-endurance",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Relentless Endurance",
+          "pt-BR": "Vigor Implacável"
+        },
+        "description": {
+          "en": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. you cannot use this feature again until you finish a long rest.",
+          "pt-BR": "Quando você é reduzido a 0 pontos de vida mas não é completamente morto, você pode voltar para 1 ponto de vida. Você não pode usar essa característica novamente até completar um descanso longo."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:menacing",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Menacing",
+          "pt-BR": "Ameaçador"
+        },
+        "description": {
+          "en": "You gain proficiency in the Intimidation skill.",
+          "pt-BR": "Você adquire proficiência na perícia Intimidação."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "proficiency",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": null,
+            "target": "skill:intimidation",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "subraces": []
+  },
+  {
+    "id": "srd-5.1:race:halfling",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Halfling",
+      "pt-BR": "Pequenino"
+    },
+    "description": {
+      "en": "A halfling reaches adulthood at the age of 20 and generally lives into the middle of his or her second century.\n\nMost halflings are lawful good. As a rule, they are good-hearted and kind, hate to see others in pain, and have no tolerance for oppression. They are also very orderly and traditional, leaning heavily on the support of their community and the comfort of their old ways.\n\nHalflings average about 3 feet tall and weigh about 40 pounds. Your size is Small.\n\nYou can speak, read, and write Common and Halfling. The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling.",
+      "pt-BR": "*Seu halfling possui uma série de características em comum com todos os outros halflings.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Destreza aumenta em 2.\n\n***Idade.*** Um halfling atinge a idade adulta aos 20 anos e pode chegar a 150 anos.\n\n***Alinhamento.*** A maioria dos halflings é leal e boa. Via de regra, eles possuem um bom coração e são amáveis, odeiam ver o sofrimento dos outros e não toleram a opressão. Eles também são muito ordeiros e tradicionais, fortemente apegados à sua comunidade e ao conforto de suas antigas tradições.\n\n***Tamanho.*** Halflings medem cerca de 0,90 metro de altura e pesam aproximadamente 20 kg. Seu tamanho é Pequeno.\n\n***Deslocamento.***Seu deslocamento base de caminhada é 7,5 metros.\n\n***Sortudo.*** Sortudo Quando você obtiver um 1 natural em uma jogada de ataque, teste de Atributo ou teste de resistência, você pode jogar de novo o dado e deve utilizar o novo resultado.\n\n***Bravura.*** Bravura Você tem vantagem em testes de resistência contra ficar amedrontado.\n\n***Agilidade Halfling.*** Agilidade Halfling Você pode mover-se através do espaço de qualquer criatura que for de um tamanho maior que o seu.\n\n***Idiomas.*** Você pode falar, ler e escrever Comum e Halfling. A linguagem Halfling não é secreta, mas os halflings são relutantes em compartilhá-la com os outros. Eles escrevem muito pouco, por isso eles não possuem uma literatura rica. No entanto, sua tradição oral é muito forte. Quase todos os halflings falam o idioma Comum para conversar com as pessoas das terras que habitam, ou através das quais eles estejam viajando."
+    },
+    "size": "small",
+    "speedFt": 25,
+    "darkvisionFt": null,
+    "abilityBonuses": {
+      "dex": 2
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Halfling"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:brave",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Brave",
+          "pt-BR": "Corajoso"
+        },
+        "description": {
+          "en": "You have advantage on saving throw against being frightened.",
+          "pt-BR": "Você tem vantagem em salvaguardas contra ser amedrontado."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:halfling-nimbleness",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Halfling Nimbleness",
+          "pt-BR": "Agilidade Halfling"
+        },
+        "description": {
+          "en": "You can move through the space of any creature that is of a size larger than yours.",
+          "pt-BR": "Você pode mover-se através do espaço de qualquer criatura que for um nível de tamanho maior que o seu."
+        },
+        "level": null,
+        "effects": []
+      },
+      {
+        "id": "srd-5.1:trait:lucky",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Lucky",
+          "pt-BR": "Sortudo"
+        },
+        "description": {
+          "en": "When you roll a 1 on the d20 for an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll.",
+          "pt-BR": "Quando você obtiver um 1 natural em uma jogada de ataque, teste de atributo ou salvaguarda, você pode jogar de novo o dado e deve utilizar o novo resultado."
+        },
+        "level": null,
+        "effects": []
+      }
+    ],
+    "subraces": [
+      {
+        "id": "srd-5.1:subrace:lightfoot-halfling",
+        "raceId": "srd-5.1:race:halfling",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Lightfoot Halfling",
+          "pt-BR": "Halfling Pés-Ligeiros"
+        },
+        "description": {
+          "en": "As a lightfoot halfling, you can easily hide from notice, even using other people as cover. You're inclined to be affable and get along well with others. Lightfoots are more prone to wanderlust than other halflings, and often dwell alongside other races or take up a nomadic life.",
+          "pt-BR": "*Como um halfling pés-ligeiros, você pode esconder-se facilmente, mesmo usando apenas outras pessoas como cobertura.*\n\n*Pés-Ligeiros são mais propensos à vontade de viajar do que os outros halflings, e muitas vezes vivem ao lado de outras raças ou levam uma vida nômade.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Carisma aumenta em 1.\n\n***Furtividade Natural.*** Você pode tentar se esconder mesmo quando possuir apenas a cobertura de uma criatura que for no mínimo um nível de tamanho maior que o seu."
+        },
+        "abilityBonuses": {
+          "cha": 1
+        },
+        "proficiencies": [],
+        "languages": [],
+        "languageChoices": 0,
+        "cantripChoices": 0,
+        "cantripClassRef": null,
+        "traits": [
+          {
+            "id": "srd-5.1:trait:naturally-stealthy",
+            "source": "srd-5.1",
+            "name": {
+              "en": "Naturally Stealthy",
+              "pt-BR": "Furtividade Natural"
+            },
+            "description": {
+              "en": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.",
+              "pt-BR": "Você pode tentar se esconder mesmo quando possuir apenas a cobertura de uma criatura que for no mínimo um nível de tamanho maior que o seu."
+            },
+            "level": null,
+            "effects": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "srd-5.1:race:human",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Human",
+      "pt-BR": "Humano"
+    },
+    "description": {
+      "en": "Humans reach adulthood in their late teens and live less than a century.\n\nHumans tend toward no particular alignment. The best and the worst are found among them.\n\nHumans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.\n\nYou can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on.",
+      "pt-BR": "*É difícil fazer generalizações sobre os humanos, mas seu humano possui as seguintes características.*\n\n***Aumento no Valor de Atributo.*** Todos os seus valores de Atributo aumentam em 1.\n\n***Idade.*** Os humanos chegam à idade adulta no final da adolescência e vivem menos de um século.\n\n***Alinhamento.***Os humanos não possuem inclinação a nenhuma alinhamento em especial. Os melhores e os piores são encontrados entre eles.\n\n***Tamanho.*** Os humanos variam muito em altura e peso, podem ter quase 1,50 metro ou mais de 1,80 metro. Independentemente da sua posição entre esses valores, o seu tamanho é Médio.\n\n***Deslocamento.*** Seu deslocamento base de caminhada é 9 metros.\n\n***Idiomas.***Você pode falar, ler e escrever Comum e outro idioma adicional, à sua escolha. Os humanos normalmente aprendem os idiomas dos povos que convivem, incluindo dialetos obscuros. Eles gostam de rechear seu discurso com palavras emprestadas de outras línguas: xingamentos orcs, expressões musicais élficas, frases militares anãs e outros."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": null,
+    "abilityBonuses": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": 1,
+      "wis": 1,
+      "cha": 1
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common"
+    ],
+    "languageChoices": 1,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [],
+    "subraces": []
+  },
+  {
+    "id": "srd-5.1:race:tiefling",
+    "source": "srd-5.1",
+    "isCustom": false,
+    "name": {
+      "en": "Tiefling",
+      "pt-BR": "Tiefling"
+    },
+    "description": {
+      "en": "Tieflings mature at the same rate as humans but live a few years longer.\n\nTieflings might not have an innate tendency toward evil, but many of them end up there. Evil or not, an independent nature inclines many tieflings toward a chaotic alignment.\n\nTieflings are about the same size and build as humans. Your size is Medium.\n\nYou can speak, read, and write Common and Infernal.",
+      "pt-BR": "*Os tieflings compartilham certos traços raciais como resultado de sua descendência infernal.*\n\n***Aumento no Valor de Atributo.*** Seu valor de Inteligência aumenta em 1 e seu valor de Carisma aumenta em 2.\n\n***Idade.*** Os tieflings amadurecem ao mesmo tempo que os humanos, mas vivem alguns anos a mais.\n\n***Alinhamento.*** Tieflings não possuem um tendência inata ao mal, mas muitos acabam por abraçá-lo. Maligno ou não, uma natureza independente inclina a maioria dos tieflings ao alinhamento caótico.\n\n***Tamanho.*** Os tieflings possuem o mesmo tamanho e compleição dos humanos. Seu tamanho é Médio.\n\n***Deslocamento.***Seu deslocamento base de caminhada é 9 metros.\n\n***Visão no Escuro.*** Graças à sua herança infernal, você possui uma visão superior no escuro. Você consegue enxergar até 18 metros na meia-luz como se fosse dia e, na escuridão, como se fosse meia-luz. Na escuridão você só consegue discernir tons de cinza.\n\n***Resistência Infernal.*** Você possui resistência a dano ígneo.\n\n***Legado Infernal.*** Você conhece o truque Taumaturgia. Quando você atingir o 3° nível, você poderá conjurar a magia Repreensão Infernal como uma magia de 2° círculo. Quando você atingir o 5° nível, você também poderá conjurar a magia Escuridão. Você precisa terminar um descanso longo para poder usar as magias desse traço novamente. Sua Atributo de conjuração para essas magias é Carisma.\n\n***Idiomas.*** Você sabe falar, ler e escrever Comum e Infernal."
+    },
+    "size": "medium",
+    "speedFt": 30,
+    "darkvisionFt": 60,
+    "abilityBonuses": {
+      "int": 1,
+      "cha": 2
+    },
+    "abilityBonusChoices": 0,
+    "abilityBonusExcluded": [],
+    "languages": [
+      "Common",
+      "Infernal"
+    ],
+    "languageChoices": 0,
+    "skillChoicesCount": 0,
+    "skillChoicesFrom": [],
+    "proficiencies": [],
+    "traits": [
+      {
+        "id": "srd-5.1:trait:darkvision",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Darkvision",
+          "pt-BR": "Visão no Escuro"
+        },
+        "description": {
+          "en": "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray.",
+          "pt-BR": "Você enxerga na penumbra a até 18 metros como se fosse luz plena, e na escuridão como se fosse penumbra (em tons de cinza)."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "sense",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": 60,
+            "target": "darkvision",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:hellish-resistance",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Hellish Resistance",
+          "pt-BR": "Resistência Infernal"
+        },
+        "description": {
+          "en": "You have resistance to fire damage.",
+          "pt-BR": "Você possui resistência a dano ígneo."
+        },
+        "level": null,
+        "effects": [
+          {
+            "kind": "resistance",
+            "formula": null,
+            "when": null,
+            "allowShield": true,
+            "intValue": null,
+            "target": "fire",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "srd-5.1:trait:infernal-legacy",
+        "source": "srd-5.1",
+        "name": {
+          "en": "Infernal Legacy",
+          "pt-BR": "Legado Infernal"
+        },
+        "description": {
+          "en": "You know the thaumaturgy cantrip. When you reach 3rd level, you can cast the hellish rebuke spell as a 2nd-level spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the darkness spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.",
+          "pt-BR": "Você conhece o truque Taumaturgia. Quando você atingir o 3° nível, você poderá conjurar a magia Repreensão Infernal como uma magia de 2° círculo. Quando você atingir o 5° nível, você também poderá conjurar a magia Escuridão. Você precisa terminar um descanso longo para poder usar as magias desse traço novamente. Sua Atributo de conjuração para essas magias é Carisma."
+        },
+        "level": null,
+        "effects": []
+      }
+    ],
+    "subraces": []
+  }
+]

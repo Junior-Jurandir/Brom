@@ -95,9 +95,16 @@ class HtmlSanitizer {
       '\n\n',
     );
 
-    // 4. Strip any remaining HTML tags and decode entities.
+    // 4. Strip any remaining HTML tags, decode entities, and clean Foundry EN unit brackets.
     text = text.replaceAll(_genericTagPattern, '');
     text = _decodeHtmlEntities(text);
+    text = text.replaceAll(
+      RegExp(
+        r'\s*\[[^\]\n]*(?:ft\.?|foot|feet|mile|inch|pound|radius|cone|cube|line|sphere)[^\]\n]*\]',
+        caseSensitive: false,
+      ),
+      '',
+    );
 
     // 5. Clean whitespace per line while preserving paragraphs.
     final lines = text
@@ -113,7 +120,7 @@ class HtmlSanitizer {
     String markdown,
   ) {
     final pattern = RegExp(
-      r'\n*\*\*(?:Em Círculos Superiores|Em Níveis Superiores|At Higher Levels)\.?\*\*\s*',
+      r'\n*\*\*(?:Em C[iíï]rculos Superiores|Em N[ií]veis Superiores|At Higher Levels)\.?\*\*\s*',
       caseSensitive: false,
     );
     final match = pattern.firstMatch(markdown);

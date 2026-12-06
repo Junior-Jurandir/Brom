@@ -117,6 +117,15 @@ class AppLocalizationsPt extends AppLocalizations {
       'Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.';
 
   @override
+  String get homeRecentCharactersTitle => 'Personagens recentes';
+
+  @override
+  String get homeRecentCharactersEmpty => 'Nenhum personagem criado ainda.';
+
+  @override
+  String get homeCreateCharacterCta => 'Criar personagem';
+
+  @override
   String get homeActiveSourcesCardTitle => 'Fontes de conteúdo';
 
   @override
@@ -194,7 +203,490 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get charactersEmptyBody =>
-      'O construtor guiado de fichas (SRD 5.1) chegará no marco M2.';
+      'Crie seu primeiro herói seguindo as regras do SRD 5.1.';
+
+  @override
+  String get charactersNewButton => 'Novo personagem';
+
+  @override
+  String get charactersSearchHint =>
+      'Buscar personagem por nome, raça ou classe...';
+
+  @override
+  String get charactersEmptySearch =>
+      'Nenhum personagem encontrado para a busca atual.';
+
+  @override
+  String charactersLevelBadge(int level) {
+    return 'Nível $level';
+  }
+
+  @override
+  String get charactersDuplicate => 'Duplicar';
+
+  @override
+  String get charactersDeleteTitle => 'Excluir personagem?';
+
+  @override
+  String charactersDeleteBody(String name) {
+    return 'Tem certeza que deseja excluir \"$name\"? Esta ação não pode ser desfeita.';
+  }
+
+  @override
+  String charactersDuplicatedSnackbar(String name) {
+    return 'Cópia de \"$name\" criada.';
+  }
+
+  @override
+  String get builderTitle => 'Novo personagem (Nível 1)';
+
+  @override
+  String builderStepLabel(int current, int total, String title) {
+    return 'Passo $current de $total · $title';
+  }
+
+  @override
+  String get builderBack => 'Voltar';
+
+  @override
+  String get builderNext => 'Avançar';
+
+  @override
+  String get builderSave => 'Salvar personagem';
+
+  @override
+  String get builderStepRace => 'Raça';
+
+  @override
+  String get builderStepClass => 'Classe';
+
+  @override
+  String get builderStepAbilities => 'Atributos';
+
+  @override
+  String get builderStepBackground => 'Antecedente';
+
+  @override
+  String get builderStepProficiencies => 'Proficiências';
+
+  @override
+  String get builderStepEquipment => 'Equipamento';
+
+  @override
+  String get builderStepSpells => 'Magias';
+
+  @override
+  String get builderStepDetails => 'Detalhes';
+
+  @override
+  String get builderStepReview => 'Revisão';
+
+  @override
+  String get builderFreeModeLabel => 'Modo livre';
+
+  @override
+  String get builderFreeModeTooltip =>
+      'Permite salvar e escolher opções mesmo que ultrapassem limites do SRD 5.1.';
+
+  @override
+  String builderSpeedFt(int speed) {
+    return '$speed pés';
+  }
+
+  @override
+  String builderDarkvision(int ft) {
+    return 'Visão no Escuro $ft pés';
+  }
+
+  @override
+  String get builderSubraceTitle => 'Sub-raça';
+
+  @override
+  String get builderTraitsTitle => 'Traços raciais';
+
+  @override
+  String get builderDraconicAncestryTitle => 'Ancestralidade Dracônica';
+
+  @override
+  String get builderDraconicAncestryHint =>
+      'Escolha agora a linhagem do dragão (define sua Arma de Sopro e resistência elemental).';
+
+  @override
+  String builderHitDie(int die) {
+    return 'Dado de Vida: d$die';
+  }
+
+  @override
+  String get builderSavingThrowsLabel => 'Salvaguardas';
+
+  @override
+  String get builderSubclassLevel1Title => 'Subclasse (Nível 1)';
+
+  @override
+  String builderSubclassLaterTitle(int level) {
+    return 'Subclasse desbloqueada no nível $level';
+  }
+
+  @override
+  String builderSubclassLaterBody(int level, String subclasses) {
+    return 'No SRD 5.1 esta classe escolhe sua subclasse ao avançar ao nível $level: $subclasses. Você a selecionará na evolução.';
+  }
+
+  @override
+  String get builderClassHelpTooltip =>
+      'Seu Dado de Vida define os Pontos de Vida no 1º nível (máximo do dado + mod. de CON). Algumas classes escolhem sua subclasse já no nível 1.';
+
+  @override
+  String get builderAbilitiesHelpTooltip =>
+      'Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.';
+
+  @override
+  String get builderMethodPointBuy => 'Compra (27 pts)';
+
+  @override
+  String get builderMethodStandardArray => 'Conjunto Padrão';
+
+  @override
+  String get builderMethodRolled => 'Rolar 4d6';
+
+  @override
+  String builderPointsRemaining(int points) {
+    return 'Pontos restantes: $points';
+  }
+
+  @override
+  String get builderRerollAll => 'Rolar tudo novamente';
+
+  @override
+  String builderRaceAbilityPickTitle(int count) {
+    return 'Escolha +$count em atributos distintos';
+  }
+
+  @override
+  String get builderTotalPrefix => 'Total';
+
+  @override
+  String get builderBackgroundSkills => 'Perícias concedidas';
+
+  @override
+  String get builderBackgroundFeature => 'Característica do antecedente';
+
+  @override
+  String get builderSrdBackgroundBanner =>
+      'O SRD 5.1 gratuito inclui apenas o antecedente Acólito e a regra de criar um Antecedente Personalizado (2 perícias + 2 idiomas/ferramentas). Outros antecedentes podem ser importados em Fontes.';
+
+  @override
+  String get builderCustomBgTitle => 'Antecedente Personalizado (SRD 5.1)';
+
+  @override
+  String get builderCustomBgSubtitle =>
+      'Escolha 2 perícias, 2 idiomas ou ferramentas e um nome para seu antecedente.';
+
+  @override
+  String get builderCustomBgNameLabel => 'Nome do antecedente personalizado';
+
+  @override
+  String builderCustomBgSkillsTitle(int chosen) {
+    return 'Perícias ($chosen/2)';
+  }
+
+  @override
+  String builderCustomBgExtrasTitle(int chosen) {
+    return 'Idiomas e ferramentas ($chosen/2)';
+  }
+
+  @override
+  String get builderCustomBgFeatureNameLabel =>
+      'Nome da característica (opcional)';
+
+  @override
+  String get builderCustomBgFeatureDescLabel =>
+      'Descrição da característica (opcional)';
+
+  @override
+  String get builderCustomBgDefaultName => 'Antecedente Personalizado';
+
+  @override
+  String builderClassSkillsTitle(int chosen, int max) {
+    return 'Perícias da classe ($chosen/$max)';
+  }
+
+  @override
+  String builderRaceSkillsTitle(int chosen, int max) {
+    return 'Perícias raciais ($chosen/$max)';
+  }
+
+  @override
+  String builderLanguagesTitle(int chosen, int max) {
+    return 'Idiomas adicionais ($chosen/$max)';
+  }
+
+  @override
+  String builderToolsTitle(int chosen, int max) {
+    return 'Ferramenta ou instrumento ($chosen/$max)';
+  }
+
+  @override
+  String get builderHighElfCantripTitle =>
+      'Truque de Alto Elfo (lista de Mago)';
+
+  @override
+  String get builderEquipModePackage => 'Pacote inicial da classe';
+
+  @override
+  String builderEquipModeGold(int gp) {
+    return 'Ouro inicial ($gp PO média)';
+  }
+
+  @override
+  String get builderEquipFixedTitle => 'Equipamento garantido';
+
+  @override
+  String get builderKitContainsPrefix => 'Contém:';
+
+  @override
+  String get builderSpellsNotCasterLvl1 =>
+      'Esta classe não conjura magias no 1º nível.';
+
+  @override
+  String builderSpellsRuleKnownBanner(
+    String className,
+    int cantrips,
+    int spells,
+  ) {
+    return 'Pelas regras do SRD 5.1, $className no 1º nível conhece $cantrips truque(s) e $spells magia(s) de 1º círculo. Ative Modo Livre acima para remover os limites.';
+  }
+
+  @override
+  String builderSpellsRulePreparedBanner(
+    String className,
+    int cantrips,
+    int prepared,
+  ) {
+    return 'Pelas regras do SRD 5.1, $className no 1º nível conhece $cantrips truque(s) e tem acesso a toda a lista de 1º círculo (prepara até $prepared por dia após descanso longo).';
+  }
+
+  @override
+  String get builderSpellsSearchHint => 'Buscar magia na lista...';
+
+  @override
+  String builderSpellsLimitReached(int limit) {
+    return 'Limite do 1º nível pelo SRD 5.1 atingido ($limit). Desmarque outra ou ative Modo Livre.';
+  }
+
+  @override
+  String get builderSpellsViewDescription =>
+      'Toque para ver a descrição completa';
+
+  @override
+  String builderSpellsCantripsSection(int chosen, int max) {
+    return 'Truques ($chosen/$max)';
+  }
+
+  @override
+  String get builderSpellsFirstCircleSection => 'Magias de 1º Círculo';
+
+  @override
+  String builderSpellsKnownLimit(int chosen, int max) {
+    return 'Escolhidas: $chosen/$max';
+  }
+
+  @override
+  String builderSpellsPreparedInfo(int limit) {
+    return 'Classe de preparação: você poderá preparar até $limit magias após descanso longo.';
+  }
+
+  @override
+  String get builderAlwaysPreparedTag => 'Sempre preparada';
+
+  @override
+  String get builderNameLabel => 'Nome do personagem';
+
+  @override
+  String get builderDefaultHeroName => 'Herói Sem Nome';
+
+  @override
+  String get builderAlignmentLabel => 'Tendência';
+
+  @override
+  String get builderPersonalityLabel => 'Traços de personalidade';
+
+  @override
+  String get builderIdealsLabel => 'Ideais';
+
+  @override
+  String get builderBondsLabel => 'Vínculos';
+
+  @override
+  String get builderFlawsLabel => 'Defeitos';
+
+  @override
+  String get builderBackstoryLabel => 'História';
+
+  @override
+  String get builderReviewReady => 'Tudo pronto conforme as regras do SRD 5.1!';
+
+  @override
+  String get builderReviewPendingTitle => 'Pendências (você ainda pode salvar)';
+
+  @override
+  String get sheetHpLabel => 'Pontos de Vida';
+
+  @override
+  String sheetTempHpLabel(int temp) {
+    return 'Temp: +$temp';
+  }
+
+  @override
+  String get sheetAcLabel => 'CA';
+
+  @override
+  String get sheetInitiativeLabel => 'Iniciativa';
+
+  @override
+  String get sheetSpeedLabel => 'Deslocamento';
+
+  @override
+  String get sheetProficiencyLabel => 'Proficiência';
+
+  @override
+  String get sheetPassivePerceptionLabel => 'Perc. Passiva';
+
+  @override
+  String get sheetDamageAction => 'Dano';
+
+  @override
+  String get sheetHealAction => 'Cura';
+
+  @override
+  String get sheetShortRestAction => 'Descanso Curto';
+
+  @override
+  String get sheetLongRestAction => 'Descanso Longo';
+
+  @override
+  String get sheetShortRestTitle => 'Descanso Curto';
+
+  @override
+  String get sheetShortRestBody =>
+      'Recupera espaços de Pacto e permite gastar Dados de Vida disponíveis.';
+
+  @override
+  String sheetSpendHitDieLabel(int die) {
+    return 'Gastar 1 Dado de Vida (d$die)';
+  }
+
+  @override
+  String sheetHitDiceAvailable(int avail, int total) {
+    return 'Disponíveis: $avail/$total';
+  }
+
+  @override
+  String get sheetAmountPrompt => 'Quantidade';
+
+  @override
+  String get sheetLongRestCompleted =>
+      'Descanso longo concluído: PV e espaços restaurados.';
+
+  @override
+  String get sheetBreakdownTitle => 'Detalhamento de cálculo';
+
+  @override
+  String get sheetBreakdownTotal => 'Total';
+
+  @override
+  String get sheetTabCombat => 'Combate';
+
+  @override
+  String get sheetTabSkills => 'Perícias';
+
+  @override
+  String get sheetTabSpells => 'Magias';
+
+  @override
+  String get sheetTabInventory => 'Inventário';
+
+  @override
+  String get sheetTabDetails => 'Detalhes';
+
+  @override
+  String get sheetSavingThrowsSection => 'Salvaguardas';
+
+  @override
+  String get sheetAttacksSection => 'Ataques';
+
+  @override
+  String get sheetFeaturesSection => 'Características e traços';
+
+  @override
+  String get sheetResistancesSection => 'Resistências';
+
+  @override
+  String get sheetSensesSection => 'Sentidos';
+
+  @override
+  String get sheetSkillPassivePrefix => 'Passiva';
+
+  @override
+  String get sheetSpellDcLabel => 'CD da Magia';
+
+  @override
+  String get sheetSpellAttackLabel => 'Ataque Mágico';
+
+  @override
+  String get sheetSpellSlotsSection => 'Espaços de Magia';
+
+  @override
+  String sheetPactSlotsLabel(int level) {
+    return 'Magia de Pacto (Círculo $level)';
+  }
+
+  @override
+  String sheetSpellCircleTitle(int circle) {
+    return '$circleº Círculo';
+  }
+
+  @override
+  String get sheetCantripsTitle => 'Truques';
+
+  @override
+  String get sheetNoSpellsYet => 'Nenhuma magia vinculada ainda.';
+
+  @override
+  String sheetCarryWeightLabel(String carried, String capacity) {
+    return 'Carga: $carried / $capacity';
+  }
+
+  @override
+  String get sheetEncumberedLabel => 'Sobrecarregado';
+
+  @override
+  String sheetAttunementLabel(int used, int max) {
+    return 'Sintonização: $used/$max';
+  }
+
+  @override
+  String get sheetEquippedLabel => 'Equipado';
+
+  @override
+  String get sheetAttunedLabel => 'Sintonizado';
+
+  @override
+  String sheetKitItemsCount(int count) {
+    return 'Kit com $count itens internos';
+  }
+
+  @override
+  String get sheetNoItemsYet => 'Inventário vazio.';
+
+  @override
+  String get sheetLanguagesSection => 'Idiomas';
+
+  @override
+  String get sheetProficienciesSection => 'Proficiências';
+
+  @override
+  String get sheetNotFound => 'Personagem não encontrado.';
 
   @override
   String get compendiumTitle => 'Compêndio';
@@ -400,6 +892,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get itemMagicBonusSection => 'Bônus mágicos';
 
   @override
+  String get itemPackContentsSection => 'Conteúdo do kit';
+
+  @override
   String get itemDuplicateCustom => 'Duplicar como personalizado';
 
   @override
@@ -514,7 +1009,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutVersionLabel =>
-      'Versão 0.1.0 (Marco M1 · Conteúdo e Compêndio)';
+      'Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

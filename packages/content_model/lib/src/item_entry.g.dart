@@ -118,6 +118,11 @@ _ItemEntry _$ItemEntryFromJson(Map<String, dynamic> json) => _ItemEntry(
   magicBonus: json['magicBonus'] == null
       ? null
       : MagicBonus.fromJson(json['magicBonus'] as Map<String, dynamic>),
+  packContents:
+      (json['packContents'] as List<dynamic>?)
+          ?.map((e) => EquipmentGrant.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <EquipmentGrant>[],
   description: LocalizedText.fromJson(
     json['description'] as Map<String, dynamic>,
   ),
@@ -141,6 +146,7 @@ Map<String, dynamic> _$ItemEntryToJson(_ItemEntry instance) =>
       'weapon': instance.weapon,
       'armor': instance.armor,
       'magicBonus': instance.magicBonus,
+      'packContents': instance.packContents,
       'description': instance.description,
       'tags': instance.tags,
     };

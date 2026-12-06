@@ -52,7 +52,23 @@ class Favorites extends Table {
   Set<Column<Object>> get primaryKey => {entryId};
 }
 
-@DriftDatabase(tables: [AppSettings, ContentPacks, ContentEntries, Favorites])
+/// Saved player characters (choices + mutable state; derived values never stored).
+class Characters extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get summary => text()();
+  IntColumn get totalLevel => integer()();
+  TextColumn get documentJson => text()();
+  IntColumn get schemaVersion => integer().withDefault(const Constant(1))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [AppSettings, ContentPacks, ContentEntries, Favorites, Characters],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -60,7 +76,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +88,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(contentPacks);
         await m.createTable(contentEntries);
         await m.createTable(favorites);
+      }
+      if (from < 3) {
+        await m.createTable(characters);
       }
     },
   );

@@ -1,4 +1,8 @@
+import 'dart:io';
+
+import 'package:content_model/content_model.dart';
 import 'package:content_pipeline/content_pipeline.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 void main() {
@@ -36,6 +40,48 @@ void main() {
       expect(
         () => SrdBuilder.assertNot2024File('compendium/dnd5e.spells.json'),
         returnsNormally,
+      );
+    });
+
+    test('builds 9 SRD 5.1 races, 12 classes, 12 subclasses, 1 background', () {
+      final repoRoot = Directory.current.path.endsWith('content_pipeline')
+          ? Directory.current.parent.parent.path
+          : Directory.current.path;
+      final stats = SrdCharacterBuilder.build(
+        seedDir: p.join(
+          repoRoot,
+          'tool',
+          'content_pipeline',
+          'seed',
+          'srd-5.1',
+        ),
+        babeleDir: p.join(
+          repoRoot,
+          'referencias',
+          'decito-dnd5e-pt-br',
+          'compendium',
+        ),
+        guardNot2024: SrdBuilder.assertNot2024File,
+      );
+
+      expect(stats.racesTotal, 9);
+      expect(stats.classesTotal, 12);
+      expect(stats.subclassesTotal, 12);
+      expect(stats.backgroundsTotal, greaterThanOrEqualTo(1));
+
+      final dwarf = stats.races.firstWhere((r) => r.id == 'srd-5.1:race:dwarf');
+      expect(
+        dwarf.traits.expand((t) => t.effects).map((e) => e.kind),
+        contains(FeatureEffectKind.heavyArmorSpeedIgnore),
+      );
+      final barbarian = stats.classes.firstWhere(
+        (c) => c.id == 'srd-5.1:class:barbarian',
+      );
+      expect(
+        barbarian.featuresByLevel[1]!
+            .expand((f) => f.effects)
+            .map((e) => e.formula),
+        contains('10 + dex + con'),
       );
     });
   });

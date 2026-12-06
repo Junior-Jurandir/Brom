@@ -295,6 +295,24 @@ abstract class AppLocalizations {
   /// **'Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.'**
   String get homeGreetingBody;
 
+  /// No description provided for @homeRecentCharactersTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagens recentes'**
+  String get homeRecentCharactersTitle;
+
+  /// No description provided for @homeRecentCharactersEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum personagem criado ainda.'**
+  String get homeRecentCharactersEmpty;
+
+  /// No description provided for @homeCreateCharacterCta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar personagem'**
+  String get homeCreateCharacterCta;
+
   /// No description provided for @homeActiveSourcesCardTitle.
   ///
   /// In pt, this message translates to:
@@ -428,8 +446,808 @@ abstract class AppLocalizations {
   /// No description provided for @charactersEmptyBody.
   ///
   /// In pt, this message translates to:
-  /// **'O construtor guiado de fichas (SRD 5.1) chegará no marco M2.'**
+  /// **'Crie seu primeiro herói seguindo as regras do SRD 5.1.'**
   String get charactersEmptyBody;
+
+  /// No description provided for @charactersNewButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo personagem'**
+  String get charactersNewButton;
+
+  /// No description provided for @charactersSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar personagem por nome, raça ou classe...'**
+  String get charactersSearchHint;
+
+  /// No description provided for @charactersEmptySearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum personagem encontrado para a busca atual.'**
+  String get charactersEmptySearch;
+
+  /// No description provided for @charactersLevelBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nível {level}'**
+  String charactersLevelBadge(int level);
+
+  /// No description provided for @charactersDuplicate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar'**
+  String get charactersDuplicate;
+
+  /// No description provided for @charactersDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir personagem?'**
+  String get charactersDeleteTitle;
+
+  /// No description provided for @charactersDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir \"{name}\"? Esta ação não pode ser desfeita.'**
+  String charactersDeleteBody(String name);
+
+  /// No description provided for @charactersDuplicatedSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cópia de \"{name}\" criada.'**
+  String charactersDuplicatedSnackbar(String name);
+
+  /// No description provided for @builderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo personagem (Nível 1)'**
+  String get builderTitle;
+
+  /// No description provided for @builderStepLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {current} de {total} · {title}'**
+  String builderStepLabel(int current, int total, String title);
+
+  /// No description provided for @builderBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get builderBack;
+
+  /// No description provided for @builderNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avançar'**
+  String get builderNext;
+
+  /// No description provided for @builderSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar personagem'**
+  String get builderSave;
+
+  /// No description provided for @builderStepRace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Raça'**
+  String get builderStepRace;
+
+  /// No description provided for @builderStepClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get builderStepClass;
+
+  /// No description provided for @builderStepAbilities.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atributos'**
+  String get builderStepAbilities;
+
+  /// No description provided for @builderStepBackground.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antecedente'**
+  String get builderStepBackground;
+
+  /// No description provided for @builderStepProficiencies.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proficiências'**
+  String get builderStepProficiencies;
+
+  /// No description provided for @builderStepEquipment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Equipamento'**
+  String get builderStepEquipment;
+
+  /// No description provided for @builderStepSpells.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magias'**
+  String get builderStepSpells;
+
+  /// No description provided for @builderStepDetails.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes'**
+  String get builderStepDetails;
+
+  /// No description provided for @builderStepReview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisão'**
+  String get builderStepReview;
+
+  /// No description provided for @builderFreeModeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo livre'**
+  String get builderFreeModeLabel;
+
+  /// No description provided for @builderFreeModeTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permite salvar e escolher opções mesmo que ultrapassem limites do SRD 5.1.'**
+  String get builderFreeModeTooltip;
+
+  /// No description provided for @builderSpeedFt.
+  ///
+  /// In pt, this message translates to:
+  /// **'{speed} pés'**
+  String builderSpeedFt(int speed);
+
+  /// No description provided for @builderDarkvision.
+  ///
+  /// In pt, this message translates to:
+  /// **'Visão no Escuro {ft} pés'**
+  String builderDarkvision(int ft);
+
+  /// No description provided for @builderSubraceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sub-raça'**
+  String get builderSubraceTitle;
+
+  /// No description provided for @builderTraitsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Traços raciais'**
+  String get builderTraitsTitle;
+
+  /// No description provided for @builderDraconicAncestryTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ancestralidade Dracônica'**
+  String get builderDraconicAncestryTitle;
+
+  /// No description provided for @builderDraconicAncestryHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha agora a linhagem do dragão (define sua Arma de Sopro e resistência elemental).'**
+  String get builderDraconicAncestryHint;
+
+  /// No description provided for @builderHitDie.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dado de Vida: d{die}'**
+  String builderHitDie(int die);
+
+  /// No description provided for @builderSavingThrowsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvaguardas'**
+  String get builderSavingThrowsLabel;
+
+  /// No description provided for @builderSubclassLevel1Title.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subclasse (Nível 1)'**
+  String get builderSubclassLevel1Title;
+
+  /// No description provided for @builderSubclassLaterTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subclasse desbloqueada no nível {level}'**
+  String builderSubclassLaterTitle(int level);
+
+  /// No description provided for @builderSubclassLaterBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'No SRD 5.1 esta classe escolhe sua subclasse ao avançar ao nível {level}: {subclasses}. Você a selecionará na evolução.'**
+  String builderSubclassLaterBody(int level, String subclasses);
+
+  /// No description provided for @builderClassHelpTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu Dado de Vida define os Pontos de Vida no 1º nível (máximo do dado + mod. de CON). Algumas classes escolhem sua subclasse já no nível 1.'**
+  String get builderClassHelpTooltip;
+
+  /// No description provided for @builderAbilitiesHelpTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.'**
+  String get builderAbilitiesHelpTooltip;
+
+  /// No description provided for @builderMethodPointBuy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra (27 pts)'**
+  String get builderMethodPointBuy;
+
+  /// No description provided for @builderMethodStandardArray.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conjunto Padrão'**
+  String get builderMethodStandardArray;
+
+  /// No description provided for @builderMethodRolled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar 4d6'**
+  String get builderMethodRolled;
+
+  /// No description provided for @builderPointsRemaining.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos restantes: {points}'**
+  String builderPointsRemaining(int points);
+
+  /// No description provided for @builderRerollAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar tudo novamente'**
+  String get builderRerollAll;
+
+  /// No description provided for @builderRaceAbilityPickTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha +{count} em atributos distintos'**
+  String builderRaceAbilityPickTitle(int count);
+
+  /// No description provided for @builderTotalPrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total'**
+  String get builderTotalPrefix;
+
+  /// No description provided for @builderBackgroundSkills.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias concedidas'**
+  String get builderBackgroundSkills;
+
+  /// No description provided for @builderBackgroundFeature.
+  ///
+  /// In pt, this message translates to:
+  /// **'Característica do antecedente'**
+  String get builderBackgroundFeature;
+
+  /// No description provided for @builderSrdBackgroundBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'O SRD 5.1 gratuito inclui apenas o antecedente Acólito e a regra de criar um Antecedente Personalizado (2 perícias + 2 idiomas/ferramentas). Outros antecedentes podem ser importados em Fontes.'**
+  String get builderSrdBackgroundBanner;
+
+  /// No description provided for @builderCustomBgTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antecedente Personalizado (SRD 5.1)'**
+  String get builderCustomBgTitle;
+
+  /// No description provided for @builderCustomBgSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha 2 perícias, 2 idiomas ou ferramentas e um nome para seu antecedente.'**
+  String get builderCustomBgSubtitle;
+
+  /// No description provided for @builderCustomBgNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do antecedente personalizado'**
+  String get builderCustomBgNameLabel;
+
+  /// No description provided for @builderCustomBgSkillsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias ({chosen}/2)'**
+  String builderCustomBgSkillsTitle(int chosen);
+
+  /// No description provided for @builderCustomBgExtrasTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idiomas e ferramentas ({chosen}/2)'**
+  String builderCustomBgExtrasTitle(int chosen);
+
+  /// No description provided for @builderCustomBgFeatureNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da característica (opcional)'**
+  String get builderCustomBgFeatureNameLabel;
+
+  /// No description provided for @builderCustomBgFeatureDescLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição da característica (opcional)'**
+  String get builderCustomBgFeatureDescLabel;
+
+  /// No description provided for @builderCustomBgDefaultName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antecedente Personalizado'**
+  String get builderCustomBgDefaultName;
+
+  /// No description provided for @builderClassSkillsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias da classe ({chosen}/{max})'**
+  String builderClassSkillsTitle(int chosen, int max);
+
+  /// No description provided for @builderRaceSkillsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias raciais ({chosen}/{max})'**
+  String builderRaceSkillsTitle(int chosen, int max);
+
+  /// No description provided for @builderLanguagesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idiomas adicionais ({chosen}/{max})'**
+  String builderLanguagesTitle(int chosen, int max);
+
+  /// No description provided for @builderToolsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ferramenta ou instrumento ({chosen}/{max})'**
+  String builderToolsTitle(int chosen, int max);
+
+  /// No description provided for @builderHighElfCantripTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Truque de Alto Elfo (lista de Mago)'**
+  String get builderHighElfCantripTitle;
+
+  /// No description provided for @builderEquipModePackage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacote inicial da classe'**
+  String get builderEquipModePackage;
+
+  /// No description provided for @builderEquipModeGold.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouro inicial ({gp} PO média)'**
+  String builderEquipModeGold(int gp);
+
+  /// No description provided for @builderEquipFixedTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Equipamento garantido'**
+  String get builderEquipFixedTitle;
+
+  /// No description provided for @builderKitContainsPrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contém:'**
+  String get builderKitContainsPrefix;
+
+  /// No description provided for @builderSpellsNotCasterLvl1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta classe não conjura magias no 1º nível.'**
+  String get builderSpellsNotCasterLvl1;
+
+  /// No description provided for @builderSpellsRuleKnownBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelas regras do SRD 5.1, {className} no 1º nível conhece {cantrips} truque(s) e {spells} magia(s) de 1º círculo. Ative Modo Livre acima para remover os limites.'**
+  String builderSpellsRuleKnownBanner(
+    String className,
+    int cantrips,
+    int spells,
+  );
+
+  /// No description provided for @builderSpellsRulePreparedBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelas regras do SRD 5.1, {className} no 1º nível conhece {cantrips} truque(s) e tem acesso a toda a lista de 1º círculo (prepara até {prepared} por dia após descanso longo).'**
+  String builderSpellsRulePreparedBanner(
+    String className,
+    int cantrips,
+    int prepared,
+  );
+
+  /// No description provided for @builderSpellsSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar magia na lista...'**
+  String get builderSpellsSearchHint;
+
+  /// No description provided for @builderSpellsLimitReached.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite do 1º nível pelo SRD 5.1 atingido ({limit}). Desmarque outra ou ative Modo Livre.'**
+  String builderSpellsLimitReached(int limit);
+
+  /// No description provided for @builderSpellsViewDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para ver a descrição completa'**
+  String get builderSpellsViewDescription;
+
+  /// No description provided for @builderSpellsCantripsSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Truques ({chosen}/{max})'**
+  String builderSpellsCantripsSection(int chosen, int max);
+
+  /// No description provided for @builderSpellsFirstCircleSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magias de 1º Círculo'**
+  String get builderSpellsFirstCircleSection;
+
+  /// No description provided for @builderSpellsKnownLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhidas: {chosen}/{max}'**
+  String builderSpellsKnownLimit(int chosen, int max);
+
+  /// No description provided for @builderSpellsPreparedInfo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe de preparação: você poderá preparar até {limit} magias após descanso longo.'**
+  String builderSpellsPreparedInfo(int limit);
+
+  /// No description provided for @builderAlwaysPreparedTag.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sempre preparada'**
+  String get builderAlwaysPreparedTag;
+
+  /// No description provided for @builderNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do personagem'**
+  String get builderNameLabel;
+
+  /// No description provided for @builderDefaultHeroName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Herói Sem Nome'**
+  String get builderDefaultHeroName;
+
+  /// No description provided for @builderAlignmentLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tendência'**
+  String get builderAlignmentLabel;
+
+  /// No description provided for @builderPersonalityLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Traços de personalidade'**
+  String get builderPersonalityLabel;
+
+  /// No description provided for @builderIdealsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ideais'**
+  String get builderIdealsLabel;
+
+  /// No description provided for @builderBondsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vínculos'**
+  String get builderBondsLabel;
+
+  /// No description provided for @builderFlawsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Defeitos'**
+  String get builderFlawsLabel;
+
+  /// No description provided for @builderBackstoryLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'História'**
+  String get builderBackstoryLabel;
+
+  /// No description provided for @builderReviewReady.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo pronto conforme as regras do SRD 5.1!'**
+  String get builderReviewReady;
+
+  /// No description provided for @builderReviewPendingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pendências (você ainda pode salvar)'**
+  String get builderReviewPendingTitle;
+
+  /// No description provided for @sheetHpLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos de Vida'**
+  String get sheetHpLabel;
+
+  /// No description provided for @sheetTempHpLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Temp: +{temp}'**
+  String sheetTempHpLabel(int temp);
+
+  /// No description provided for @sheetAcLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'CA'**
+  String get sheetAcLabel;
+
+  /// No description provided for @sheetInitiativeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciativa'**
+  String get sheetInitiativeLabel;
+
+  /// No description provided for @sheetSpeedLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deslocamento'**
+  String get sheetSpeedLabel;
+
+  /// No description provided for @sheetProficiencyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proficiência'**
+  String get sheetProficiencyLabel;
+
+  /// No description provided for @sheetPassivePerceptionLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perc. Passiva'**
+  String get sheetPassivePerceptionLabel;
+
+  /// No description provided for @sheetDamageAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dano'**
+  String get sheetDamageAction;
+
+  /// No description provided for @sheetHealAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cura'**
+  String get sheetHealAction;
+
+  /// No description provided for @sheetShortRestAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descanso Curto'**
+  String get sheetShortRestAction;
+
+  /// No description provided for @sheetLongRestAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descanso Longo'**
+  String get sheetLongRestAction;
+
+  /// No description provided for @sheetShortRestTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descanso Curto'**
+  String get sheetShortRestTitle;
+
+  /// No description provided for @sheetShortRestBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recupera espaços de Pacto e permite gastar Dados de Vida disponíveis.'**
+  String get sheetShortRestBody;
+
+  /// No description provided for @sheetSpendHitDieLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gastar 1 Dado de Vida (d{die})'**
+  String sheetSpendHitDieLabel(int die);
+
+  /// No description provided for @sheetHitDiceAvailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disponíveis: {avail}/{total}'**
+  String sheetHitDiceAvailable(int avail, int total);
+
+  /// No description provided for @sheetAmountPrompt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantidade'**
+  String get sheetAmountPrompt;
+
+  /// No description provided for @sheetLongRestCompleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descanso longo concluído: PV e espaços restaurados.'**
+  String get sheetLongRestCompleted;
+
+  /// No description provided for @sheetBreakdownTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhamento de cálculo'**
+  String get sheetBreakdownTitle;
+
+  /// No description provided for @sheetBreakdownTotal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total'**
+  String get sheetBreakdownTotal;
+
+  /// No description provided for @sheetTabCombat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Combate'**
+  String get sheetTabCombat;
+
+  /// No description provided for @sheetTabSkills.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perícias'**
+  String get sheetTabSkills;
+
+  /// No description provided for @sheetTabSpells.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magias'**
+  String get sheetTabSpells;
+
+  /// No description provided for @sheetTabInventory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inventário'**
+  String get sheetTabInventory;
+
+  /// No description provided for @sheetTabDetails.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes'**
+  String get sheetTabDetails;
+
+  /// No description provided for @sheetSavingThrowsSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvaguardas'**
+  String get sheetSavingThrowsSection;
+
+  /// No description provided for @sheetAttacksSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ataques'**
+  String get sheetAttacksSection;
+
+  /// No description provided for @sheetFeaturesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Características e traços'**
+  String get sheetFeaturesSection;
+
+  /// No description provided for @sheetResistancesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resistências'**
+  String get sheetResistancesSection;
+
+  /// No description provided for @sheetSensesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sentidos'**
+  String get sheetSensesSection;
+
+  /// No description provided for @sheetSkillPassivePrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passiva'**
+  String get sheetSkillPassivePrefix;
+
+  /// No description provided for @sheetSpellDcLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'CD da Magia'**
+  String get sheetSpellDcLabel;
+
+  /// No description provided for @sheetSpellAttackLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ataque Mágico'**
+  String get sheetSpellAttackLabel;
+
+  /// No description provided for @sheetSpellSlotsSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaços de Magia'**
+  String get sheetSpellSlotsSection;
+
+  /// No description provided for @sheetPactSlotsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magia de Pacto (Círculo {level})'**
+  String sheetPactSlotsLabel(int level);
+
+  /// No description provided for @sheetSpellCircleTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{circle}º Círculo'**
+  String sheetSpellCircleTitle(int circle);
+
+  /// No description provided for @sheetCantripsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Truques'**
+  String get sheetCantripsTitle;
+
+  /// No description provided for @sheetNoSpellsYet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma magia vinculada ainda.'**
+  String get sheetNoSpellsYet;
+
+  /// No description provided for @sheetCarryWeightLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carga: {carried} / {capacity}'**
+  String sheetCarryWeightLabel(String carried, String capacity);
+
+  /// No description provided for @sheetEncumberedLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobrecarregado'**
+  String get sheetEncumberedLabel;
+
+  /// No description provided for @sheetAttunementLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sintonização: {used}/{max}'**
+  String sheetAttunementLabel(int used, int max);
+
+  /// No description provided for @sheetEquippedLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Equipado'**
+  String get sheetEquippedLabel;
+
+  /// No description provided for @sheetAttunedLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sintonizado'**
+  String get sheetAttunedLabel;
+
+  /// No description provided for @sheetKitItemsCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Kit com {count} itens internos'**
+  String sheetKitItemsCount(int count);
+
+  /// No description provided for @sheetNoItemsYet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inventário vazio.'**
+  String get sheetNoItemsYet;
+
+  /// No description provided for @sheetLanguagesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idiomas'**
+  String get sheetLanguagesSection;
+
+  /// No description provided for @sheetProficienciesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Proficiências'**
+  String get sheetProficienciesSection;
+
+  /// No description provided for @sheetNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagem não encontrado.'**
+  String get sheetNotFound;
 
   /// No description provided for @compendiumTitle.
   ///
@@ -827,6 +1645,12 @@ abstract class AppLocalizations {
   /// **'Bônus mágicos'**
   String get itemMagicBonusSection;
 
+  /// No description provided for @itemPackContentsSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo do kit'**
+  String get itemPackContentsSection;
+
   /// No description provided for @itemDuplicateCustom.
   ///
   /// In pt, this message translates to:
@@ -1046,7 +1870,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.1.0 (Marco M1 · Conteúdo e Compêndio)'**
+  /// **'Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

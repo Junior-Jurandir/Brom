@@ -2,6 +2,8 @@ import 'package:brom/app/providers.dart';
 import 'package:brom/app/shell/app_shell.dart';
 import 'package:brom/features/brom/presentation/brom_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaigns_screen.dart';
+import 'package:brom/features/characters/presentation/character_builder_screen.dart';
+import 'package:brom/features/characters/presentation/character_sheet_screen.dart';
 import 'package:brom/features/characters/presentation/characters_screen.dart';
 import 'package:brom/features/compendium/presentation/compendium_screen.dart';
 import 'package:brom/features/compendium/presentation/item_detail_screen.dart';
@@ -100,6 +102,20 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
         parentNavigatorKey: _rootNavigatorKey,
         path: '/about',
         builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/characters/new',
+        builder: (context, state) => const CharacterBuilderScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/characters/:characterId',
+        builder: (context, state) => CharacterSheetScreen(
+          characterId: Uri.decodeComponent(
+            state.pathParameters['characterId']!,
+          ),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,

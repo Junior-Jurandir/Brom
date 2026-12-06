@@ -247,6 +247,48 @@ class ItemDetailScreen extends ConsumerWidget {
               ],
               const SizedBox(height: 16),
               SimpleMarkdownView(data: desc.text),
+              if (item.packContents.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.itemPackContentsSection,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        for (final grant in item.packContents)
+                          Builder(
+                            builder: (context) {
+                              final subItem = ref
+                                  .watch(activeContentIndexProvider)
+                                  .value
+                                  ?.itemById(grant.itemRef);
+                              final subName =
+                                  subItem?.name.resolve().text ??
+                                  grant.itemRef.split(':').last;
+                              return ListTile(
+                                dense: true,
+                                contentPadding: EdgeInsets.zero,
+                                title: Text('${grant.qty}× $subName'),
+                                trailing: const Icon(
+                                  Icons.chevron_right,
+                                  size: 18,
+                                ),
+                                onTap: () => context.push(
+                                  '/compendium/items/${Uri.encodeComponent(grant.itemRef)}',
+                                ),
+                              );
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               OutlinedButton.icon(
                 onPressed: () async {

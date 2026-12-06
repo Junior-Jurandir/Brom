@@ -23,17 +23,38 @@ void main() {
     await db.close();
   });
 
-  test('seeds 319 SRD 5.1 spells in pt-BR and 622 items', () async {
-    final packs = await repo.watchPacks().first;
-    expect(packs.map((p) => p.id), containsAll(['srd-5.1', 'my-content']));
+  test(
+    'seeds 319 SRD 5.1 spells, 622 items, 9 races, 12 classes, 1 background',
+    () async {
+      final packs = await repo.watchPacks().first;
+      expect(packs.map((p) => p.id), containsAll(['srd-5.1', 'my-content']));
 
-    final spells = await repo.watchActiveSpells().first;
-    expect(spells.length, 319);
-    expect(spells.every((s) => (s.name.ptBr ?? '').isNotEmpty), isTrue);
+      final spells = await repo.watchActiveSpells().first;
+      expect(spells.length, 319);
+      expect(spells.every((s) => (s.name.ptBr ?? '').isNotEmpty), isTrue);
 
-    final items = await repo.watchActiveItems().first;
-    expect(items.length, 622);
-  });
+      final items = await repo.watchActiveItems().first;
+      expect(items.length, 622);
+      final kits = items.where((i) => i.category == ItemCategory.pack).toList();
+      expect(kits.length, 7);
+      expect(kits.every((k) => k.packContents.isNotEmpty), isTrue);
+
+      final fireball = spells.firstWhere(
+        (s) => s.id == 'srd-5.1:spell:fireball',
+      );
+      expect(
+        fireball.description.resolve().text,
+        isNot(contains('foot-radius')),
+      );
+
+      final index = await repo.watchActiveContentIndex().first;
+      expect(index.races.length, 9);
+      expect(index.classes.length, 12);
+      expect(index.backgrounds.length, 1);
+      expect(index.spells.length, 319);
+      expect(index.items.length, 622);
+    },
+  );
 
   test('searches accent-insensitively in pt-BR and EN', () async {
     final spells = await repo.watchActiveSpells().first;

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:content_model/content_model.dart';
 import 'package:content_pipeline/src/html_sanitizer.dart';
+import 'package:content_pipeline/src/srd_character_builder.dart';
 import 'package:path/path.dart' as p;
 
 /// Summary statistics emitted after running [SrdBuilder.build].
@@ -13,6 +14,7 @@ class PipelineStats {
     required this.itemsTotal,
     required this.itemsTranslated,
     required this.untranslatedItems,
+    required this.characterStats,
   });
 
   final int spellsTotal;
@@ -20,6 +22,7 @@ class PipelineStats {
   final int itemsTotal;
   final int itemsTranslated;
   final List<String> untranslatedItems;
+  final CharacterContentStats characterStats;
 }
 
 /// Builds deterministic `assets/content/srd-5.1/` JSON assets from the SRD 5.1
@@ -212,7 +215,7 @@ class SrdBuilder {
     const manifest = ContentPackManifest(
       id: packId,
       name: 'SRD 5.1 (pt-BR)',
-      version: '1.0.0',
+      version: '1.2.0',
       rulesVersion: 'srd-5.1',
       authors: [
         'Wizards of the Coast (SRD 5.1 CC-BY-4.0)',
@@ -235,6 +238,21 @@ class SrdBuilder {
       '${encoder.convert(items.map((i) => i.toJson()).toList())}\n',
     );
 
+    final charStats = SrdCharacterBuilder.build(
+      seedDir: seedDir,
+      babeleDir: babeleDir,
+      guardNot2024: assertNot2024File,
+    );
+    File(p.join(outDir, 'races.json')).writeAsStringSync(
+      '${encoder.convert(charStats.races.map((r) => r.toJson()).toList())}\n',
+    );
+    File(p.join(outDir, 'classes.json')).writeAsStringSync(
+      '${encoder.convert(charStats.classes.map((c) => c.toJson()).toList())}\n',
+    );
+    File(p.join(outDir, 'backgrounds.json')).writeAsStringSync(
+      '${encoder.convert(charStats.backgrounds.map((b) => b.toJson()).toList())}\n',
+    );
+
     untranslatedItems.sort();
     _writeCoverageReport(
       path: p.join(repoRoot, 'tool', 'content_pipeline', 'coverage_report.md'),
@@ -243,6 +261,7 @@ class SrdBuilder {
       itemsTotal: items.length,
       itemsTranslated: itemsTranslated,
       untranslatedItems: untranslatedItems,
+      characterStats: charStats,
     );
 
     return PipelineStats(
@@ -251,6 +270,7 @@ class SrdBuilder {
       itemsTotal: items.length,
       itemsTranslated: itemsTranslated,
       untranslatedItems: untranslatedItems,
+      characterStats: charStats,
     );
   }
 
@@ -596,19 +616,39 @@ class SrdBuilder {
     final weightRaw = raw['weight'];
     final weightLb = weightRaw is num ? weightRaw.toDouble() : null;
 
+    final packContents = (raw['contents'] as List<Object?>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map((c) {
+          final itemObj = c['item'] as Map<String, dynamic>?;
+          final itemSlug = itemObj?['index'] as String?;
+          if (itemSlug == null) return null;
+          return EquipmentGrant(
+            itemRef: '$packId:item:$itemSlug',
+            qty: c['quantity'] as int? ?? 1,
+          );
+        })
+        .whereType<EquipmentGrant>()
+        .toList();
+
+    const fallbackPackNamesPt = {
+      'little-bag-of-sand': 'Saquinho de Areia',
+      'string-10-feet': 'Barbante (3 metros)',
+    };
+    final effectivePtName = (ptName != null && ptName.trim().isNotEmpty)
+        ? ptName.trim()
+        : fallbackPackNamesPt[slug];
+
     return ItemEntry(
       id: '$packId:item:$slug',
       source: packId,
       isCustom: false,
-      name: LocalizedText({
-        'en': enName,
-        if (ptName != null && ptName.trim().isNotEmpty) 'pt-BR': ptName.trim(),
-      }),
+      name: LocalizedText({'en': enName, 'pt-BR': ?effectivePtName}),
       category: category,
       costCp: _parseCostCp(raw['cost'] as Map<String, dynamic>?),
       weightLb: weightLb,
       weapon: weapon,
       armor: armor,
+      packContents: packContents,
       description: LocalizedText({
         'en': enDesc.isEmpty ? enName : enDesc,
         if (ptDesc != null && ptDesc.isNotEmpty) 'pt-BR': ptDesc,
@@ -741,13 +781,29 @@ class SrdBuilder {
     required int itemsTotal,
     required int itemsTranslated,
     required List<String> untranslatedItems,
+    required CharacterContentStats characterStats,
   }) {
-    final spellPct = spellsTotal == 0
-        ? '0.0'
-        : (spellsTranslated * 100 / spellsTotal).toStringAsFixed(1);
-    final itemPct = itemsTotal == 0
-        ? '0.0'
-        : (itemsTranslated * 100 / itemsTotal).toStringAsFixed(1);
+    String pct(int num, int den) =>
+        den == 0 ? '0.0' : (num * 100 / den).toStringAsFixed(1);
+
+    final spellPct = pct(spellsTranslated, spellsTotal);
+    final itemPct = pct(itemsTranslated, itemsTotal);
+    final racePct = pct(
+      characterStats.racesTranslated,
+      characterStats.racesTotal,
+    );
+    final classPct = pct(
+      characterStats.classesTranslated,
+      characterStats.classesTotal,
+    );
+    final subclassPct = pct(
+      characterStats.subclassesTranslated,
+      characterStats.subclassesTotal,
+    );
+    final bgPct = pct(
+      characterStats.backgroundsTranslated,
+      characterStats.backgroundsTotal,
+    );
 
     final buf = StringBuffer()
       ..writeln('# Relatório de Cobertura pt-BR · SRD 5.1')
@@ -756,6 +812,18 @@ class SrdBuilder {
       ..writeln('|---|---:|---:|---:|')
       ..writeln('| Magias | $spellsTranslated | $spellsTotal | $spellPct% |')
       ..writeln('| Itens | $itemsTranslated | $itemsTotal | $itemPct% |')
+      ..writeln(
+        '| Raças | ${characterStats.racesTranslated} | ${characterStats.racesTotal} | $racePct% |',
+      )
+      ..writeln(
+        '| Classes | ${characterStats.classesTranslated} | ${characterStats.classesTotal} | $classPct% |',
+      )
+      ..writeln(
+        '| Subclasses | ${characterStats.subclassesTranslated} | ${characterStats.subclassesTotal} | $subclassPct% |',
+      )
+      ..writeln(
+        '| Antecedentes | ${characterStats.backgroundsTranslated} | ${characterStats.backgroundsTotal} | $bgPct% |',
+      )
       ..writeln()
       ..writeln('## Itens em fallback EN (${untranslatedItems.length})')
       ..writeln();

@@ -874,7 +874,7 @@ as int?,
 /// @nodoc
 mixin _$ItemEntry {
 
- String get id; String get source; bool get isCustom; LocalizedText get name; ItemCategory get category; int? get costCp; double? get weightLb; ItemRarity? get rarity; bool get requiresAttunement; String? get attunementRequirement; WeaponData? get weapon; ArmorData? get armor; MagicBonus? get magicBonus; LocalizedText get description; List<String> get tags;
+ String get id; String get source; bool get isCustom; LocalizedText get name; ItemCategory get category; int? get costCp; double? get weightLb; ItemRarity? get rarity; bool get requiresAttunement; String? get attunementRequirement; WeaponData? get weapon; ArmorData? get armor; MagicBonus? get magicBonus; List<EquipmentGrant> get packContents; LocalizedText get description; List<String> get tags;
 /// Create a copy of ItemEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -888,20 +888,20 @@ $ItemEntryCopyWith<ItemEntry> get copyWith => _$ItemEntryCopyWithImpl<ItemEntry>
 @override
 bool operator ==(Object other) {
   final _this = this as ItemEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.isCustom, _this.isCustom) || other.isCustom == _this.isCustom)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.costCp, _this.costCp) || other.costCp == _this.costCp)&&(identical(other.weightLb, _this.weightLb) || other.weightLb == _this.weightLb)&&(identical(other.rarity, _this.rarity) || other.rarity == _this.rarity)&&(identical(other.requiresAttunement, _this.requiresAttunement) || other.requiresAttunement == _this.requiresAttunement)&&(identical(other.attunementRequirement, _this.attunementRequirement) || other.attunementRequirement == _this.attunementRequirement)&&(identical(other.weapon, _this.weapon) || other.weapon == _this.weapon)&&(identical(other.armor, _this.armor) || other.armor == _this.armor)&&(identical(other.magicBonus, _this.magicBonus) || other.magicBonus == _this.magicBonus)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.isCustom, _this.isCustom) || other.isCustom == _this.isCustom)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.costCp, _this.costCp) || other.costCp == _this.costCp)&&(identical(other.weightLb, _this.weightLb) || other.weightLb == _this.weightLb)&&(identical(other.rarity, _this.rarity) || other.rarity == _this.rarity)&&(identical(other.requiresAttunement, _this.requiresAttunement) || other.requiresAttunement == _this.requiresAttunement)&&(identical(other.attunementRequirement, _this.attunementRequirement) || other.attunementRequirement == _this.attunementRequirement)&&(identical(other.weapon, _this.weapon) || other.weapon == _this.weapon)&&(identical(other.armor, _this.armor) || other.armor == _this.armor)&&(identical(other.magicBonus, _this.magicBonus) || other.magicBonus == _this.magicBonus)&&const DeepCollectionEquality().equals(other.packContents, _this.packContents)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ItemEntry;
-  return Object.hash(runtimeType,_this.id,_this.source,_this.isCustom,_this.name,_this.category,_this.costCp,_this.weightLb,_this.rarity,_this.requiresAttunement,_this.attunementRequirement,_this.weapon,_this.armor,_this.magicBonus,_this.description,const DeepCollectionEquality().hash(_this.tags));
+  return Object.hash(runtimeType,_this.id,_this.source,_this.isCustom,_this.name,_this.category,_this.costCp,_this.weightLb,_this.rarity,_this.requiresAttunement,_this.attunementRequirement,_this.weapon,_this.armor,_this.magicBonus,const DeepCollectionEquality().hash(_this.packContents),_this.description,const DeepCollectionEquality().hash(_this.tags));
 }
 
 @override
 String toString() {
   final _this = this as ItemEntry;
-  return 'ItemEntry(id: ${_this.id}, source: ${_this.source}, isCustom: ${_this.isCustom}, name: ${_this.name}, category: ${_this.category}, costCp: ${_this.costCp}, weightLb: ${_this.weightLb}, rarity: ${_this.rarity}, requiresAttunement: ${_this.requiresAttunement}, attunementRequirement: ${_this.attunementRequirement}, weapon: ${_this.weapon}, armor: ${_this.armor}, magicBonus: ${_this.magicBonus}, description: ${_this.description}, tags: ${_this.tags})';
+  return 'ItemEntry(id: ${_this.id}, source: ${_this.source}, isCustom: ${_this.isCustom}, name: ${_this.name}, category: ${_this.category}, costCp: ${_this.costCp}, weightLb: ${_this.weightLb}, rarity: ${_this.rarity}, requiresAttunement: ${_this.requiresAttunement}, attunementRequirement: ${_this.attunementRequirement}, weapon: ${_this.weapon}, armor: ${_this.armor}, magicBonus: ${_this.magicBonus}, packContents: ${_this.packContents}, description: ${_this.description}, tags: ${_this.tags})';
 }
 
 
@@ -912,7 +912,7 @@ abstract mixin class $ItemEntryCopyWith<$Res>  {
   factory $ItemEntryCopyWith(ItemEntry value, $Res Function(ItemEntry) _then) = _$ItemEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String source, bool isCustom, LocalizedText name, ItemCategory category, int? costCp, double? weightLb, ItemRarity? rarity, bool requiresAttunement, String? attunementRequirement, WeaponData? weapon, ArmorData? armor, MagicBonus? magicBonus, LocalizedText description, List<String> tags
+ String id, String source, bool isCustom, LocalizedText name, ItemCategory category, int? costCp, double? weightLb, ItemRarity? rarity, bool requiresAttunement, String? attunementRequirement, WeaponData? weapon, ArmorData? armor, MagicBonus? magicBonus, List<EquipmentGrant> packContents, LocalizedText description, List<String> tags
 });
 
 
@@ -929,7 +929,7 @@ class _$ItemEntryCopyWithImpl<$Res>
 
 /// Create a copy of ItemEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? source = null,Object? isCustom = null,Object? name = null,Object? category = null,Object? costCp = freezed,Object? weightLb = freezed,Object? rarity = freezed,Object? requiresAttunement = null,Object? attunementRequirement = freezed,Object? weapon = freezed,Object? armor = freezed,Object? magicBonus = freezed,Object? description = null,Object? tags = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? source = null,Object? isCustom = null,Object? name = null,Object? category = null,Object? costCp = freezed,Object? weightLb = freezed,Object? rarity = freezed,Object? requiresAttunement = null,Object? attunementRequirement = freezed,Object? weapon = freezed,Object? armor = freezed,Object? magicBonus = freezed,Object? packContents = null,Object? description = null,Object? tags = null,}) {
   return _then(ItemEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -944,7 +944,8 @@ as bool,attunementRequirement: freezed == attunementRequirement ? _self.attuneme
 as String?,weapon: freezed == weapon ? _self.weapon : weapon // ignore: cast_nullable_to_non_nullable
 as WeaponData?,armor: freezed == armor ? _self.armor : armor // ignore: cast_nullable_to_non_nullable
 as ArmorData?,magicBonus: freezed == magicBonus ? _self.magicBonus : magicBonus // ignore: cast_nullable_to_non_nullable
-as MagicBonus?,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as MagicBonus?,packContents: null == packContents ? _self.packContents : packContents // ignore: cast_nullable_to_non_nullable
+as List<EquipmentGrant>,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as LocalizedText,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>,
   ));
@@ -1067,10 +1068,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  LocalizedText description,  List<String> tags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  List<EquipmentGrant> packContents,  LocalizedText description,  List<String> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemEntry() when $default != null:
-return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.description,_that.tags);case _:
+return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.packContents,_that.description,_that.tags);case _:
   return orElse();
 
 }
@@ -1088,10 +1089,10 @@ return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  LocalizedText description,  List<String> tags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  List<EquipmentGrant> packContents,  LocalizedText description,  List<String> tags)  $default,) {final _that = this;
 switch (_that) {
 case _ItemEntry():
-return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.description,_that.tags);case _:
+return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.packContents,_that.description,_that.tags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1108,10 +1109,10 @@ return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  LocalizedText description,  List<String> tags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String source,  bool isCustom,  LocalizedText name,  ItemCategory category,  int? costCp,  double? weightLb,  ItemRarity? rarity,  bool requiresAttunement,  String? attunementRequirement,  WeaponData? weapon,  ArmorData? armor,  MagicBonus? magicBonus,  List<EquipmentGrant> packContents,  LocalizedText description,  List<String> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemEntry() when $default != null:
-return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.description,_that.tags);case _:
+return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_that.costCp,_that.weightLb,_that.rarity,_that.requiresAttunement,_that.attunementRequirement,_that.weapon,_that.armor,_that.magicBonus,_that.packContents,_that.description,_that.tags);case _:
   return null;
 
 }
@@ -1123,7 +1124,7 @@ return $default(_that.id,_that.source,_that.isCustom,_that.name,_that.category,_
 @JsonSerializable()
 
 class _ItemEntry implements ItemEntry {
-  const _ItemEntry({required this.id, required this.source, this.isCustom = false, required this.name, required this.category, this.costCp, this.weightLb, this.rarity, this.requiresAttunement = false, this.attunementRequirement, this.weapon, this.armor, this.magicBonus, required this.description,  List<String> tags = const <String>[]}): _tags = tags;
+  const _ItemEntry({required this.id, required this.source, this.isCustom = false, required this.name, required this.category, this.costCp, this.weightLb, this.rarity, this.requiresAttunement = false, this.attunementRequirement, this.weapon, this.armor, this.magicBonus,  List<EquipmentGrant> packContents = const <EquipmentGrant>[], required this.description,  List<String> tags = const <String>[]}): _packContents = packContents,_tags = tags;
   factory _ItemEntry.fromJson(Map<String, dynamic> json) => _$ItemEntryFromJson(json);
 
 @override final  String id;
@@ -1139,6 +1140,13 @@ class _ItemEntry implements ItemEntry {
 @override final  WeaponData? weapon;
 @override final  ArmorData? armor;
 @override final  MagicBonus? magicBonus;
+ final  List<EquipmentGrant> _packContents;
+@override@JsonKey() List<EquipmentGrant> get packContents {
+  if (_packContents is EqualUnmodifiableListView) return _packContents;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_packContents);
+}
+
 @override final  LocalizedText description;
  final  List<String> _tags;
 @override@JsonKey() List<String> get tags {
@@ -1161,18 +1169,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.isCustom, isCustom) || other.isCustom == isCustom)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.costCp, costCp) || other.costCp == costCp)&&(identical(other.weightLb, weightLb) || other.weightLb == weightLb)&&(identical(other.rarity, rarity) || other.rarity == rarity)&&(identical(other.requiresAttunement, requiresAttunement) || other.requiresAttunement == requiresAttunement)&&(identical(other.attunementRequirement, attunementRequirement) || other.attunementRequirement == attunementRequirement)&&(identical(other.weapon, weapon) || other.weapon == weapon)&&(identical(other.armor, armor) || other.armor == armor)&&(identical(other.magicBonus, magicBonus) || other.magicBonus == magicBonus)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.isCustom, isCustom) || other.isCustom == isCustom)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.costCp, costCp) || other.costCp == costCp)&&(identical(other.weightLb, weightLb) || other.weightLb == weightLb)&&(identical(other.rarity, rarity) || other.rarity == rarity)&&(identical(other.requiresAttunement, requiresAttunement) || other.requiresAttunement == requiresAttunement)&&(identical(other.attunementRequirement, attunementRequirement) || other.attunementRequirement == attunementRequirement)&&(identical(other.weapon, weapon) || other.weapon == weapon)&&(identical(other.armor, armor) || other.armor == armor)&&(identical(other.magicBonus, magicBonus) || other.magicBonus == magicBonus)&&const DeepCollectionEquality().equals(other.packContents, _packContents)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,source,isCustom,name,category,costCp,weightLb,rarity,requiresAttunement,attunementRequirement,weapon,armor,magicBonus,description,const DeepCollectionEquality().hash(_tags));
+    return Object.hash(runtimeType,id,source,isCustom,name,category,costCp,weightLb,rarity,requiresAttunement,attunementRequirement,weapon,armor,magicBonus,const DeepCollectionEquality().hash(_packContents),description,const DeepCollectionEquality().hash(_tags));
 }
 
 @override
 String toString() {
-    return 'ItemEntry(id: $id, source: $source, isCustom: $isCustom, name: $name, category: $category, costCp: $costCp, weightLb: $weightLb, rarity: $rarity, requiresAttunement: $requiresAttunement, attunementRequirement: $attunementRequirement, weapon: $weapon, armor: $armor, magicBonus: $magicBonus, description: $description, tags: $tags)';
+    return 'ItemEntry(id: $id, source: $source, isCustom: $isCustom, name: $name, category: $category, costCp: $costCp, weightLb: $weightLb, rarity: $rarity, requiresAttunement: $requiresAttunement, attunementRequirement: $attunementRequirement, weapon: $weapon, armor: $armor, magicBonus: $magicBonus, packContents: $packContents, description: $description, tags: $tags)';
 }
 
 
@@ -1183,7 +1191,7 @@ abstract mixin class _$ItemEntryCopyWith<$Res> implements $ItemEntryCopyWith<$Re
   factory _$ItemEntryCopyWith(_ItemEntry value, $Res Function(_ItemEntry) _then) = __$ItemEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String source, bool isCustom, LocalizedText name, ItemCategory category, int? costCp, double? weightLb, ItemRarity? rarity, bool requiresAttunement, String? attunementRequirement, WeaponData? weapon, ArmorData? armor, MagicBonus? magicBonus, LocalizedText description, List<String> tags
+ String id, String source, bool isCustom, LocalizedText name, ItemCategory category, int? costCp, double? weightLb, ItemRarity? rarity, bool requiresAttunement, String? attunementRequirement, WeaponData? weapon, ArmorData? armor, MagicBonus? magicBonus, List<EquipmentGrant> packContents, LocalizedText description, List<String> tags
 });
 
 
@@ -1200,7 +1208,7 @@ class __$ItemEntryCopyWithImpl<$Res>
 
 /// Create a copy of ItemEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? source = null,Object? isCustom = null,Object? name = null,Object? category = null,Object? costCp = freezed,Object? weightLb = freezed,Object? rarity = freezed,Object? requiresAttunement = null,Object? attunementRequirement = freezed,Object? weapon = freezed,Object? armor = freezed,Object? magicBonus = freezed,Object? description = null,Object? tags = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? source = null,Object? isCustom = null,Object? name = null,Object? category = null,Object? costCp = freezed,Object? weightLb = freezed,Object? rarity = freezed,Object? requiresAttunement = null,Object? attunementRequirement = freezed,Object? weapon = freezed,Object? armor = freezed,Object? magicBonus = freezed,Object? packContents = null,Object? description = null,Object? tags = null,}) {
   return _then(_ItemEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -1215,7 +1223,8 @@ as bool,attunementRequirement: freezed == attunementRequirement ? _self.attuneme
 as String?,weapon: freezed == weapon ? _self.weapon : weapon // ignore: cast_nullable_to_non_nullable
 as WeaponData?,armor: freezed == armor ? _self.armor : armor // ignore: cast_nullable_to_non_nullable
 as ArmorData?,magicBonus: freezed == magicBonus ? _self.magicBonus : magicBonus // ignore: cast_nullable_to_non_nullable
-as MagicBonus?,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as MagicBonus?,packContents: null == packContents ? _self._packContents : packContents // ignore: cast_nullable_to_non_nullable
+as List<EquipmentGrant>,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as LocalizedText,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>,
   ));

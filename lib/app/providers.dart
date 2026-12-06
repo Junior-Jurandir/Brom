@@ -1,3 +1,4 @@
+import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:brom/data/secure/secure_key_store.dart';
@@ -56,6 +57,29 @@ Stream<List<ItemEntry>> activeItems(Ref ref) async* {
   await ref.watch(contentSeedProvider.future);
   if (!ref.mounted) return;
   yield* repo.watchActiveItems();
+}
+
+@Riverpod(keepAlive: true)
+Stream<ContentIndex> activeContentIndex(Ref ref) async* {
+  final repo = ref.watch(contentRepositoryProvider);
+  await ref.watch(contentSeedProvider.future);
+  if (!ref.mounted) return;
+  yield* repo.watchActiveContentIndex();
+}
+
+@Riverpod(keepAlive: true)
+CharacterRepository characterRepository(Ref ref) {
+  return CharacterRepository(ref.watch(appDatabaseProvider));
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<CharacterSummary>> characters(Ref ref) {
+  return ref.watch(characterRepositoryProvider).watchAll();
+}
+
+@riverpod
+Stream<CharacterDocument?> characterById(Ref ref, String id) {
+  return ref.watch(characterRepositoryProvider).watchById(id);
 }
 
 @riverpod

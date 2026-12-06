@@ -290,6 +290,212 @@ final class ActiveItemsProvider
 
 String _$activeItemsHash() => r'a5766d0b72529b09352fd6faf08849d55385dd0f';
 
+@ProviderFor(activeContentIndex)
+final activeContentIndexProvider = ActiveContentIndexProvider._();
+
+final class ActiveContentIndexProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<ContentIndex>,
+          ContentIndex,
+          Stream<ContentIndex>
+        >
+    with $FutureModifier<ContentIndex>, $StreamProvider<ContentIndex> {
+  ActiveContentIndexProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeContentIndexProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeContentIndexHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<ContentIndex> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<ContentIndex> create(Ref ref) {
+    return activeContentIndex(ref);
+  }
+}
+
+String _$activeContentIndexHash() =>
+    r'8377f931573a858f39b6e460413a1c77afae484a';
+
+@ProviderFor(characterRepository)
+final characterRepositoryProvider = CharacterRepositoryProvider._();
+
+final class CharacterRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CharacterRepository,
+          CharacterRepository,
+          CharacterRepository
+        >
+    with $Provider<CharacterRepository> {
+  CharacterRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'characterRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$characterRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CharacterRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CharacterRepository create(Ref ref) {
+    return characterRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CharacterRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CharacterRepository>(value),
+    );
+  }
+}
+
+String _$characterRepositoryHash() =>
+    r'b9dd3d1b05d6c522f48da67a1cfff147fdcf6bf8';
+
+@ProviderFor(characters)
+final charactersProvider = CharactersProvider._();
+
+final class CharactersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<CharacterSummary>>,
+          List<CharacterSummary>,
+          Stream<List<CharacterSummary>>
+        >
+    with
+        $FutureModifier<List<CharacterSummary>>,
+        $StreamProvider<List<CharacterSummary>> {
+  CharactersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'charactersProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$charactersHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<CharacterSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<CharacterSummary>> create(Ref ref) {
+    return characters(ref);
+  }
+}
+
+String _$charactersHash() => r'62744bd805af72f35dc10526669c577bc36b3c06';
+
+@ProviderFor(characterById)
+final characterByIdProvider = CharacterByIdFamily._();
+
+final class CharacterByIdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CharacterDocument?>,
+          CharacterDocument?,
+          Stream<CharacterDocument?>
+        >
+    with
+        $FutureModifier<CharacterDocument?>,
+        $StreamProvider<CharacterDocument?> {
+  CharacterByIdProvider._({
+    required CharacterByIdFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'characterByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$characterByIdHash();
+
+  @override
+  String toString() {
+    return r'characterByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<CharacterDocument?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<CharacterDocument?> create(Ref ref) {
+    final argument = this.argument as String;
+    return characterById(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CharacterByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$characterByIdHash() => r'97bf3c09058304a34aaa002e0f9a98c1cfb2ba9c';
+
+final class CharacterByIdFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<CharacterDocument?>, String> {
+  CharacterByIdFamily._()
+    : super(
+        retry: null,
+        name: r'characterByIdProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  CharacterByIdProvider call(String id) =>
+      CharacterByIdProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'characterByIdProvider';
+}
+
 @ProviderFor(favoriteIds)
 final favoriteIdsProvider = FavoriteIdsProvider._();
 

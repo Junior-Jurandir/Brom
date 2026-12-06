@@ -13,9 +13,11 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final packs = ref.watch(contentPacksProvider).value ?? const [];
+    final chars = ref.watch(charactersProvider).value ?? const [];
     final spellsCount = ref.watch(activeSpellsProvider).value?.length ?? 0;
     final itemsCount = ref.watch(activeItemsProvider).value?.length ?? 0;
     final activePacksCount = packs.where((p) => p.enabled).length;
+    final recentChars = chars.take(3).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -58,6 +60,39 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.homeRecentCharactersTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          if (recentChars.isEmpty)
+            Card(
+              child: ListTile(
+                leading: Icon(Icons.person_add_outlined, color: colors.primary),
+                title: Text(l10n.homeRecentCharactersEmpty),
+                trailing: FilledButton(
+                  onPressed: () => context.push('/characters/new'),
+                  child: Text(l10n.homeCreateCharacterCta),
+                ),
+              ),
+            )
+          else
+            for (final c in recentChars)
+              Card(
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: colors.primaryContainer,
+                    foregroundColor: colors.onPrimaryContainer,
+                    child: Text('${c.totalLevel}'),
+                  ),
+                  title: Text(c.name),
+                  subtitle: Text(c.summary),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () =>
+                      context.push('/characters/${Uri.encodeComponent(c.id)}'),
+                ),
+              ),
           const SizedBox(height: 12),
           Card(
             child: ListTile(

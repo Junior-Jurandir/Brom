@@ -1,2 +1,9 @@
+export 'src/breakdown.dart';
+export 'src/computed_sheet.dart';
 export 'src/core_formulas.dart';
 export 'src/dice_roller.dart';
+export 'src/multiclass_rules.dart';
+export 'src/rule_issue.dart';
+export 'src/sheet_calculator.dart';
+export 'src/spell_rules.dart';
+export 'src/state_transitions.dart';

@@ -1,3 +1,4 @@
+import 'package:content_model/src/class_entry.dart';
 import 'package:content_model/src/enums.dart';
 import 'package:content_model/src/localized_text.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -135,6 +136,7 @@ abstract class ItemEntry with _$ItemEntry {
     WeaponData? weapon,
     ArmorData? armor,
     MagicBonus? magicBonus,
+    @Default(<EquipmentGrant>[]) List<EquipmentGrant> packContents,
     required LocalizedText description,
     @Default(<String>[]) List<String> tags,
   }) = _ItemEntry;

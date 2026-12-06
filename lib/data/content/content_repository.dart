@@ -72,6 +72,9 @@ class ContentRepository {
   static const String myContentPackId = 'my-content';
   static const String spellEntryType = 'spell';
   static const String itemEntryType = 'item';
+  static const String raceEntryType = 'race';
+  static const String classEntryType = 'class';
+  static const String backgroundEntryType = 'background';
 
   final AppDatabase _db;
   static const Uuid _uuid = Uuid();
@@ -98,15 +101,24 @@ class ContentRepository {
       final itemsRaw = await assets.loadString(
         'assets/content/srd-5.1/items.json',
       );
+      final racesRaw = await assets.loadString(
+        'assets/content/srd-5.1/races.json',
+      );
+      final classesRaw = await assets.loadString(
+        'assets/content/srd-5.1/classes.json',
+      );
+      final backgroundsRaw = await assets.loadString(
+        'assets/content/srd-5.1/backgrounds.json',
+      );
 
-      final spellsList = (jsonDecode(spellsRaw) as List<Object?>)
-          .cast<Map<String, Object?>>()
-          .map((m) => SpellEntry.fromJson(Map<String, dynamic>.from(m)))
-          .toList();
-      final itemsList = (jsonDecode(itemsRaw) as List<Object?>)
-          .cast<Map<String, Object?>>()
-          .map((m) => ItemEntry.fromJson(Map<String, dynamic>.from(m)))
-          .toList();
+      final spellsList = _decodeJsonList(spellsRaw, SpellEntry.fromJson);
+      final itemsList = _decodeJsonList(itemsRaw, ItemEntry.fromJson);
+      final racesList = _decodeJsonList(racesRaw, RaceEntry.fromJson);
+      final classesList = _decodeJsonList(classesRaw, ClassEntry.fromJson);
+      final backgroundsList = _decodeJsonList(
+        backgroundsRaw,
+        BackgroundEntry.fromJson,
+      );
 
       await _db.transaction(() async {
         await (_db.delete(
@@ -134,6 +146,9 @@ class ContentRepository {
           batch.insertAll(_db.contentEntries, [
             for (final s in spellsList) _spellToCompanion(s),
             for (final i in itemsList) _itemToCompanion(i),
+            for (final r in racesList) _raceToCompanion(r),
+            for (final c in classesList) _classToCompanion(c),
+            for (final b in backgroundsList) _backgroundToCompanion(b),
           ], mode: InsertMode.insertOrReplace);
         });
       });
@@ -269,6 +284,56 @@ class ContentRepository {
       await (_db.delete(
         _db.contentPacks,
       )..where((p) => p.id.equals(packId))).go();
+    });
+  }
+
+  Stream<ContentIndex> watchActiveContentIndex() {
+    final query =
+        _db.select(_db.contentEntries).join([
+            innerJoin(
+              _db.contentPacks,
+              _db.contentPacks.id.equalsExp(_db.contentEntries.packId),
+            ),
+          ])
+          ..where(_db.contentPacks.enabled.equals(true))
+          ..orderBy([
+            OrderingTerm(expression: _db.contentEntries.namePt),
+            OrderingTerm(expression: _db.contentEntries.nameEn),
+          ]);
+
+    return query.watch().map((rows) {
+      final races = <RaceEntry>[];
+      final classes = <ClassEntry>[];
+      final backgrounds = <BackgroundEntry>[];
+      final spells = <SpellEntry>[];
+      final items = <ItemEntry>[];
+
+      for (final row in rows) {
+        final entry = row.readTable(_db.contentEntries);
+        final json = Map<String, dynamic>.from(
+          jsonDecode(entry.dataJson) as Map<String, Object?>,
+        );
+        switch (entry.type) {
+          case raceEntryType:
+            races.add(RaceEntry.fromJson(json));
+          case classEntryType:
+            classes.add(ClassEntry.fromJson(json));
+          case backgroundEntryType:
+            backgrounds.add(BackgroundEntry.fromJson(json));
+          case spellEntryType:
+            spells.add(SpellEntry.fromJson(json));
+          case itemEntryType:
+            items.add(ItemEntry.fromJson(json));
+        }
+      }
+
+      return ContentIndex(
+        races: races,
+        classes: classes,
+        backgrounds: backgrounds,
+        spells: spells,
+        items: items,
+      );
     });
   }
 
@@ -456,31 +521,74 @@ class ContentRepository {
     return true;
   }
 
-  ContentEntriesCompanion _spellToCompanion(SpellEntry s) {
-    final namePt = s.name.ptBr ?? s.name.resolve().text;
-    final nameEn = s.name.en ?? namePt;
+  ContentEntriesCompanion _spellToCompanion(SpellEntry s) => _buildCompanion(
+    id: s.id,
+    source: s.source,
+    type: spellEntryType,
+    name: s.name,
+    json: s.toJson(),
+  );
+
+  ContentEntriesCompanion _itemToCompanion(ItemEntry i) => _buildCompanion(
+    id: i.id,
+    source: i.source,
+    type: itemEntryType,
+    name: i.name,
+    json: i.toJson(),
+  );
+
+  ContentEntriesCompanion _raceToCompanion(RaceEntry r) => _buildCompanion(
+    id: r.id,
+    source: r.source,
+    type: raceEntryType,
+    name: r.name,
+    json: r.toJson(),
+  );
+
+  ContentEntriesCompanion _classToCompanion(ClassEntry c) => _buildCompanion(
+    id: c.id,
+    source: c.source,
+    type: classEntryType,
+    name: c.name,
+    json: c.toJson(),
+  );
+
+  ContentEntriesCompanion _backgroundToCompanion(BackgroundEntry b) =>
+      _buildCompanion(
+        id: b.id,
+        source: b.source,
+        type: backgroundEntryType,
+        name: b.name,
+        json: b.toJson(),
+      );
+
+  ContentEntriesCompanion _buildCompanion({
+    required String id,
+    required String source,
+    required String type,
+    required LocalizedText name,
+    required Map<String, dynamic> json,
+  }) {
+    final namePt = name.ptBr ?? name.resolve().text;
+    final nameEn = name.en ?? namePt;
     return ContentEntriesCompanion.insert(
-      id: s.id,
-      packId: s.source,
-      type: spellEntryType,
+      id: id,
+      packId: source,
+      type: type,
       nameEn: nameEn,
       namePt: namePt,
       searchText: normalizeForSearch('$namePt $nameEn'),
-      dataJson: jsonEncode(s.toJson()),
+      dataJson: jsonEncode(json),
     );
   }
 
-  ContentEntriesCompanion _itemToCompanion(ItemEntry i) {
-    final namePt = i.name.ptBr ?? i.name.resolve().text;
-    final nameEn = i.name.en ?? namePt;
-    return ContentEntriesCompanion.insert(
-      id: i.id,
-      packId: i.source,
-      type: itemEntryType,
-      nameEn: nameEn,
-      namePt: namePt,
-      searchText: normalizeForSearch('$namePt $nameEn'),
-      dataJson: jsonEncode(i.toJson()),
-    );
+  static List<T> _decodeJsonList<T>(
+    String rawJson,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    return (jsonDecode(rawJson) as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .map((m) => fromJson(Map<String, dynamic>.from(m)))
+        .toList();
   }
 }

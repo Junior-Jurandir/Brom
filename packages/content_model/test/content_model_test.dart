@@ -183,4 +183,118 @@ void main() {
       expect(formatCostCp(5), '5 PC');
     });
   });
+
+  group('Race, Class, Background, CharacterDocument, ContentIndex', () {
+    test('round-trip JSON for CharacterDocument and ContentIndex lookups', () {
+      const race = RaceEntry(
+        id: 'srd-5.1:race:elf',
+        source: 'srd-5.1',
+        name: LocalizedText({'en': 'Elf', 'pt-BR': 'Elfo'}),
+        description: LocalizedText({'pt-BR': 'Ágil e longevo.'}),
+        size: CreatureSize.medium,
+        speedFt: 30,
+        darkvisionFt: 60,
+        abilityBonuses: {Ability.dex: 2},
+        subraces: [
+          SubraceEntry(
+            id: 'srd-5.1:subrace:high-elf',
+            raceId: 'srd-5.1:race:elf',
+            source: 'srd-5.1',
+            name: LocalizedText({'en': 'High Elf', 'pt-BR': 'Alto Elfo'}),
+            description: LocalizedText({'pt-BR': 'Mente aguçada.'}),
+            abilityBonuses: {Ability.intel: 1},
+            cantripChoices: 1,
+            cantripClassRef: 'srd-5.1:class:wizard',
+          ),
+        ],
+      );
+
+      const wizard = ClassEntry(
+        id: 'srd-5.1:class:wizard',
+        source: 'srd-5.1',
+        name: LocalizedText({'en': 'Wizard', 'pt-BR': 'Mago'}),
+        description: LocalizedText({'pt-BR': 'Estudioso arcano.'}),
+        hitDie: 6,
+        primaryAbilities: [Ability.intel],
+        savingThrows: [Ability.intel, Ability.wis],
+        skillChoicesCount: 2,
+        skillChoicesFrom: [Skill.arcana, Skill.history],
+        subclassLevel: 2,
+        multiclass: MulticlassRequirements(
+          anyOf: [
+            {Ability.intel: 13},
+          ],
+        ),
+        spellcasting: ClassSpellcasting(
+          ability: Ability.intel,
+          progression: SpellcastingProgression.full,
+          preparation: SpellPreparationMode.spellbook,
+          spellListClassId: 'srd-5.1:class:wizard',
+        ),
+      );
+
+      const acolyte = BackgroundEntry(
+        id: 'srd-5.1:background:acolyte',
+        source: 'srd-5.1',
+        name: LocalizedText({'en': 'Acolyte', 'pt-BR': 'Acólito'}),
+        description: LocalizedText({'pt-BR': 'Servo do templo.'}),
+        skillProficiencies: [Skill.insight, Skill.religion],
+        languageChoices: 2,
+        startingGoldGp: 15,
+        featureName: LocalizedText({'pt-BR': 'Abrigo dos Fiéis'}),
+        featureDescription: LocalizedText({'pt-BR': 'Apoio em templos.'}),
+      );
+
+      final doc = CharacterDocument(
+        id: 'char-1',
+        name: 'Elara',
+        raceRef: race.id,
+        subraceRef: race.subraces.first.id,
+        backgroundRef: acolyte.id,
+        abilityMethod: AbilityGenerationMethod.standardArray,
+        baseAbilities: const {
+          Ability.str: 8,
+          Ability.dex: 14,
+          Ability.con: 13,
+          Ability.intel: 15,
+          Ability.wis: 12,
+          Ability.cha: 10,
+        },
+        levels: const [
+          ClassLevelEntry(
+            classRef: 'srd-5.1:class:wizard',
+            hpMethod: HpRollMethod.max,
+          ),
+        ],
+        state: const CharacterState(hpCurrent: 7),
+        createdAt: DateTime.utc(2026, 12, 6),
+        updatedAt: DateTime.utc(2026, 12, 6),
+      );
+
+      final decodedRace = RaceEntry.fromJson(
+        jsonDecode(jsonEncode(race.toJson())) as Map<String, dynamic>,
+      );
+      final decodedClass = ClassEntry.fromJson(
+        jsonDecode(jsonEncode(wizard.toJson())) as Map<String, dynamic>,
+      );
+      final decodedBg = BackgroundEntry.fromJson(
+        jsonDecode(jsonEncode(acolyte.toJson())) as Map<String, dynamic>,
+      );
+      final decodedDoc = CharacterDocument.fromJson(
+        jsonDecode(jsonEncode(doc.toJson())) as Map<String, dynamic>,
+      );
+
+      expect(decodedRace, race);
+      expect(decodedClass, wizard);
+      expect(decodedBg, acolyte);
+      expect(decodedDoc, doc);
+
+      final index = ContentIndex(
+        races: [decodedRace],
+        classes: [decodedClass],
+        backgrounds: [decodedBg],
+      );
+      expect(index.subraceById('srd-5.1:subrace:high-elf')?.raceId, race.id);
+    });
+  });
 }

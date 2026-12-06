@@ -39,6 +39,9 @@
 
   "homeGreetingTitle": "Bem-vindo à lareira, viajante",
   "homeGreetingBody": "Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.",
+  "homeRecentCharactersTitle": "Personagens recentes",
+  "homeRecentCharactersEmpty": "Nenhum personagem criado ainda.",
+  "homeCreateCharacterCta": "Criar personagem",
   "homeActiveSourcesCardTitle": "Fontes de conteúdo",
   "homeActiveSourcesSummary": "{activePacks} fontes ativas · {spellsCount} magias · {itemsCount} itens",
   "@homeActiveSourcesSummary": {
@@ -76,7 +79,317 @@
 
   "charactersTitle": "Personagens",
   "charactersEmptyTitle": "Nenhum personagem ainda",
-  "charactersEmptyBody": "O construtor guiado de fichas (SRD 5.1) chegará no marco M2.",
+  "charactersEmptyBody": "Crie seu primeiro herói seguindo as regras do SRD 5.1.",
+  "charactersNewButton": "Novo personagem",
+  "charactersSearchHint": "Buscar personagem por nome, raça ou classe...",
+  "charactersEmptySearch": "Nenhum personagem encontrado para a busca atual.",
+  "charactersLevelBadge": "Nível {level}",
+  "@charactersLevelBadge": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "charactersDuplicate": "Duplicar",
+  "charactersDeleteTitle": "Excluir personagem?",
+  "charactersDeleteBody": "Tem certeza que deseja excluir \"{name}\"? Esta ação não pode ser desfeita.",
+  "@charactersDeleteBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "charactersDuplicatedSnackbar": "Cópia de \"{name}\" criada.",
+  "@charactersDuplicatedSnackbar": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "builderTitle": "Novo personagem (Nível 1)",
+  "builderStepLabel": "Passo {current} de {total} · {title}",
+  "@builderStepLabel": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" },
+      "title": { "type": "String" }
+    }
+  },
+  "builderBack": "Voltar",
+  "builderNext": "Avançar",
+  "builderSave": "Salvar personagem",
+  "builderStepRace": "Raça",
+  "builderStepClass": "Classe",
+  "builderStepAbilities": "Atributos",
+  "builderStepBackground": "Antecedente",
+  "builderStepProficiencies": "Proficiências",
+  "builderStepEquipment": "Equipamento",
+  "builderStepSpells": "Magias",
+  "builderStepDetails": "Detalhes",
+  "builderStepReview": "Revisão",
+  "builderFreeModeLabel": "Modo livre",
+  "builderFreeModeTooltip": "Permite salvar e escolher opções mesmo que ultrapassem limites do SRD 5.1.",
+  "builderSpeedFt": "{speed} pés",
+  "@builderSpeedFt": {
+    "placeholders": {
+      "speed": { "type": "int" }
+    }
+  },
+  "builderDarkvision": "Visão no Escuro {ft} pés",
+  "@builderDarkvision": {
+    "placeholders": {
+      "ft": { "type": "int" }
+    }
+  },
+  "builderSubraceTitle": "Sub-raça",
+  "builderTraitsTitle": "Traços raciais",
+  "builderDraconicAncestryTitle": "Ancestralidade Dracônica",
+  "builderDraconicAncestryHint": "Escolha agora a linhagem do dragão (define sua Arma de Sopro e resistência elemental).",
+  "builderHitDie": "Dado de Vida: d{die}",
+  "@builderHitDie": {
+    "placeholders": {
+      "die": { "type": "int" }
+    }
+  },
+  "builderSavingThrowsLabel": "Salvaguardas",
+  "builderSubclassLevel1Title": "Subclasse (Nível 1)",
+  "builderSubclassLaterTitle": "Subclasse desbloqueada no nível {level}",
+  "@builderSubclassLaterTitle": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "builderSubclassLaterBody": "No SRD 5.1 esta classe escolhe sua subclasse ao avançar ao nível {level}: {subclasses}. Você a selecionará na evolução.",
+  "@builderSubclassLaterBody": {
+    "placeholders": {
+      "level": { "type": "int" },
+      "subclasses": { "type": "String" }
+    }
+  },
+  "builderClassHelpTooltip": "Seu Dado de Vida define os Pontos de Vida no 1º nível (máximo do dado + mod. de CON). Algumas classes escolhem sua subclasse já no nível 1.",
+  "builderAbilitiesHelpTooltip": "Compra de Pontos dá 27 pontos (valores 8 a 15). Conjunto Padrão usa [15, 14, 13, 12, 10, 8]. Rolar 4d6 descarta o menor dado de cada atributo.",
+  "builderMethodPointBuy": "Compra (27 pts)",
+  "builderMethodStandardArray": "Conjunto Padrão",
+  "builderMethodRolled": "Rolar 4d6",
+  "builderPointsRemaining": "Pontos restantes: {points}",
+  "@builderPointsRemaining": {
+    "placeholders": {
+      "points": { "type": "int" }
+    }
+  },
+  "builderRerollAll": "Rolar tudo novamente",
+  "builderRaceAbilityPickTitle": "Escolha +{count} em atributos distintos",
+  "@builderRaceAbilityPickTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "builderTotalPrefix": "Total",
+  "builderBackgroundSkills": "Perícias concedidas",
+  "builderBackgroundFeature": "Característica do antecedente",
+  "builderSrdBackgroundBanner": "O SRD 5.1 gratuito inclui apenas o antecedente Acólito e a regra de criar um Antecedente Personalizado (2 perícias + 2 idiomas/ferramentas). Outros antecedentes podem ser importados em Fontes.",
+  "builderCustomBgTitle": "Antecedente Personalizado (SRD 5.1)",
+  "builderCustomBgSubtitle": "Escolha 2 perícias, 2 idiomas ou ferramentas e um nome para seu antecedente.",
+  "builderCustomBgNameLabel": "Nome do antecedente personalizado",
+  "builderCustomBgSkillsTitle": "Perícias ({chosen}/2)",
+  "@builderCustomBgSkillsTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" }
+    }
+  },
+  "builderCustomBgExtrasTitle": "Idiomas e ferramentas ({chosen}/2)",
+  "@builderCustomBgExtrasTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" }
+    }
+  },
+  "builderCustomBgFeatureNameLabel": "Nome da característica (opcional)",
+  "builderCustomBgFeatureDescLabel": "Descrição da característica (opcional)",
+  "builderCustomBgDefaultName": "Antecedente Personalizado",
+  "builderClassSkillsTitle": "Perícias da classe ({chosen}/{max})",
+  "@builderClassSkillsTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderRaceSkillsTitle": "Perícias raciais ({chosen}/{max})",
+  "@builderRaceSkillsTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderLanguagesTitle": "Idiomas adicionais ({chosen}/{max})",
+  "@builderLanguagesTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderToolsTitle": "Ferramenta ou instrumento ({chosen}/{max})",
+  "@builderToolsTitle": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderHighElfCantripTitle": "Truque de Alto Elfo (lista de Mago)",
+  "builderEquipModePackage": "Pacote inicial da classe",
+  "builderEquipModeGold": "Ouro inicial ({gp} PO média)",
+  "@builderEquipModeGold": {
+    "placeholders": {
+      "gp": { "type": "int" }
+    }
+  },
+  "builderEquipFixedTitle": "Equipamento garantido",
+  "builderKitContainsPrefix": "Contém:",
+  "builderSpellsNotCasterLvl1": "Esta classe não conjura magias no 1º nível.",
+  "builderSpellsRuleKnownBanner": "Pelas regras do SRD 5.1, {className} no 1º nível conhece {cantrips} truque(s) e {spells} magia(s) de 1º círculo. Ative Modo Livre acima para remover os limites.",
+  "@builderSpellsRuleKnownBanner": {
+    "placeholders": {
+      "className": { "type": "String" },
+      "cantrips": { "type": "int" },
+      "spells": { "type": "int" }
+    }
+  },
+  "builderSpellsRulePreparedBanner": "Pelas regras do SRD 5.1, {className} no 1º nível conhece {cantrips} truque(s) e tem acesso a toda a lista de 1º círculo (prepara até {prepared} por dia após descanso longo).",
+  "@builderSpellsRulePreparedBanner": {
+    "placeholders": {
+      "className": { "type": "String" },
+      "cantrips": { "type": "int" },
+      "prepared": { "type": "int" }
+    }
+  },
+  "builderSpellsSearchHint": "Buscar magia na lista...",
+  "builderSpellsLimitReached": "Limite do 1º nível pelo SRD 5.1 atingido ({limit}). Desmarque outra ou ative Modo Livre.",
+  "@builderSpellsLimitReached": {
+    "placeholders": {
+      "limit": { "type": "int" }
+    }
+  },
+  "builderSpellsViewDescription": "Toque para ver a descrição completa",
+  "builderSpellsCantripsSection": "Truques ({chosen}/{max})",
+  "@builderSpellsCantripsSection": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderSpellsFirstCircleSection": "Magias de 1º Círculo",
+  "builderSpellsKnownLimit": "Escolhidas: {chosen}/{max}",
+  "@builderSpellsKnownLimit": {
+    "placeholders": {
+      "chosen": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "builderSpellsPreparedInfo": "Classe de preparação: você poderá preparar até {limit} magias após descanso longo.",
+  "@builderSpellsPreparedInfo": {
+    "placeholders": {
+      "limit": { "type": "int" }
+    }
+  },
+  "builderAlwaysPreparedTag": "Sempre preparada",
+  "builderNameLabel": "Nome do personagem",
+  "builderDefaultHeroName": "Herói Sem Nome",
+  "builderAlignmentLabel": "Tendência",
+  "builderPersonalityLabel": "Traços de personalidade",
+  "builderIdealsLabel": "Ideais",
+  "builderBondsLabel": "Vínculos",
+  "builderFlawsLabel": "Defeitos",
+  "builderBackstoryLabel": "História",
+  "builderReviewReady": "Tudo pronto conforme as regras do SRD 5.1!",
+  "builderReviewPendingTitle": "Pendências (você ainda pode salvar)",
+
+  "sheetHpLabel": "Pontos de Vida",
+  "sheetTempHpLabel": "Temp: +{temp}",
+  "@sheetTempHpLabel": {
+    "placeholders": {
+      "temp": { "type": "int" }
+    }
+  },
+  "sheetAcLabel": "CA",
+  "sheetInitiativeLabel": "Iniciativa",
+  "sheetSpeedLabel": "Deslocamento",
+  "sheetProficiencyLabel": "Proficiência",
+  "sheetPassivePerceptionLabel": "Perc. Passiva",
+  "sheetDamageAction": "Dano",
+  "sheetHealAction": "Cura",
+  "sheetShortRestAction": "Descanso Curto",
+  "sheetLongRestAction": "Descanso Longo",
+  "sheetShortRestTitle": "Descanso Curto",
+  "sheetShortRestBody": "Recupera espaços de Pacto e permite gastar Dados de Vida disponíveis.",
+  "sheetSpendHitDieLabel": "Gastar 1 Dado de Vida (d{die})",
+  "@sheetSpendHitDieLabel": {
+    "placeholders": {
+      "die": { "type": "int" }
+    }
+  },
+  "sheetHitDiceAvailable": "Disponíveis: {avail}/{total}",
+  "@sheetHitDiceAvailable": {
+    "placeholders": {
+      "avail": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "sheetAmountPrompt": "Quantidade",
+  "sheetLongRestCompleted": "Descanso longo concluído: PV e espaços restaurados.",
+  "sheetBreakdownTitle": "Detalhamento de cálculo",
+  "sheetBreakdownTotal": "Total",
+  "sheetTabCombat": "Combate",
+  "sheetTabSkills": "Perícias",
+  "sheetTabSpells": "Magias",
+  "sheetTabInventory": "Inventário",
+  "sheetTabDetails": "Detalhes",
+  "sheetSavingThrowsSection": "Salvaguardas",
+  "sheetAttacksSection": "Ataques",
+  "sheetFeaturesSection": "Características e traços",
+  "sheetResistancesSection": "Resistências",
+  "sheetSensesSection": "Sentidos",
+  "sheetSkillPassivePrefix": "Passiva",
+  "sheetSpellDcLabel": "CD da Magia",
+  "sheetSpellAttackLabel": "Ataque Mágico",
+  "sheetSpellSlotsSection": "Espaços de Magia",
+  "sheetPactSlotsLabel": "Magia de Pacto (Círculo {level})",
+  "@sheetPactSlotsLabel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  },
+  "sheetSpellCircleTitle": "{circle}º Círculo",
+  "@sheetSpellCircleTitle": {
+    "placeholders": {
+      "circle": { "type": "int" }
+    }
+  },
+  "sheetCantripsTitle": "Truques",
+  "sheetNoSpellsYet": "Nenhuma magia vinculada ainda.",
+  "sheetCarryWeightLabel": "Carga: {carried} / {capacity}",
+  "@sheetCarryWeightLabel": {
+    "placeholders": {
+      "carried": { "type": "String" },
+      "capacity": { "type": "String" }
+    }
+  },
+  "sheetEncumberedLabel": "Sobrecarregado",
+  "sheetAttunementLabel": "Sintonização: {used}/{max}",
+  "@sheetAttunementLabel": {
+    "placeholders": {
+      "used": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "sheetEquippedLabel": "Equipado",
+  "sheetAttunedLabel": "Sintonizado",
+  "sheetKitItemsCount": "Kit com {count} itens internos",
+  "@sheetKitItemsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "sheetNoItemsYet": "Inventário vazio.",
+  "sheetLanguagesSection": "Idiomas",
+  "sheetProficienciesSection": "Proficiências",
+  "sheetNotFound": "Personagem não encontrado.",
 
   "compendiumTitle": "Compêndio",
   "compendiumTabSpells": "Magias",
@@ -157,6 +470,7 @@
   "itemArmorStrengthReq": "Força mínima",
   "itemArmorStealthDisadvantage": "Desvantagem em Furtividade",
   "itemMagicBonusSection": "Bônus mágicos",
+  "itemPackContentsSection": "Conteúdo do kit",
   "itemDuplicateCustom": "Duplicar como personalizado",
   "itemFavoriteTooltip": "Favoritar item",
   "itemDeleteTitle": "Excluir item personalizado?",
@@ -203,7 +517,7 @@
   "settingsAboutTile": "Sobre o Brom e licenças",
 
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.1.0 (Marco M1 · Conteúdo e Compêndio)",
+  "aboutVersionLabel": "Versão 0.2.0 (Marco M2 · Motor de Regras e Personagens)",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

@@ -91,6 +91,244 @@ final class SecureKeyStoreProvider
 
 String _$secureKeyStoreHash() => r'774aebc1022ae16d98a37db5f07bad09545fd3f2';
 
+@ProviderFor(contentRepository)
+final contentRepositoryProvider = ContentRepositoryProvider._();
+
+final class ContentRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ContentRepository,
+          ContentRepository,
+          ContentRepository
+        >
+    with $Provider<ContentRepository> {
+  ContentRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'contentRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$contentRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ContentRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ContentRepository create(Ref ref) {
+    return contentRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ContentRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ContentRepository>(value),
+    );
+  }
+}
+
+String _$contentRepositoryHash() => r'f552ccb4e1e4622980fdd3934727c774933121fc';
+
+@ProviderFor(contentSeed)
+final contentSeedProvider = ContentSeedProvider._();
+
+final class ContentSeedProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
+  ContentSeedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'contentSeedProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$contentSeedHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<void> create(Ref ref) {
+    return contentSeed(ref);
+  }
+}
+
+String _$contentSeedHash() => r'30ce4327a1ad9758824154014acb63d8484604c0';
+
+@ProviderFor(contentPacks)
+final contentPacksProvider = ContentPacksProvider._();
+
+final class ContentPacksProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ContentPackInfo>>,
+          List<ContentPackInfo>,
+          Stream<List<ContentPackInfo>>
+        >
+    with
+        $FutureModifier<List<ContentPackInfo>>,
+        $StreamProvider<List<ContentPackInfo>> {
+  ContentPacksProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'contentPacksProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$contentPacksHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<ContentPackInfo>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<ContentPackInfo>> create(Ref ref) {
+    return contentPacks(ref);
+  }
+}
+
+String _$contentPacksHash() => r'49fd189f2c0e9291e075cff51fa9058181f23ffb';
+
+@ProviderFor(activeSpells)
+final activeSpellsProvider = ActiveSpellsProvider._();
+
+final class ActiveSpellsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SpellEntry>>,
+          List<SpellEntry>,
+          Stream<List<SpellEntry>>
+        >
+    with $FutureModifier<List<SpellEntry>>, $StreamProvider<List<SpellEntry>> {
+  ActiveSpellsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeSpellsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeSpellsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<SpellEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<SpellEntry>> create(Ref ref) {
+    return activeSpells(ref);
+  }
+}
+
+String _$activeSpellsHash() => r'08be86cf23f7a551f77e0d3ae16e42c8ba1b7c14';
+
+@ProviderFor(activeItems)
+final activeItemsProvider = ActiveItemsProvider._();
+
+final class ActiveItemsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ItemEntry>>,
+          List<ItemEntry>,
+          Stream<List<ItemEntry>>
+        >
+    with $FutureModifier<List<ItemEntry>>, $StreamProvider<List<ItemEntry>> {
+  ActiveItemsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'activeItemsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$activeItemsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<ItemEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<ItemEntry>> create(Ref ref) {
+    return activeItems(ref);
+  }
+}
+
+String _$activeItemsHash() => r'a5766d0b72529b09352fd6faf08849d55385dd0f';
+
+@ProviderFor(favoriteIds)
+final favoriteIdsProvider = FavoriteIdsProvider._();
+
+final class FavoriteIdsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Set<String>>,
+          Set<String>,
+          Stream<Set<String>>
+        >
+    with $FutureModifier<Set<String>>, $StreamProvider<Set<String>> {
+  FavoriteIdsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'favoriteIdsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$favoriteIdsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Set<String>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Set<String>> create(Ref ref) {
+    return favoriteIds(ref);
+  }
+}
+
+String _$favoriteIdsHash() => r'55c7a950d0de26a1e2cc42b8029f285eee8b516f';
+
 @ProviderFor(ThemeModeController)
 final themeModeControllerProvider = ThemeModeControllerProvider._();
 
@@ -129,6 +367,96 @@ abstract class _$ThemeModeController extends $AsyncNotifier<ThemeMode> {
             as $ClassProviderElement<
               AnyNotifier<AsyncValue<ThemeMode>, ThemeMode>,
               AsyncValue<ThemeMode>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(UnitSystemController)
+final unitSystemControllerProvider = UnitSystemControllerProvider._();
+
+final class UnitSystemControllerProvider
+    extends $AsyncNotifierProvider<UnitSystemController, UnitSystem> {
+  UnitSystemControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unitSystemControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$unitSystemControllerHash();
+
+  @$internal
+  @override
+  UnitSystemController create() => UnitSystemController();
+}
+
+String _$unitSystemControllerHash() =>
+    r'f50618c2d52e28f1819b161d92d7dade2a710dc0';
+
+abstract class _$UnitSystemController extends $AsyncNotifier<UnitSystem> {
+  FutureOr<UnitSystem> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<UnitSystem>, UnitSystem>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<UnitSystem>, UnitSystem>,
+              AsyncValue<UnitSystem>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(OnboardingController)
+final onboardingControllerProvider = OnboardingControllerProvider._();
+
+final class OnboardingControllerProvider
+    extends $AsyncNotifierProvider<OnboardingController, bool> {
+  OnboardingControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'onboardingControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$onboardingControllerHash();
+
+  @$internal
+  @override
+  OnboardingController create() => OnboardingController();
+}
+
+String _$onboardingControllerHash() =>
+    r'0a9a24346c51264d195584c4894e9970c29b1bdc';
+
+abstract class _$OnboardingController extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
               Object?,
               Object?
             >;

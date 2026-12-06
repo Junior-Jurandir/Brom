@@ -133,6 +133,156 @@ abstract class AppLocalizations {
   /// **'Brom'**
   String get navBrom;
 
+  /// No description provided for @commonSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get commonCancel;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar'**
+  String get commonEdit;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get commonDelete;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar'**
+  String get commonConfirm;
+
+  /// No description provided for @commonClearFilters.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar filtros'**
+  String get commonClearFilters;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get commonAll;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não'**
+  String get commonNo;
+
+  /// No description provided for @commonErrorLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar conteúdo.'**
+  String get commonErrorLoading;
+
+  /// No description provided for @badgeSrd.
+  ///
+  /// In pt, this message translates to:
+  /// **'SRD'**
+  String get badgeSrd;
+
+  /// No description provided for @badgeCustomSpell.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizada'**
+  String get badgeCustomSpell;
+
+  /// No description provided for @badgeCustomItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizado'**
+  String get badgeCustomItem;
+
+  /// No description provided for @badgeMyContent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meu Conteúdo'**
+  String get badgeMyContent;
+
+  /// No description provided for @badgeEnglishFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'EN'**
+  String get badgeEnglishFallback;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem-vindo ao Brom'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu companheiro de D&D 5e offline-first e Mestre IA.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingSrdTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Regras SRD 5.1 embutidas'**
+  String get onboardingSrdTitle;
+
+  /// No description provided for @onboardingSrdBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Brom traz o System Reference Document 5.1 (D&D 5e 2014) em português sob licença CC-BY-4.0, com 319 magias e centenas de itens.'**
+  String get onboardingSrdBody;
+
+  /// No description provided for @onboardingPacksTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo adicional e homebrew'**
+  String get onboardingPacksTitle;
+
+  /// No description provided for @onboardingPacksBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livros protegidos não vêm no app, mas você pode importar pacotes próprios ou da sua mesa (.brompack.json) e criar magias/itens personalizados.'**
+  String get onboardingPacksBody;
+
+  /// No description provided for @onboardingBackupTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo salvo no seu dispositivo'**
+  String get onboardingBackupTitle;
+
+  /// No description provided for @onboardingBackupBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há servidor ou conta. Especialmente no navegador, lembre-se de exportar backups periodicamente para não perder suas fichas.'**
+  String get onboardingBackupBody;
+
+  /// No description provided for @onboardingImportOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar pacote (.brompack.json)'**
+  String get onboardingImportOptional;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar aventura'**
+  String get onboardingStart;
+
   /// No description provided for @homeGreetingTitle.
   ///
   /// In pt, this message translates to:
@@ -142,7 +292,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeGreetingBody.
   ///
   /// In pt, this message translates to:
-  /// **'O Brom está sendo preparado para a sua mesa com as regras do SRD 5.1 em português.'**
+  /// **'Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.'**
   String get homeGreetingBody;
 
   /// No description provided for @homeActiveSourcesCardTitle.
@@ -154,8 +304,12 @@ abstract class AppLocalizations {
   /// No description provided for @homeActiveSourcesSummary.
   ///
   /// In pt, this message translates to:
-  /// **'SRD 5.1 ativo (base padrão)'**
-  String get homeActiveSourcesSummary;
+  /// **'{activePacks} fontes ativas · {spellsCount} magias · {itemsCount} itens'**
+  String homeActiveSourcesSummary(
+    int activePacks,
+    int spellsCount,
+    int itemsCount,
+  );
 
   /// No description provided for @homeOpenSources.
   ///
@@ -181,23 +335,83 @@ abstract class AppLocalizations {
   /// **'Fontes de conteúdo'**
   String get sourcesTitle;
 
+  /// No description provided for @sourcesInstalledSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes disponíveis no dispositivo'**
+  String get sourcesInstalledSection;
+
+  /// No description provided for @sourcesCatalogSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Catálogo de fontes conhecidas (5e 2014)'**
+  String get sourcesCatalogSection;
+
+  /// No description provided for @sourcesCatalogHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livros comerciais não vêm embutidos. O status muda automaticamente se você importar um pacote correspondente.'**
+  String get sourcesCatalogHint;
+
   /// No description provided for @sourcesBuiltInLabel.
   ///
   /// In pt, this message translates to:
   /// **'Embutida'**
   String get sourcesBuiltInLabel;
 
-  /// No description provided for @sourcesSrdDescription.
+  /// No description provided for @sourcesImportedLabel.
   ///
   /// In pt, this message translates to:
-  /// **'System Reference Document 5.1 (D&D 5e 2014) em pt-BR sob licença CC-BY-4.0.'**
-  String get sourcesSrdDescription;
+  /// **'Importada'**
+  String get sourcesImportedLabel;
 
-  /// No description provided for @sourcesImportHint.
+  /// No description provided for @sourcesNotAvailableLabel.
   ///
   /// In pt, this message translates to:
-  /// **'No marco M1 você poderá importar pacotes adicionais (.brompack.json) e gerenciar o Meu Conteúdo.'**
-  String get sourcesImportHint;
+  /// **'Não disponível (importe um pacote)'**
+  String get sourcesNotAvailableLabel;
+
+  /// No description provided for @sourcesImportButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar pacote (.brompack.json)'**
+  String get sourcesImportButton;
+
+  /// No description provided for @sourcesImportSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacote \"{name}\" importado ({spells} magias, {items} itens).'**
+  String sourcesImportSuccess(String name, int spells, int items);
+
+  /// No description provided for @sourcesImportErrorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível importar o pacote'**
+  String get sourcesImportErrorTitle;
+
+  /// No description provided for @sourcesOverwriteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacote já existente'**
+  String get sourcesOverwriteTitle;
+
+  /// No description provided for @sourcesOverwriteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe um pacote com o mesmo identificador (\"{name}\"). Deseja substituí-lo?'**
+  String sourcesOverwriteBody(Object name);
+
+  /// No description provided for @sourcesDeletePackTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover pacote importado?'**
+  String get sourcesDeletePackTitle;
+
+  /// No description provided for @sourcesDeletePackBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'As entradas de \"{name}\" deixarão de aparecer no compêndio e em fichas que dependam dele.'**
+  String sourcesDeletePackBody(Object name);
 
   /// No description provided for @charactersTitle.
   ///
@@ -235,17 +449,503 @@ abstract class AppLocalizations {
   /// **'Itens'**
   String get compendiumTabItems;
 
-  /// No description provided for @compendiumSpellsEmptyBody.
+  /// No description provided for @compendiumSearchSpellsHint.
   ///
   /// In pt, this message translates to:
-  /// **'As 319 magias do SRD 5.1 em pt-BR e a criação de magias personalizadas entram no marco M1.'**
-  String get compendiumSpellsEmptyBody;
+  /// **'Buscar magia (pt-BR ou inglês)...'**
+  String get compendiumSearchSpellsHint;
 
-  /// No description provided for @compendiumItemsEmptyBody.
+  /// No description provided for @compendiumSearchItemsHint.
   ///
   /// In pt, this message translates to:
-  /// **'O catálogo de armas, armaduras e itens mágicos em pt-BR entra no marco M1.'**
-  String get compendiumItemsEmptyBody;
+  /// **'Buscar item (pt-BR ou inglês)...'**
+  String get compendiumSearchItemsHint;
+
+  /// No description provided for @compendiumEmptyResults.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma entrada encontrada com os filtros atuais.'**
+  String get compendiumEmptyResults;
+
+  /// No description provided for @compendiumFiltersButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filtros'**
+  String get compendiumFiltersButton;
+
+  /// No description provided for @compendiumFilterFavoritesOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritas'**
+  String get compendiumFilterFavoritesOnly;
+
+  /// No description provided for @compendiumFilterCustomOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizadas'**
+  String get compendiumFilterCustomOnly;
+
+  /// No description provided for @compendiumFilterRitualOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ritual'**
+  String get compendiumFilterRitualOnly;
+
+  /// No description provided for @compendiumFilterConcentrationOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concentração'**
+  String get compendiumFilterConcentrationOnly;
+
+  /// No description provided for @compendiumFilterAttunementOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Requer Sintonização'**
+  String get compendiumFilterAttunementOnly;
+
+  /// No description provided for @compendiumFilterCircle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Círculo'**
+  String get compendiumFilterCircle;
+
+  /// No description provided for @compendiumFilterSchool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escola'**
+  String get compendiumFilterSchool;
+
+  /// No description provided for @compendiumFilterClass.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get compendiumFilterClass;
+
+  /// No description provided for @compendiumFilterSource.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte'**
+  String get compendiumFilterSource;
+
+  /// No description provided for @compendiumFilterCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get compendiumFilterCategory;
+
+  /// No description provided for @compendiumFilterRarity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Raridade'**
+  String get compendiumFilterRarity;
+
+  /// No description provided for @compendiumNewSpell.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova magia'**
+  String get compendiumNewSpell;
+
+  /// No description provided for @compendiumNewItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo item'**
+  String get compendiumNewItem;
+
+  /// No description provided for @spellCantrip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Truque'**
+  String get spellCantrip;
+
+  /// No description provided for @spellCircleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'{level}º Círculo'**
+  String spellCircleLabel(int level);
+
+  /// No description provided for @spellCastingTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo de conjuração'**
+  String get spellCastingTime;
+
+  /// No description provided for @spellRange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alcance'**
+  String get spellRange;
+
+  /// No description provided for @spellComponents.
+  ///
+  /// In pt, this message translates to:
+  /// **'Componentes'**
+  String get spellComponents;
+
+  /// No description provided for @spellDuration.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração'**
+  String get spellDuration;
+
+  /// No description provided for @spellClasses.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classes'**
+  String get spellClasses;
+
+  /// No description provided for @spellHigherLevels.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em Círculos Superiores'**
+  String get spellHigherLevels;
+
+  /// No description provided for @spellDuplicateCustom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar como personalizada'**
+  String get spellDuplicateCustom;
+
+  /// No description provided for @spellFavoriteTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritar magia'**
+  String get spellFavoriteTooltip;
+
+  /// No description provided for @spellDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir magia personalizada?'**
+  String get spellDeleteTitle;
+
+  /// No description provided for @spellDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir \"{name}\"?'**
+  String spellDeleteBody(String name);
+
+  /// No description provided for @spellNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Magia não encontrada.'**
+  String get spellNotFound;
+
+  /// No description provided for @spellEditorNewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova magia personalizada'**
+  String get spellEditorNewTitle;
+
+  /// No description provided for @spellEditorEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar magia personalizada'**
+  String get spellEditorEditTitle;
+
+  /// No description provided for @spellEditorNamePt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome em português'**
+  String get spellEditorNamePt;
+
+  /// No description provided for @spellEditorNameEn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome em inglês (opcional)'**
+  String get spellEditorNameEn;
+
+  /// No description provided for @spellEditorNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome da magia.'**
+  String get spellEditorNameRequired;
+
+  /// No description provided for @spellEditorLevel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Círculo'**
+  String get spellEditorLevel;
+
+  /// No description provided for @spellEditorSchool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escola'**
+  String get spellEditorSchool;
+
+  /// No description provided for @spellEditorCastingAmount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qtd. tempo'**
+  String get spellEditorCastingAmount;
+
+  /// No description provided for @spellEditorCastingUnit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Unidade de conjuração'**
+  String get spellEditorCastingUnit;
+
+  /// No description provided for @spellEditorRangeType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo de alcance'**
+  String get spellEditorRangeType;
+
+  /// No description provided for @spellEditorRangeFeet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Distância (pés, ex.: 60)'**
+  String get spellEditorRangeFeet;
+
+  /// No description provided for @spellEditorDurationType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo de duração'**
+  String get spellEditorDurationType;
+
+  /// No description provided for @spellEditorDurationAmount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qtd. duração'**
+  String get spellEditorDurationAmount;
+
+  /// No description provided for @spellEditorDurationUnit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Unidade de duração'**
+  String get spellEditorDurationUnit;
+
+  /// No description provided for @spellEditorMaterial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Componente material (opcional)'**
+  String get spellEditorMaterial;
+
+  /// No description provided for @spellEditorDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get spellEditorDescription;
+
+  /// No description provided for @spellEditorDescriptionRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição da magia.'**
+  String get spellEditorDescriptionRequired;
+
+  /// No description provided for @spellEditorHigherLevels.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em Círculos Superiores (opcional)'**
+  String get spellEditorHigherLevels;
+
+  /// No description provided for @itemCategoryLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get itemCategoryLabel;
+
+  /// No description provided for @itemRarityLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Raridade'**
+  String get itemRarityLabel;
+
+  /// No description provided for @itemCostLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Custo'**
+  String get itemCostLabel;
+
+  /// No description provided for @itemWeightLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Peso'**
+  String get itemWeightLabel;
+
+  /// No description provided for @itemAttunementLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sintonização'**
+  String get itemAttunementLabel;
+
+  /// No description provided for @itemAttunementRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Requer sintonização'**
+  String get itemAttunementRequired;
+
+  /// No description provided for @itemWeaponSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados da arma'**
+  String get itemWeaponSection;
+
+  /// No description provided for @itemWeaponDamage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dano'**
+  String get itemWeaponDamage;
+
+  /// No description provided for @itemWeaponProperties.
+  ///
+  /// In pt, this message translates to:
+  /// **'Propriedades'**
+  String get itemWeaponProperties;
+
+  /// No description provided for @itemWeaponRange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alcance da arma'**
+  String get itemWeaponRange;
+
+  /// No description provided for @itemArmorSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados da armadura'**
+  String get itemArmorSection;
+
+  /// No description provided for @itemArmorBaseAc.
+  ///
+  /// In pt, this message translates to:
+  /// **'CA base'**
+  String get itemArmorBaseAc;
+
+  /// No description provided for @itemArmorStrengthReq.
+  ///
+  /// In pt, this message translates to:
+  /// **'Força mínima'**
+  String get itemArmorStrengthReq;
+
+  /// No description provided for @itemArmorStealthDisadvantage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desvantagem em Furtividade'**
+  String get itemArmorStealthDisadvantage;
+
+  /// No description provided for @itemMagicBonusSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bônus mágicos'**
+  String get itemMagicBonusSection;
+
+  /// No description provided for @itemDuplicateCustom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar como personalizado'**
+  String get itemDuplicateCustom;
+
+  /// No description provided for @itemFavoriteTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritar item'**
+  String get itemFavoriteTooltip;
+
+  /// No description provided for @itemDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir item personalizado?'**
+  String get itemDeleteTitle;
+
+  /// No description provided for @itemDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir \"{name}\"?'**
+  String itemDeleteBody(String name);
+
+  /// No description provided for @itemNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Item não encontrado.'**
+  String get itemNotFound;
+
+  /// No description provided for @itemEditorNewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo item personalizado'**
+  String get itemEditorNewTitle;
+
+  /// No description provided for @itemEditorEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar item personalizado'**
+  String get itemEditorEditTitle;
+
+  /// No description provided for @itemEditorNamePt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome em português'**
+  String get itemEditorNamePt;
+
+  /// No description provided for @itemEditorNameEn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome em inglês (opcional)'**
+  String get itemEditorNameEn;
+
+  /// No description provided for @itemEditorNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome do item.'**
+  String get itemEditorNameRequired;
+
+  /// No description provided for @itemEditorCostGp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Custo em PO (opcional)'**
+  String get itemEditorCostGp;
+
+  /// No description provided for @itemEditorWeightLb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Peso em libras (opcional)'**
+  String get itemEditorWeightLb;
+
+  /// No description provided for @itemEditorDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get itemEditorDescription;
+
+  /// No description provided for @itemEditorDescriptionRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição do item.'**
+  String get itemEditorDescriptionRequired;
+
+  /// No description provided for @itemEditorDamageDice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dado de dano (ex.: 1d8)'**
+  String get itemEditorDamageDice;
+
+  /// No description provided for @itemEditorDamageType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo de dano'**
+  String get itemEditorDamageType;
+
+  /// No description provided for @itemEditorBaseAc.
+  ///
+  /// In pt, this message translates to:
+  /// **'CA base (ex.: 14)'**
+  String get itemEditorBaseAc;
+
+  /// No description provided for @itemEditorMagicAc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bônus na CA (opcional)'**
+  String get itemEditorMagicAc;
+
+  /// No description provided for @itemEditorMagicAttack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bônus de ataque (opcional)'**
+  String get itemEditorMagicAttack;
+
+  /// No description provided for @itemEditorMagicDamage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bônus de dano (opcional)'**
+  String get itemEditorMagicDamage;
 
   /// No description provided for @campaignsTitle.
   ///
@@ -346,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.1.0 (Fundação M0)'**
+  /// **'Versão 0.1.0 (Marco M1 · Conteúdo e Compêndio)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

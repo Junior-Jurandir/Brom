@@ -84,6 +84,9 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    - assets/content/srd-5.1/
+
   fonts:
     - family: Cinzel
       fonts:

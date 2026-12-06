@@ -3,6 +3,7 @@ import 'package:brom/app/router.dart';
 import 'package:brom/app/theme/brom_theme.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -18,16 +19,25 @@ class BromApp extends ConsumerStatefulWidget {
 }
 
 class _BromAppState extends ConsumerState<BromApp> {
-  late final _router = createRouter();
+  final ValueNotifier<int> _routerRefresh = ValueNotifier<int>(0);
+  late final GoRouter _router = createRouter(
+    ref,
+    refreshListenable: _routerRefresh,
+  );
 
   @override
   void dispose() {
     _router.dispose();
+    _routerRefresh.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(onboardingControllerProvider, (_, _) {
+      _routerRefresh.value++;
+    });
+
     final themeMode =
         ref.watch(themeModeControllerProvider).value ?? ThemeMode.system;
 

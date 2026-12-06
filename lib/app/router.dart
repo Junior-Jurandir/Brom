@@ -1,22 +1,44 @@
+import 'package:brom/app/providers.dart';
 import 'package:brom/app/shell/app_shell.dart';
 import 'package:brom/features/brom/presentation/brom_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaigns_screen.dart';
 import 'package:brom/features/characters/presentation/characters_screen.dart';
 import 'package:brom/features/compendium/presentation/compendium_screen.dart';
+import 'package:brom/features/compendium/presentation/item_detail_screen.dart';
+import 'package:brom/features/compendium/presentation/item_editor_screen.dart';
+import 'package:brom/features/compendium/presentation/spell_detail_screen.dart';
+import 'package:brom/features/compendium/presentation/spell_editor_screen.dart';
 import 'package:brom/features/home/presentation/home_screen.dart';
+import 'package:brom/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:brom/features/settings/presentation/about_screen.dart';
 import 'package:brom/features/settings/presentation/settings_screen.dart';
 import 'package:brom/features/sources/presentation/sources_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
-GoRouter createRouter() {
+GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
+    refreshListenable: refreshListenable,
+    redirect: (context, state) {
+      final onboardingState = ref.read(onboardingControllerProvider);
+      if (onboardingState.isLoading) return null;
+      final completed = onboardingState.value ?? false;
+      final atOnboarding = state.matchedLocation == '/onboarding';
+      if (!completed && !atOnboarding) return '/onboarding';
+      if (completed && atOnboarding) return '/';
+      return null;
+    },
     routes: [
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
@@ -78,6 +100,44 @@ GoRouter createRouter() {
         parentNavigatorKey: _rootNavigatorKey,
         path: '/about',
         builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/spells/new',
+        builder: (context, state) => const SpellEditorScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/spells/:spellId',
+        builder: (context, state) => SpellDetailScreen(
+          spellId: Uri.decodeComponent(state.pathParameters['spellId']!),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/spells/:spellId/edit',
+        builder: (context, state) => SpellEditorScreen(
+          spellId: Uri.decodeComponent(state.pathParameters['spellId']!),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/items/new',
+        builder: (context, state) => const ItemEditorScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/items/:itemId',
+        builder: (context, state) => ItemDetailScreen(
+          itemId: Uri.decodeComponent(state.pathParameters['itemId']!),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/compendium/items/:itemId/edit',
+        builder: (context, state) => ItemEditorScreen(
+          itemId: Uri.decodeComponent(state.pathParameters['itemId']!),
+        ),
       ),
     ],
   );

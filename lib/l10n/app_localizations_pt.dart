@@ -31,17 +31,102 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navBrom => 'Brom';
 
   @override
+  String get commonSave => 'Salvar';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get commonEdit => 'Editar';
+
+  @override
+  String get commonDelete => 'Excluir';
+
+  @override
+  String get commonConfirm => 'Confirmar';
+
+  @override
+  String get commonClearFilters => 'Limpar filtros';
+
+  @override
+  String get commonAll => 'Todos';
+
+  @override
+  String get commonYes => 'Sim';
+
+  @override
+  String get commonNo => 'Não';
+
+  @override
+  String get commonErrorLoading => 'Erro ao carregar conteúdo.';
+
+  @override
+  String get badgeSrd => 'SRD';
+
+  @override
+  String get badgeCustomSpell => 'Personalizada';
+
+  @override
+  String get badgeCustomItem => 'Personalizado';
+
+  @override
+  String get badgeMyContent => 'Meu Conteúdo';
+
+  @override
+  String get badgeEnglishFallback => 'EN';
+
+  @override
+  String get onboardingTitle => 'Bem-vindo ao Brom';
+
+  @override
+  String get onboardingSubtitle =>
+      'Seu companheiro de D&D 5e offline-first e Mestre IA.';
+
+  @override
+  String get onboardingSrdTitle => 'Regras SRD 5.1 embutidas';
+
+  @override
+  String get onboardingSrdBody =>
+      'O Brom traz o System Reference Document 5.1 (D&D 5e 2014) em português sob licença CC-BY-4.0, com 319 magias e centenas de itens.';
+
+  @override
+  String get onboardingPacksTitle => 'Conteúdo adicional e homebrew';
+
+  @override
+  String get onboardingPacksBody =>
+      'Livros protegidos não vêm no app, mas você pode importar pacotes próprios ou da sua mesa (.brompack.json) e criar magias/itens personalizados.';
+
+  @override
+  String get onboardingBackupTitle => 'Tudo salvo no seu dispositivo';
+
+  @override
+  String get onboardingBackupBody =>
+      'Não há servidor ou conta. Especialmente no navegador, lembre-se de exportar backups periodicamente para não perder suas fichas.';
+
+  @override
+  String get onboardingImportOptional => 'Importar pacote (.brompack.json)';
+
+  @override
+  String get onboardingStart => 'Começar aventura';
+
+  @override
   String get homeGreetingTitle => 'Bem-vindo à lareira, viajante';
 
   @override
   String get homeGreetingBody =>
-      'O Brom está sendo preparado para a sua mesa com as regras do SRD 5.1 em português.';
+      'Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.';
 
   @override
   String get homeActiveSourcesCardTitle => 'Fontes de conteúdo';
 
   @override
-  String get homeActiveSourcesSummary => 'SRD 5.1 ativo (base padrão)';
+  String homeActiveSourcesSummary(
+    int activePacks,
+    int spellsCount,
+    int itemsCount,
+  ) {
+    return '$activePacks fontes ativas · $spellsCount magias · $itemsCount itens';
+  }
 
   @override
   String get homeOpenSources => 'Gerenciar fontes';
@@ -56,15 +141,50 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sourcesTitle => 'Fontes de conteúdo';
 
   @override
+  String get sourcesInstalledSection => 'Fontes disponíveis no dispositivo';
+
+  @override
+  String get sourcesCatalogSection => 'Catálogo de fontes conhecidas (5e 2014)';
+
+  @override
+  String get sourcesCatalogHint =>
+      'Livros comerciais não vêm embutidos. O status muda automaticamente se você importar um pacote correspondente.';
+
+  @override
   String get sourcesBuiltInLabel => 'Embutida';
 
   @override
-  String get sourcesSrdDescription =>
-      'System Reference Document 5.1 (D&D 5e 2014) em pt-BR sob licença CC-BY-4.0.';
+  String get sourcesImportedLabel => 'Importada';
 
   @override
-  String get sourcesImportHint =>
-      'No marco M1 você poderá importar pacotes adicionais (.brompack.json) e gerenciar o Meu Conteúdo.';
+  String get sourcesNotAvailableLabel => 'Não disponível (importe um pacote)';
+
+  @override
+  String get sourcesImportButton => 'Importar pacote (.brompack.json)';
+
+  @override
+  String sourcesImportSuccess(String name, int spells, int items) {
+    return 'Pacote \"$name\" importado ($spells magias, $items itens).';
+  }
+
+  @override
+  String get sourcesImportErrorTitle => 'Não foi possível importar o pacote';
+
+  @override
+  String get sourcesOverwriteTitle => 'Pacote já existente';
+
+  @override
+  String sourcesOverwriteBody(Object name) {
+    return 'Já existe um pacote com o mesmo identificador (\"$name\"). Deseja substituí-lo?';
+  }
+
+  @override
+  String get sourcesDeletePackTitle => 'Remover pacote importado?';
+
+  @override
+  String sourcesDeletePackBody(Object name) {
+    return 'As entradas de \"$name\" deixarão de aparecer no compêndio e em fichas que dependam dele.';
+  }
 
   @override
   String get charactersTitle => 'Personagens';
@@ -86,12 +206,260 @@ class AppLocalizationsPt extends AppLocalizations {
   String get compendiumTabItems => 'Itens';
 
   @override
-  String get compendiumSpellsEmptyBody =>
-      'As 319 magias do SRD 5.1 em pt-BR e a criação de magias personalizadas entram no marco M1.';
+  String get compendiumSearchSpellsHint => 'Buscar magia (pt-BR ou inglês)...';
 
   @override
-  String get compendiumItemsEmptyBody =>
-      'O catálogo de armas, armaduras e itens mágicos em pt-BR entra no marco M1.';
+  String get compendiumSearchItemsHint => 'Buscar item (pt-BR ou inglês)...';
+
+  @override
+  String get compendiumEmptyResults =>
+      'Nenhuma entrada encontrada com os filtros atuais.';
+
+  @override
+  String get compendiumFiltersButton => 'Filtros';
+
+  @override
+  String get compendiumFilterFavoritesOnly => 'Favoritas';
+
+  @override
+  String get compendiumFilterCustomOnly => 'Personalizadas';
+
+  @override
+  String get compendiumFilterRitualOnly => 'Ritual';
+
+  @override
+  String get compendiumFilterConcentrationOnly => 'Concentração';
+
+  @override
+  String get compendiumFilterAttunementOnly => 'Requer Sintonização';
+
+  @override
+  String get compendiumFilterCircle => 'Círculo';
+
+  @override
+  String get compendiumFilterSchool => 'Escola';
+
+  @override
+  String get compendiumFilterClass => 'Classe';
+
+  @override
+  String get compendiumFilterSource => 'Fonte';
+
+  @override
+  String get compendiumFilterCategory => 'Categoria';
+
+  @override
+  String get compendiumFilterRarity => 'Raridade';
+
+  @override
+  String get compendiumNewSpell => 'Nova magia';
+
+  @override
+  String get compendiumNewItem => 'Novo item';
+
+  @override
+  String get spellCantrip => 'Truque';
+
+  @override
+  String spellCircleLabel(int level) {
+    return '$levelº Círculo';
+  }
+
+  @override
+  String get spellCastingTime => 'Tempo de conjuração';
+
+  @override
+  String get spellRange => 'Alcance';
+
+  @override
+  String get spellComponents => 'Componentes';
+
+  @override
+  String get spellDuration => 'Duração';
+
+  @override
+  String get spellClasses => 'Classes';
+
+  @override
+  String get spellHigherLevels => 'Em Círculos Superiores';
+
+  @override
+  String get spellDuplicateCustom => 'Duplicar como personalizada';
+
+  @override
+  String get spellFavoriteTooltip => 'Favoritar magia';
+
+  @override
+  String get spellDeleteTitle => 'Excluir magia personalizada?';
+
+  @override
+  String spellDeleteBody(String name) {
+    return 'Tem certeza que deseja excluir \"$name\"?';
+  }
+
+  @override
+  String get spellNotFound => 'Magia não encontrada.';
+
+  @override
+  String get spellEditorNewTitle => 'Nova magia personalizada';
+
+  @override
+  String get spellEditorEditTitle => 'Editar magia personalizada';
+
+  @override
+  String get spellEditorNamePt => 'Nome em português';
+
+  @override
+  String get spellEditorNameEn => 'Nome em inglês (opcional)';
+
+  @override
+  String get spellEditorNameRequired => 'Informe o nome da magia.';
+
+  @override
+  String get spellEditorLevel => 'Círculo';
+
+  @override
+  String get spellEditorSchool => 'Escola';
+
+  @override
+  String get spellEditorCastingAmount => 'Qtd. tempo';
+
+  @override
+  String get spellEditorCastingUnit => 'Unidade de conjuração';
+
+  @override
+  String get spellEditorRangeType => 'Tipo de alcance';
+
+  @override
+  String get spellEditorRangeFeet => 'Distância (pés, ex.: 60)';
+
+  @override
+  String get spellEditorDurationType => 'Tipo de duração';
+
+  @override
+  String get spellEditorDurationAmount => 'Qtd. duração';
+
+  @override
+  String get spellEditorDurationUnit => 'Unidade de duração';
+
+  @override
+  String get spellEditorMaterial => 'Componente material (opcional)';
+
+  @override
+  String get spellEditorDescription => 'Descrição';
+
+  @override
+  String get spellEditorDescriptionRequired => 'Informe a descrição da magia.';
+
+  @override
+  String get spellEditorHigherLevels => 'Em Círculos Superiores (opcional)';
+
+  @override
+  String get itemCategoryLabel => 'Categoria';
+
+  @override
+  String get itemRarityLabel => 'Raridade';
+
+  @override
+  String get itemCostLabel => 'Custo';
+
+  @override
+  String get itemWeightLabel => 'Peso';
+
+  @override
+  String get itemAttunementLabel => 'Sintonização';
+
+  @override
+  String get itemAttunementRequired => 'Requer sintonização';
+
+  @override
+  String get itemWeaponSection => 'Dados da arma';
+
+  @override
+  String get itemWeaponDamage => 'Dano';
+
+  @override
+  String get itemWeaponProperties => 'Propriedades';
+
+  @override
+  String get itemWeaponRange => 'Alcance da arma';
+
+  @override
+  String get itemArmorSection => 'Dados da armadura';
+
+  @override
+  String get itemArmorBaseAc => 'CA base';
+
+  @override
+  String get itemArmorStrengthReq => 'Força mínima';
+
+  @override
+  String get itemArmorStealthDisadvantage => 'Desvantagem em Furtividade';
+
+  @override
+  String get itemMagicBonusSection => 'Bônus mágicos';
+
+  @override
+  String get itemDuplicateCustom => 'Duplicar como personalizado';
+
+  @override
+  String get itemFavoriteTooltip => 'Favoritar item';
+
+  @override
+  String get itemDeleteTitle => 'Excluir item personalizado?';
+
+  @override
+  String itemDeleteBody(String name) {
+    return 'Tem certeza que deseja excluir \"$name\"?';
+  }
+
+  @override
+  String get itemNotFound => 'Item não encontrado.';
+
+  @override
+  String get itemEditorNewTitle => 'Novo item personalizado';
+
+  @override
+  String get itemEditorEditTitle => 'Editar item personalizado';
+
+  @override
+  String get itemEditorNamePt => 'Nome em português';
+
+  @override
+  String get itemEditorNameEn => 'Nome em inglês (opcional)';
+
+  @override
+  String get itemEditorNameRequired => 'Informe o nome do item.';
+
+  @override
+  String get itemEditorCostGp => 'Custo em PO (opcional)';
+
+  @override
+  String get itemEditorWeightLb => 'Peso em libras (opcional)';
+
+  @override
+  String get itemEditorDescription => 'Descrição';
+
+  @override
+  String get itemEditorDescriptionRequired => 'Informe a descrição do item.';
+
+  @override
+  String get itemEditorDamageDice => 'Dado de dano (ex.: 1d8)';
+
+  @override
+  String get itemEditorDamageType => 'Tipo de dano';
+
+  @override
+  String get itemEditorBaseAc => 'CA base (ex.: 14)';
+
+  @override
+  String get itemEditorMagicAc => 'Bônus na CA (opcional)';
+
+  @override
+  String get itemEditorMagicAttack => 'Bônus de ataque (opcional)';
+
+  @override
+  String get itemEditorMagicDamage => 'Bônus de dano (opcional)';
 
   @override
   String get campaignsTitle => 'Campanhas';
@@ -145,7 +513,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre o Brom';
 
   @override
-  String get aboutVersionLabel => 'Versão 0.1.0 (Fundação M0)';
+  String get aboutVersionLabel =>
+      'Versão 0.1.0 (Marco M1 · Conteúdo e Compêndio)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

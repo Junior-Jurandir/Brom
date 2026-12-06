@@ -1,5 +1,6 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/l10n/app_localizations.dart';
+import 'package:content_model/content_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,8 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final currentMode =
         ref.watch(themeModeControllerProvider).value ?? ThemeMode.system;
+    final currentUnits =
+        ref.watch(unitSystemControllerProvider).value ?? UnitSystem.metric;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -46,6 +49,36 @@ class SettingsScreen extends ConsumerWidget {
                   RadioListTile<ThemeMode>(
                     value: ThemeMode.system,
                     title: Text(l10n.settingsThemeSystem),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.settingsUnitsSection,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: RadioGroup<UnitSystem>(
+              groupValue: currentUnits,
+              onChanged: (system) {
+                if (system != null) {
+                  ref
+                      .read(unitSystemControllerProvider.notifier)
+                      .setUnitSystem(system);
+                }
+              },
+              child: Column(
+                children: [
+                  RadioListTile<UnitSystem>(
+                    value: UnitSystem.metric,
+                    title: Text(l10n.settingsUnitsMetric),
+                  ),
+                  RadioListTile<UnitSystem>(
+                    value: UnitSystem.imperial,
+                    title: Text(l10n.settingsUnitsImperial),
                   ),
                 ],
               ),

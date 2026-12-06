@@ -1,11 +1,15 @@
+import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:brom/data/secure/secure_key_store.dart';
+import 'package:content_model/content_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'providers.g.dart';
 
 const String _themeModeSettingKey = 'theme_mode';
+const String _unitSystemSettingKey = 'unit_system';
+const String _onboardingSettingKey = 'onboarding_completed';
 
 @Riverpod(keepAlive: true)
 AppDatabase appDatabase(Ref ref) {
@@ -17,6 +21,46 @@ AppDatabase appDatabase(Ref ref) {
 @Riverpod(keepAlive: true)
 SecureKeyStore secureKeyStore(Ref ref) {
   return SecureKeyStore();
+}
+
+@Riverpod(keepAlive: true)
+ContentRepository contentRepository(Ref ref) {
+  return ContentRepository(ref.watch(appDatabaseProvider));
+}
+
+@Riverpod(keepAlive: true)
+Future<void> contentSeed(Ref ref) async {
+  final repo = ref.watch(contentRepositoryProvider);
+  await repo.ensureSeeded();
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<ContentPackInfo>> contentPacks(Ref ref) async* {
+  final repo = ref.watch(contentRepositoryProvider);
+  await ref.watch(contentSeedProvider.future);
+  if (!ref.mounted) return;
+  yield* repo.watchPacks();
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<SpellEntry>> activeSpells(Ref ref) async* {
+  final repo = ref.watch(contentRepositoryProvider);
+  await ref.watch(contentSeedProvider.future);
+  if (!ref.mounted) return;
+  yield* repo.watchActiveSpells();
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<ItemEntry>> activeItems(Ref ref) async* {
+  final repo = ref.watch(contentRepositoryProvider);
+  await ref.watch(contentSeedProvider.future);
+  if (!ref.mounted) return;
+  yield* repo.watchActiveItems();
+}
+
+@riverpod
+Stream<Set<String>> favoriteIds(Ref ref) {
+  return ref.watch(contentRepositoryProvider).watchFavoriteIds();
 }
 
 @Riverpod(keepAlive: true)
@@ -48,5 +92,37 @@ class ThemeModeController extends _$ThemeModeController {
       ThemeMode.dark => 'dark',
       ThemeMode.system => 'system',
     };
+  }
+}
+
+@Riverpod(keepAlive: true)
+class UnitSystemController extends _$UnitSystemController {
+  @override
+  Future<UnitSystem> build() async {
+    final db = ref.watch(appDatabaseProvider);
+    final saved = await db.getSetting(_unitSystemSettingKey);
+    return saved == 'imperial' ? UnitSystem.imperial : UnitSystem.metric;
+  }
+
+  Future<void> setUnitSystem(UnitSystem system) async {
+    state = AsyncData(system);
+    final db = ref.read(appDatabaseProvider);
+    await db.setSetting(_unitSystemSettingKey, system.name);
+  }
+}
+
+@Riverpod(keepAlive: true)
+class OnboardingController extends _$OnboardingController {
+  @override
+  Future<bool> build() async {
+    final db = ref.watch(appDatabaseProvider);
+    final saved = await db.getSetting(_onboardingSettingKey);
+    return saved == 'true';
+  }
+
+  Future<void> completeOnboarding() async {
+    state = const AsyncData(true);
+    final db = ref.read(appDatabaseProvider);
+    await db.setSetting(_onboardingSettingKey, 'true');
   }
 }

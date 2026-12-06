@@ -12,7 +12,47 @@ class AppSettings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [AppSettings])
+/// Installed content packs (`srd-5.1`, `my-content`, and imported `.brompack.json`).
+class ContentPacks extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get version => text()();
+  TextColumn get rulesVersion => text()();
+  TextColumn get catalogId => text().nullable()();
+  BoolColumn get enabled => boolean().withDefault(const Constant(true))();
+  BoolColumn get isBuiltIn => boolean().withDefault(const Constant(false))();
+  BoolColumn get isMyContent => boolean().withDefault(const Constant(false))();
+  TextColumn get manifestJson => text()();
+  DateTimeColumn get importedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Individual entries (spells, items) belonging to a [ContentPacks] row.
+class ContentEntries extends Table {
+  TextColumn get id => text()();
+  TextColumn get packId => text()();
+  TextColumn get type => text()();
+  TextColumn get nameEn => text()();
+  TextColumn get namePt => text()();
+  TextColumn get searchText => text()();
+  TextColumn get dataJson => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// User-starred compendium entry IDs.
+class Favorites extends Table {
+  TextColumn get entryId => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {entryId};
+}
+
+@DriftDatabase(tables: [AppSettings, ContentPacks, ContentEntries, Favorites])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -20,7 +60,21 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(contentPacks);
+        await m.createTable(contentEntries);
+        await m.createTable(favorites);
+      }
+    },
+  );
 
   static QueryExecutor _openConnection() {
     return driftDatabase(

@@ -211,15 +211,1318 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   }
 }
 
+class $ContentPacksTable extends ContentPacks
+    with TableInfo<$ContentPacksTable, ContentPack> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ContentPacksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<String> version = GeneratedColumn<String>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rulesVersionMeta = const VerificationMeta(
+    'rulesVersion',
+  );
+  @override
+  late final GeneratedColumn<String> rulesVersion = GeneratedColumn<String>(
+    'rules_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _catalogIdMeta = const VerificationMeta(
+    'catalogId',
+  );
+  @override
+  late final GeneratedColumn<String> catalogId = GeneratedColumn<String>(
+    'catalog_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _isBuiltInMeta = const VerificationMeta(
+    'isBuiltIn',
+  );
+  @override
+  late final GeneratedColumn<bool> isBuiltIn = GeneratedColumn<bool>(
+    'is_built_in',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_built_in" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isMyContentMeta = const VerificationMeta(
+    'isMyContent',
+  );
+  @override
+  late final GeneratedColumn<bool> isMyContent = GeneratedColumn<bool>(
+    'is_my_content',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_my_content" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _manifestJsonMeta = const VerificationMeta(
+    'manifestJson',
+  );
+  @override
+  late final GeneratedColumn<String> manifestJson = GeneratedColumn<String>(
+    'manifest_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _importedAtMeta = const VerificationMeta(
+    'importedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> importedAt = GeneratedColumn<DateTime>(
+    'imported_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    version,
+    rulesVersion,
+    catalogId,
+    enabled,
+    isBuiltIn,
+    isMyContent,
+    manifestJson,
+    importedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'content_packs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ContentPack> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('rules_version')) {
+      context.handle(
+        _rulesVersionMeta,
+        rulesVersion.isAcceptableOrUnknown(
+          data['rules_version']!,
+          _rulesVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_rulesVersionMeta);
+    }
+    if (data.containsKey('catalog_id')) {
+      context.handle(
+        _catalogIdMeta,
+        catalogId.isAcceptableOrUnknown(data['catalog_id']!, _catalogIdMeta),
+      );
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('is_built_in')) {
+      context.handle(
+        _isBuiltInMeta,
+        isBuiltIn.isAcceptableOrUnknown(data['is_built_in']!, _isBuiltInMeta),
+      );
+    }
+    if (data.containsKey('is_my_content')) {
+      context.handle(
+        _isMyContentMeta,
+        isMyContent.isAcceptableOrUnknown(
+          data['is_my_content']!,
+          _isMyContentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('manifest_json')) {
+      context.handle(
+        _manifestJsonMeta,
+        manifestJson.isAcceptableOrUnknown(
+          data['manifest_json']!,
+          _manifestJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_manifestJsonMeta);
+    }
+    if (data.containsKey('imported_at')) {
+      context.handle(
+        _importedAtMeta,
+        importedAt.isAcceptableOrUnknown(data['imported_at']!, _importedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_importedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ContentPack map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContentPack(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}version'],
+      )!,
+      rulesVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rules_version'],
+      )!,
+      catalogId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catalog_id'],
+      ),
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      isBuiltIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_built_in'],
+      )!,
+      isMyContent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_my_content'],
+      )!,
+      manifestJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}manifest_json'],
+      )!,
+      importedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}imported_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ContentPacksTable createAlias(String alias) {
+    return $ContentPacksTable(attachedDatabase, alias);
+  }
+}
+
+class ContentPack extends DataClass implements Insertable<ContentPack> {
+  final String id;
+  final String name;
+  final String version;
+  final String rulesVersion;
+  final String? catalogId;
+  final bool enabled;
+  final bool isBuiltIn;
+  final bool isMyContent;
+  final String manifestJson;
+  final DateTime importedAt;
+  const ContentPack({
+    required this.id,
+    required this.name,
+    required this.version,
+    required this.rulesVersion,
+    this.catalogId,
+    required this.enabled,
+    required this.isBuiltIn,
+    required this.isMyContent,
+    required this.manifestJson,
+    required this.importedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['version'] = Variable<String>(version);
+    map['rules_version'] = Variable<String>(rulesVersion);
+    if (!nullToAbsent || catalogId != null) {
+      map['catalog_id'] = Variable<String>(catalogId);
+    }
+    map['enabled'] = Variable<bool>(enabled);
+    map['is_built_in'] = Variable<bool>(isBuiltIn);
+    map['is_my_content'] = Variable<bool>(isMyContent);
+    map['manifest_json'] = Variable<String>(manifestJson);
+    map['imported_at'] = Variable<DateTime>(importedAt);
+    return map;
+  }
+
+  ContentPacksCompanion toCompanion(bool nullToAbsent) {
+    return ContentPacksCompanion(
+      id: Value(id),
+      name: Value(name),
+      version: Value(version),
+      rulesVersion: Value(rulesVersion),
+      catalogId: catalogId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catalogId),
+      enabled: Value(enabled),
+      isBuiltIn: Value(isBuiltIn),
+      isMyContent: Value(isMyContent),
+      manifestJson: Value(manifestJson),
+      importedAt: Value(importedAt),
+    );
+  }
+
+  factory ContentPack.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContentPack(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      version: serializer.fromJson<String>(json['version']),
+      rulesVersion: serializer.fromJson<String>(json['rulesVersion']),
+      catalogId: serializer.fromJson<String?>(json['catalogId']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      isBuiltIn: serializer.fromJson<bool>(json['isBuiltIn']),
+      isMyContent: serializer.fromJson<bool>(json['isMyContent']),
+      manifestJson: serializer.fromJson<String>(json['manifestJson']),
+      importedAt: serializer.fromJson<DateTime>(json['importedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'version': serializer.toJson<String>(version),
+      'rulesVersion': serializer.toJson<String>(rulesVersion),
+      'catalogId': serializer.toJson<String?>(catalogId),
+      'enabled': serializer.toJson<bool>(enabled),
+      'isBuiltIn': serializer.toJson<bool>(isBuiltIn),
+      'isMyContent': serializer.toJson<bool>(isMyContent),
+      'manifestJson': serializer.toJson<String>(manifestJson),
+      'importedAt': serializer.toJson<DateTime>(importedAt),
+    };
+  }
+
+  ContentPack copyWith({
+    String? id,
+    String? name,
+    String? version,
+    String? rulesVersion,
+    Value<String?> catalogId = const Value.absent(),
+    bool? enabled,
+    bool? isBuiltIn,
+    bool? isMyContent,
+    String? manifestJson,
+    DateTime? importedAt,
+  }) => ContentPack(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    version: version ?? this.version,
+    rulesVersion: rulesVersion ?? this.rulesVersion,
+    catalogId: catalogId.present ? catalogId.value : this.catalogId,
+    enabled: enabled ?? this.enabled,
+    isBuiltIn: isBuiltIn ?? this.isBuiltIn,
+    isMyContent: isMyContent ?? this.isMyContent,
+    manifestJson: manifestJson ?? this.manifestJson,
+    importedAt: importedAt ?? this.importedAt,
+  );
+  ContentPack copyWithCompanion(ContentPacksCompanion data) {
+    return ContentPack(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      version: data.version.present ? data.version.value : this.version,
+      rulesVersion: data.rulesVersion.present
+          ? data.rulesVersion.value
+          : this.rulesVersion,
+      catalogId: data.catalogId.present ? data.catalogId.value : this.catalogId,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      isBuiltIn: data.isBuiltIn.present ? data.isBuiltIn.value : this.isBuiltIn,
+      isMyContent: data.isMyContent.present
+          ? data.isMyContent.value
+          : this.isMyContent,
+      manifestJson: data.manifestJson.present
+          ? data.manifestJson.value
+          : this.manifestJson,
+      importedAt: data.importedAt.present
+          ? data.importedAt.value
+          : this.importedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentPack(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('version: $version, ')
+          ..write('rulesVersion: $rulesVersion, ')
+          ..write('catalogId: $catalogId, ')
+          ..write('enabled: $enabled, ')
+          ..write('isBuiltIn: $isBuiltIn, ')
+          ..write('isMyContent: $isMyContent, ')
+          ..write('manifestJson: $manifestJson, ')
+          ..write('importedAt: $importedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    version,
+    rulesVersion,
+    catalogId,
+    enabled,
+    isBuiltIn,
+    isMyContent,
+    manifestJson,
+    importedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContentPack &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.version == this.version &&
+          other.rulesVersion == this.rulesVersion &&
+          other.catalogId == this.catalogId &&
+          other.enabled == this.enabled &&
+          other.isBuiltIn == this.isBuiltIn &&
+          other.isMyContent == this.isMyContent &&
+          other.manifestJson == this.manifestJson &&
+          other.importedAt == this.importedAt);
+}
+
+class ContentPacksCompanion extends UpdateCompanion<ContentPack> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> version;
+  final Value<String> rulesVersion;
+  final Value<String?> catalogId;
+  final Value<bool> enabled;
+  final Value<bool> isBuiltIn;
+  final Value<bool> isMyContent;
+  final Value<String> manifestJson;
+  final Value<DateTime> importedAt;
+  final Value<int> rowid;
+  const ContentPacksCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.version = const Value.absent(),
+    this.rulesVersion = const Value.absent(),
+    this.catalogId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.isBuiltIn = const Value.absent(),
+    this.isMyContent = const Value.absent(),
+    this.manifestJson = const Value.absent(),
+    this.importedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ContentPacksCompanion.insert({
+    required String id,
+    required String name,
+    required String version,
+    required String rulesVersion,
+    this.catalogId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.isBuiltIn = const Value.absent(),
+    this.isMyContent = const Value.absent(),
+    required String manifestJson,
+    required DateTime importedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       version = Value(version),
+       rulesVersion = Value(rulesVersion),
+       manifestJson = Value(manifestJson),
+       importedAt = Value(importedAt);
+  static Insertable<ContentPack> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? version,
+    Expression<String>? rulesVersion,
+    Expression<String>? catalogId,
+    Expression<bool>? enabled,
+    Expression<bool>? isBuiltIn,
+    Expression<bool>? isMyContent,
+    Expression<String>? manifestJson,
+    Expression<DateTime>? importedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (version != null) 'version': version,
+      if (rulesVersion != null) 'rules_version': rulesVersion,
+      if (catalogId != null) 'catalog_id': catalogId,
+      if (enabled != null) 'enabled': enabled,
+      if (isBuiltIn != null) 'is_built_in': isBuiltIn,
+      if (isMyContent != null) 'is_my_content': isMyContent,
+      if (manifestJson != null) 'manifest_json': manifestJson,
+      if (importedAt != null) 'imported_at': importedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ContentPacksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? version,
+    Value<String>? rulesVersion,
+    Value<String?>? catalogId,
+    Value<bool>? enabled,
+    Value<bool>? isBuiltIn,
+    Value<bool>? isMyContent,
+    Value<String>? manifestJson,
+    Value<DateTime>? importedAt,
+    Value<int>? rowid,
+  }) {
+    return ContentPacksCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      version: version ?? this.version,
+      rulesVersion: rulesVersion ?? this.rulesVersion,
+      catalogId: catalogId ?? this.catalogId,
+      enabled: enabled ?? this.enabled,
+      isBuiltIn: isBuiltIn ?? this.isBuiltIn,
+      isMyContent: isMyContent ?? this.isMyContent,
+      manifestJson: manifestJson ?? this.manifestJson,
+      importedAt: importedAt ?? this.importedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<String>(version.value);
+    }
+    if (rulesVersion.present) {
+      map['rules_version'] = Variable<String>(rulesVersion.value);
+    }
+    if (catalogId.present) {
+      map['catalog_id'] = Variable<String>(catalogId.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (isBuiltIn.present) {
+      map['is_built_in'] = Variable<bool>(isBuiltIn.value);
+    }
+    if (isMyContent.present) {
+      map['is_my_content'] = Variable<bool>(isMyContent.value);
+    }
+    if (manifestJson.present) {
+      map['manifest_json'] = Variable<String>(manifestJson.value);
+    }
+    if (importedAt.present) {
+      map['imported_at'] = Variable<DateTime>(importedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentPacksCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('version: $version, ')
+          ..write('rulesVersion: $rulesVersion, ')
+          ..write('catalogId: $catalogId, ')
+          ..write('enabled: $enabled, ')
+          ..write('isBuiltIn: $isBuiltIn, ')
+          ..write('isMyContent: $isMyContent, ')
+          ..write('manifestJson: $manifestJson, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ContentEntriesTable extends ContentEntries
+    with TableInfo<$ContentEntriesTable, ContentEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ContentEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _packIdMeta = const VerificationMeta('packId');
+  @override
+  late final GeneratedColumn<String> packId = GeneratedColumn<String>(
+    'pack_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameEnMeta = const VerificationMeta('nameEn');
+  @override
+  late final GeneratedColumn<String> nameEn = GeneratedColumn<String>(
+    'name_en',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _namePtMeta = const VerificationMeta('namePt');
+  @override
+  late final GeneratedColumn<String> namePt = GeneratedColumn<String>(
+    'name_pt',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dataJsonMeta = const VerificationMeta(
+    'dataJson',
+  );
+  @override
+  late final GeneratedColumn<String> dataJson = GeneratedColumn<String>(
+    'data_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    packId,
+    type,
+    nameEn,
+    namePt,
+    searchText,
+    dataJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'content_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ContentEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pack_id')) {
+      context.handle(
+        _packIdMeta,
+        packId.isAcceptableOrUnknown(data['pack_id']!, _packIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_packIdMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('name_en')) {
+      context.handle(
+        _nameEnMeta,
+        nameEn.isAcceptableOrUnknown(data['name_en']!, _nameEnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameEnMeta);
+    }
+    if (data.containsKey('name_pt')) {
+      context.handle(
+        _namePtMeta,
+        namePt.isAcceptableOrUnknown(data['name_pt']!, _namePtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_namePtMeta);
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_searchTextMeta);
+    }
+    if (data.containsKey('data_json')) {
+      context.handle(
+        _dataJsonMeta,
+        dataJson.isAcceptableOrUnknown(data['data_json']!, _dataJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ContentEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContentEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      packId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pack_id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      nameEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_en'],
+      )!,
+      namePt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_pt'],
+      )!,
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      )!,
+      dataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data_json'],
+      )!,
+    );
+  }
+
+  @override
+  $ContentEntriesTable createAlias(String alias) {
+    return $ContentEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class ContentEntry extends DataClass implements Insertable<ContentEntry> {
+  final String id;
+  final String packId;
+  final String type;
+  final String nameEn;
+  final String namePt;
+  final String searchText;
+  final String dataJson;
+  const ContentEntry({
+    required this.id,
+    required this.packId,
+    required this.type,
+    required this.nameEn,
+    required this.namePt,
+    required this.searchText,
+    required this.dataJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pack_id'] = Variable<String>(packId);
+    map['type'] = Variable<String>(type);
+    map['name_en'] = Variable<String>(nameEn);
+    map['name_pt'] = Variable<String>(namePt);
+    map['search_text'] = Variable<String>(searchText);
+    map['data_json'] = Variable<String>(dataJson);
+    return map;
+  }
+
+  ContentEntriesCompanion toCompanion(bool nullToAbsent) {
+    return ContentEntriesCompanion(
+      id: Value(id),
+      packId: Value(packId),
+      type: Value(type),
+      nameEn: Value(nameEn),
+      namePt: Value(namePt),
+      searchText: Value(searchText),
+      dataJson: Value(dataJson),
+    );
+  }
+
+  factory ContentEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContentEntry(
+      id: serializer.fromJson<String>(json['id']),
+      packId: serializer.fromJson<String>(json['packId']),
+      type: serializer.fromJson<String>(json['type']),
+      nameEn: serializer.fromJson<String>(json['nameEn']),
+      namePt: serializer.fromJson<String>(json['namePt']),
+      searchText: serializer.fromJson<String>(json['searchText']),
+      dataJson: serializer.fromJson<String>(json['dataJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'packId': serializer.toJson<String>(packId),
+      'type': serializer.toJson<String>(type),
+      'nameEn': serializer.toJson<String>(nameEn),
+      'namePt': serializer.toJson<String>(namePt),
+      'searchText': serializer.toJson<String>(searchText),
+      'dataJson': serializer.toJson<String>(dataJson),
+    };
+  }
+
+  ContentEntry copyWith({
+    String? id,
+    String? packId,
+    String? type,
+    String? nameEn,
+    String? namePt,
+    String? searchText,
+    String? dataJson,
+  }) => ContentEntry(
+    id: id ?? this.id,
+    packId: packId ?? this.packId,
+    type: type ?? this.type,
+    nameEn: nameEn ?? this.nameEn,
+    namePt: namePt ?? this.namePt,
+    searchText: searchText ?? this.searchText,
+    dataJson: dataJson ?? this.dataJson,
+  );
+  ContentEntry copyWithCompanion(ContentEntriesCompanion data) {
+    return ContentEntry(
+      id: data.id.present ? data.id.value : this.id,
+      packId: data.packId.present ? data.packId.value : this.packId,
+      type: data.type.present ? data.type.value : this.type,
+      nameEn: data.nameEn.present ? data.nameEn.value : this.nameEn,
+      namePt: data.namePt.present ? data.namePt.value : this.namePt,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
+      dataJson: data.dataJson.present ? data.dataJson.value : this.dataJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentEntry(')
+          ..write('id: $id, ')
+          ..write('packId: $packId, ')
+          ..write('type: $type, ')
+          ..write('nameEn: $nameEn, ')
+          ..write('namePt: $namePt, ')
+          ..write('searchText: $searchText, ')
+          ..write('dataJson: $dataJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, packId, type, nameEn, namePt, searchText, dataJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContentEntry &&
+          other.id == this.id &&
+          other.packId == this.packId &&
+          other.type == this.type &&
+          other.nameEn == this.nameEn &&
+          other.namePt == this.namePt &&
+          other.searchText == this.searchText &&
+          other.dataJson == this.dataJson);
+}
+
+class ContentEntriesCompanion extends UpdateCompanion<ContentEntry> {
+  final Value<String> id;
+  final Value<String> packId;
+  final Value<String> type;
+  final Value<String> nameEn;
+  final Value<String> namePt;
+  final Value<String> searchText;
+  final Value<String> dataJson;
+  final Value<int> rowid;
+  const ContentEntriesCompanion({
+    this.id = const Value.absent(),
+    this.packId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.nameEn = const Value.absent(),
+    this.namePt = const Value.absent(),
+    this.searchText = const Value.absent(),
+    this.dataJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ContentEntriesCompanion.insert({
+    required String id,
+    required String packId,
+    required String type,
+    required String nameEn,
+    required String namePt,
+    required String searchText,
+    required String dataJson,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       packId = Value(packId),
+       type = Value(type),
+       nameEn = Value(nameEn),
+       namePt = Value(namePt),
+       searchText = Value(searchText),
+       dataJson = Value(dataJson);
+  static Insertable<ContentEntry> custom({
+    Expression<String>? id,
+    Expression<String>? packId,
+    Expression<String>? type,
+    Expression<String>? nameEn,
+    Expression<String>? namePt,
+    Expression<String>? searchText,
+    Expression<String>? dataJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (packId != null) 'pack_id': packId,
+      if (type != null) 'type': type,
+      if (nameEn != null) 'name_en': nameEn,
+      if (namePt != null) 'name_pt': namePt,
+      if (searchText != null) 'search_text': searchText,
+      if (dataJson != null) 'data_json': dataJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ContentEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? packId,
+    Value<String>? type,
+    Value<String>? nameEn,
+    Value<String>? namePt,
+    Value<String>? searchText,
+    Value<String>? dataJson,
+    Value<int>? rowid,
+  }) {
+    return ContentEntriesCompanion(
+      id: id ?? this.id,
+      packId: packId ?? this.packId,
+      type: type ?? this.type,
+      nameEn: nameEn ?? this.nameEn,
+      namePt: namePt ?? this.namePt,
+      searchText: searchText ?? this.searchText,
+      dataJson: dataJson ?? this.dataJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (packId.present) {
+      map['pack_id'] = Variable<String>(packId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (nameEn.present) {
+      map['name_en'] = Variable<String>(nameEn.value);
+    }
+    if (namePt.present) {
+      map['name_pt'] = Variable<String>(namePt.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
+    if (dataJson.present) {
+      map['data_json'] = Variable<String>(dataJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContentEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('packId: $packId, ')
+          ..write('type: $type, ')
+          ..write('nameEn: $nameEn, ')
+          ..write('namePt: $namePt, ')
+          ..write('searchText: $searchText, ')
+          ..write('dataJson: $dataJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FavoritesTable extends Favorites
+    with TableInfo<$FavoritesTable, Favorite> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FavoritesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [entryId, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'favorites';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Favorite> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entryId};
+  @override
+  Favorite map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Favorite(
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FavoritesTable createAlias(String alias) {
+    return $FavoritesTable(attachedDatabase, alias);
+  }
+}
+
+class Favorite extends DataClass implements Insertable<Favorite> {
+  final String entryId;
+  final DateTime createdAt;
+  const Favorite({required this.entryId, required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entry_id'] = Variable<String>(entryId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FavoritesCompanion toCompanion(bool nullToAbsent) {
+    return FavoritesCompanion(
+      entryId: Value(entryId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Favorite.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Favorite(
+      entryId: serializer.fromJson<String>(json['entryId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entryId': serializer.toJson<String>(entryId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Favorite copyWith({String? entryId, DateTime? createdAt}) => Favorite(
+    entryId: entryId ?? this.entryId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Favorite copyWithCompanion(FavoritesCompanion data) {
+    return Favorite(
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Favorite(')
+          ..write('entryId: $entryId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entryId, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Favorite &&
+          other.entryId == this.entryId &&
+          other.createdAt == this.createdAt);
+}
+
+class FavoritesCompanion extends UpdateCompanion<Favorite> {
+  final Value<String> entryId;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const FavoritesCompanion({
+    this.entryId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FavoritesCompanion.insert({
+    required String entryId,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : entryId = Value(entryId),
+       createdAt = Value(createdAt);
+  static Insertable<Favorite> custom({
+    Expression<String>? entryId,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entryId != null) 'entry_id': entryId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FavoritesCompanion copyWith({
+    Value<String>? entryId,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return FavoritesCompanion(
+      entryId: entryId ?? this.entryId,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FavoritesCompanion(')
+          ..write('entryId: $entryId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $ContentPacksTable contentPacks = $ContentPacksTable(this);
+  late final $ContentEntriesTable contentEntries = $ContentEntriesTable(this);
+  late final $FavoritesTable favorites = $FavoritesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [appSettings];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    appSettings,
+    contentPacks,
+    contentEntries,
+    favorites,
+  ];
 }
 
 typedef $$AppSettingsTableCreateCompanionBuilder =
@@ -369,10 +1672,723 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSetting,
       PrefetchHooks Function()
     >;
+typedef $$ContentPacksTableCreateCompanionBuilder =
+    ContentPacksCompanion Function({
+      required String id,
+      required String name,
+      required String version,
+      required String rulesVersion,
+      Value<String?> catalogId,
+      Value<bool> enabled,
+      Value<bool> isBuiltIn,
+      Value<bool> isMyContent,
+      required String manifestJson,
+      required DateTime importedAt,
+      Value<int> rowid,
+    });
+typedef $$ContentPacksTableUpdateCompanionBuilder =
+    ContentPacksCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> version,
+      Value<String> rulesVersion,
+      Value<String?> catalogId,
+      Value<bool> enabled,
+      Value<bool> isBuiltIn,
+      Value<bool> isMyContent,
+      Value<String> manifestJson,
+      Value<DateTime> importedAt,
+      Value<int> rowid,
+    });
+
+class $$ContentPacksTableFilterComposer
+    extends Composer<_$AppDatabase, $ContentPacksTable> {
+  $$ContentPacksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rulesVersion => $composableBuilder(
+    column: $table.rulesVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catalogId => $composableBuilder(
+    column: $table.catalogId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isBuiltIn => $composableBuilder(
+    column: $table.isBuiltIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isMyContent => $composableBuilder(
+    column: $table.isMyContent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get manifestJson => $composableBuilder(
+    column: $table.manifestJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ContentPacksTableOrderingComposer
+    extends Composer<_$AppDatabase, $ContentPacksTable> {
+  $$ContentPacksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rulesVersion => $composableBuilder(
+    column: $table.rulesVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catalogId => $composableBuilder(
+    column: $table.catalogId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isBuiltIn => $composableBuilder(
+    column: $table.isBuiltIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isMyContent => $composableBuilder(
+    column: $table.isMyContent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get manifestJson => $composableBuilder(
+    column: $table.manifestJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ContentPacksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ContentPacksTable> {
+  $$ContentPacksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get rulesVersion => $composableBuilder(
+    column: $table.rulesVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get catalogId =>
+      $composableBuilder(column: $table.catalogId, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<bool> get isBuiltIn =>
+      $composableBuilder(column: $table.isBuiltIn, builder: (column) => column);
+
+  GeneratedColumn<bool> get isMyContent => $composableBuilder(
+    column: $table.isMyContent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get manifestJson => $composableBuilder(
+    column: $table.manifestJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$ContentPacksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ContentPacksTable,
+          ContentPack,
+          $$ContentPacksTableFilterComposer,
+          $$ContentPacksTableOrderingComposer,
+          $$ContentPacksTableAnnotationComposer,
+          $$ContentPacksTableCreateCompanionBuilder,
+          $$ContentPacksTableUpdateCompanionBuilder,
+          (
+            ContentPack,
+            BaseReferences<_$AppDatabase, $ContentPacksTable, ContentPack>,
+          ),
+          ContentPack,
+          PrefetchHooks Function()
+        > {
+  $$ContentPacksTableTableManager(_$AppDatabase db, $ContentPacksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ContentPacksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ContentPacksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ContentPacksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> version = const Value.absent(),
+                Value<String> rulesVersion = const Value.absent(),
+                Value<String?> catalogId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> isBuiltIn = const Value.absent(),
+                Value<bool> isMyContent = const Value.absent(),
+                Value<String> manifestJson = const Value.absent(),
+                Value<DateTime> importedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ContentPacksCompanion(
+                id: id,
+                name: name,
+                version: version,
+                rulesVersion: rulesVersion,
+                catalogId: catalogId,
+                enabled: enabled,
+                isBuiltIn: isBuiltIn,
+                isMyContent: isMyContent,
+                manifestJson: manifestJson,
+                importedAt: importedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String version,
+                required String rulesVersion,
+                Value<String?> catalogId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> isBuiltIn = const Value.absent(),
+                Value<bool> isMyContent = const Value.absent(),
+                required String manifestJson,
+                required DateTime importedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ContentPacksCompanion.insert(
+                id: id,
+                name: name,
+                version: version,
+                rulesVersion: rulesVersion,
+                catalogId: catalogId,
+                enabled: enabled,
+                isBuiltIn: isBuiltIn,
+                isMyContent: isMyContent,
+                manifestJson: manifestJson,
+                importedAt: importedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ContentPacksTable, ContentPack>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ContentPacksTable,
+                    ContentPack
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ContentPacksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ContentPacksTable,
+      ContentPack,
+      $$ContentPacksTableFilterComposer,
+      $$ContentPacksTableOrderingComposer,
+      $$ContentPacksTableAnnotationComposer,
+      $$ContentPacksTableCreateCompanionBuilder,
+      $$ContentPacksTableUpdateCompanionBuilder,
+      (
+        ContentPack,
+        BaseReferences<_$AppDatabase, $ContentPacksTable, ContentPack>,
+      ),
+      ContentPack,
+      PrefetchHooks Function()
+    >;
+typedef $$ContentEntriesTableCreateCompanionBuilder =
+    ContentEntriesCompanion Function({
+      required String id,
+      required String packId,
+      required String type,
+      required String nameEn,
+      required String namePt,
+      required String searchText,
+      required String dataJson,
+      Value<int> rowid,
+    });
+typedef $$ContentEntriesTableUpdateCompanionBuilder =
+    ContentEntriesCompanion Function({
+      Value<String> id,
+      Value<String> packId,
+      Value<String> type,
+      Value<String> nameEn,
+      Value<String> namePt,
+      Value<String> searchText,
+      Value<String> dataJson,
+      Value<int> rowid,
+    });
+
+class $$ContentEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $ContentEntriesTable> {
+  $$ContentEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get packId => $composableBuilder(
+    column: $table.packId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameEn => $composableBuilder(
+    column: $table.nameEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get namePt => $composableBuilder(
+    column: $table.namePt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dataJson => $composableBuilder(
+    column: $table.dataJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ContentEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ContentEntriesTable> {
+  $$ContentEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get packId => $composableBuilder(
+    column: $table.packId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameEn => $composableBuilder(
+    column: $table.nameEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get namePt => $composableBuilder(
+    column: $table.namePt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dataJson => $composableBuilder(
+    column: $table.dataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ContentEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ContentEntriesTable> {
+  $$ContentEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get packId =>
+      $composableBuilder(column: $table.packId, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get nameEn =>
+      $composableBuilder(column: $table.nameEn, builder: (column) => column);
+
+  GeneratedColumn<String> get namePt =>
+      $composableBuilder(column: $table.namePt, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dataJson =>
+      $composableBuilder(column: $table.dataJson, builder: (column) => column);
+}
+
+class $$ContentEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ContentEntriesTable,
+          ContentEntry,
+          $$ContentEntriesTableFilterComposer,
+          $$ContentEntriesTableOrderingComposer,
+          $$ContentEntriesTableAnnotationComposer,
+          $$ContentEntriesTableCreateCompanionBuilder,
+          $$ContentEntriesTableUpdateCompanionBuilder,
+          (
+            ContentEntry,
+            BaseReferences<_$AppDatabase, $ContentEntriesTable, ContentEntry>,
+          ),
+          ContentEntry,
+          PrefetchHooks Function()
+        > {
+  $$ContentEntriesTableTableManager(
+    _$AppDatabase db,
+    $ContentEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ContentEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ContentEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ContentEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> packId = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> nameEn = const Value.absent(),
+                Value<String> namePt = const Value.absent(),
+                Value<String> searchText = const Value.absent(),
+                Value<String> dataJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ContentEntriesCompanion(
+                id: id,
+                packId: packId,
+                type: type,
+                nameEn: nameEn,
+                namePt: namePt,
+                searchText: searchText,
+                dataJson: dataJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String packId,
+                required String type,
+                required String nameEn,
+                required String namePt,
+                required String searchText,
+                required String dataJson,
+                Value<int> rowid = const Value.absent(),
+              }) => ContentEntriesCompanion.insert(
+                id: id,
+                packId: packId,
+                type: type,
+                nameEn: nameEn,
+                namePt: namePt,
+                searchText: searchText,
+                dataJson: dataJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ContentEntriesTable, ContentEntry>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ContentEntriesTable,
+                    ContentEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ContentEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ContentEntriesTable,
+      ContentEntry,
+      $$ContentEntriesTableFilterComposer,
+      $$ContentEntriesTableOrderingComposer,
+      $$ContentEntriesTableAnnotationComposer,
+      $$ContentEntriesTableCreateCompanionBuilder,
+      $$ContentEntriesTableUpdateCompanionBuilder,
+      (
+        ContentEntry,
+        BaseReferences<_$AppDatabase, $ContentEntriesTable, ContentEntry>,
+      ),
+      ContentEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$FavoritesTableCreateCompanionBuilder = FavoritesCompanion Function({
+  required String entryId,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$FavoritesTableUpdateCompanionBuilder = FavoritesCompanion Function({
+  Value<String> entryId,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+class $$FavoritesTableFilterComposer
+    extends Composer<_$AppDatabase, $FavoritesTable> {
+  $$FavoritesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FavoritesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FavoritesTable> {
+  $$FavoritesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FavoritesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FavoritesTable> {
+  $$FavoritesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entryId =>
+      $composableBuilder(column: $table.entryId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$FavoritesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FavoritesTable,
+          Favorite,
+          $$FavoritesTableFilterComposer,
+          $$FavoritesTableOrderingComposer,
+          $$FavoritesTableAnnotationComposer,
+          $$FavoritesTableCreateCompanionBuilder,
+          $$FavoritesTableUpdateCompanionBuilder,
+          (Favorite, BaseReferences<_$AppDatabase, $FavoritesTable, Favorite>),
+          Favorite,
+          PrefetchHooks Function()
+        > {
+  $$FavoritesTableTableManager(_$AppDatabase db, $FavoritesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FavoritesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FavoritesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FavoritesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entryId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FavoritesCompanion(
+                entryId: entryId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String entryId,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FavoritesCompanion.insert(
+                entryId: entryId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FavoritesTable, Favorite>(table),
+                  BaseReferences<_$AppDatabase, $FavoritesTable, Favorite>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FavoritesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FavoritesTable,
+      Favorite,
+      $$FavoritesTableFilterComposer,
+      $$FavoritesTableOrderingComposer,
+      $$FavoritesTableAnnotationComposer,
+      $$FavoritesTableCreateCompanionBuilder,
+      $$FavoritesTableUpdateCompanionBuilder,
+      (Favorite, BaseReferences<_$AppDatabase, $FavoritesTable, Favorite>),
+      Favorite,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$ContentPacksTableTableManager get contentPacks =>
+      $$ContentPacksTableTableManager(_db, _db.contentPacks);
+  $$ContentEntriesTableTableManager get contentEntries =>
+      $$ContentEntriesTableTableManager(_db, _db.contentEntries);
+  $$FavoritesTableTableManager get favorites =>
+      $$FavoritesTableTableManager(_db, _db.favorites);
 }

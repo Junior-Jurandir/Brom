@@ -37,7 +37,7 @@ O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; 
 
 ## 🚦 Status
 
-**Fase atual:** M0 (Fundação) concluído — próximo marco: **M1 (Conteúdo e Compêndio)**. Ver [Roadmap](docs/produto/04-roadmap.md).
+**Fase atual:** M1 (Conteúdo e Compêndio) concluído — próximo marco: **M2 (Motor de Regras + Criação de Personagem nível 1)**. Ver [Roadmap](docs/produto/04-roadmap.md).
 
 ## ⚖️ Licença e atribuição
 

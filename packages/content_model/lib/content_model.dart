@@ -1,4 +1,9 @@
+export 'src/content_pack.dart';
 export 'src/content_ref.dart';
 export 'src/currency.dart';
 export 'src/enums.dart';
+export 'src/item_entry.dart';
 export 'src/localized_text.dart';
+export 'src/spell_entry.dart';
+export 'src/text_normalizer.dart';
+export 'src/unit_formatter.dart';

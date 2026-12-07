@@ -37,7 +37,7 @@ O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; 
 
 ## 🚦 Status
 
-**Fase atual:** M3 (Níveis, Multiclasse, Magias e Inventário) concluído — próximo marco: **M4 (Exportação e Backup)**. Ver [Roadmap](docs/produto/04-roadmap.md).
+**Fase atual:** M4 (Exportação e Backup) concluído — próximo marco: **M5 (Campanhas)**. Ver [Roadmap](docs/produto/04-roadmap.md).
 
 ## ⚖️ Licença e atribuição
 

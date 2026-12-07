@@ -1,0 +1,114 @@
+{
+  "format": "brom.character",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-06T12:00:00.000Z",
+  "appVersion": "0.4.0",
+  "requiredPacks": [
+    {
+      "id": "srd-5.1",
+      "name": "SRD 5.1 (pt-BR)",
+      "version": "1.2.0"
+    }
+  ],
+  "embeddedCustomContent": [],
+  "character": {
+    "id": "fixture-elara-v1",
+    "schemaVersion": 1,
+    "name": "Elara Vento-Prata",
+    "rules": "srd-5.1",
+    "freeMode": false,
+    "raceRef": "srd-5.1:race:elf",
+    "subraceRef": "srd-5.1:subrace:high-elf",
+    "backgroundRef": "srd-5.1:background:acolyte",
+    "abilityMethod": "standardArray",
+    "baseAbilities": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 15,
+      "wis": 12,
+      "cha": 10
+    },
+    "levels": [
+      {
+        "classRef": "srd-5.1:class:wizard",
+        "hpMethod": "max",
+        "rolledHp": null
+      }
+    ],
+    "subclasses": {},
+    "choices": [
+      {
+        "origin": "srd-5.1:class:wizard",
+        "key": "skill",
+        "values": ["arcana", "history"]
+      }
+    ],
+    "spells": [
+      {
+        "spellRef": "srd-5.1:spell:fire-bolt",
+        "classRef": "srd-5.1:class:wizard",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "inSpellbook": false
+      },
+      {
+        "spellRef": "srd-5.1:spell:mage-armor",
+        "classRef": "srd-5.1:class:wizard",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "inSpellbook": true
+      }
+    ],
+    "inventory": [
+      {
+        "id": "inv-dagger",
+        "itemRef": "srd-5.1:item:dagger",
+        "qty": 1,
+        "equipped": true,
+        "attuned": false,
+        "notes": "Presente da academia"
+      }
+    ],
+    "currency": {
+      "cp": 0,
+      "sp": 5,
+      "ep": 0,
+      "gp": 15,
+      "pp": 0
+    },
+    "state": {
+      "hpCurrent": 7,
+      "hpTemp": 0,
+      "hitDiceSpent": {},
+      "slotsSpent": {},
+      "pactSlotsSpent": 0,
+      "resourcesSpent": {},
+      "deathSaveSuccesses": 0,
+      "deathSaveFailures": 0,
+      "conditions": [],
+      "exhaustion": 0,
+      "inspiration": false
+    },
+    "progressionMode": "xp",
+    "xp": 0,
+    "details": {
+      "alignment": "neutralGood",
+      "age": "120",
+      "height": "1,68 m",
+      "weight": "55 kg",
+      "eyes": "Prateados",
+      "skin": "Pálida",
+      "hair": "Longo e prateado",
+      "personalityTraits": "Curiosa por tomos antigos.",
+      "ideals": "Conhecimento deve ser preservado.",
+      "bonds": "Protege a biblioteca da torre.",
+      "flaws": "Distrai-se com enigmas.",
+      "backstory": "Estudou magia desde a juventude.",
+      "portraitBase64": null
+    },
+    "notes": "Familiar: coruja.",
+    "createdAt": "2026-12-06T12:00:00.000Z",
+    "updatedAt": "2026-12-06T12:00:00.000Z"
+  }
+}

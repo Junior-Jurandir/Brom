@@ -1,8 +1,11 @@
+import 'package:brom/core/platform/file_export.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:brom/data/secure/secure_key_store.dart';
+import 'package:brom/features/export/backup_service.dart';
 import 'package:content_model/content_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -85,6 +88,32 @@ Stream<CharacterDocument?> characterById(Ref ref, String id) {
 @riverpod
 Stream<Set<String>> favoriteIds(Ref ref) {
   return ref.watch(contentRepositoryProvider).watchFavoriteIds();
+}
+
+@Riverpod(keepAlive: true)
+FileExporter fileExporter(Ref ref) => exportFileBytes;
+
+@Riverpod(keepAlive: true)
+BackupService backupService(Ref ref) {
+  return BackupService(
+    ref.watch(appDatabaseProvider),
+    ref.watch(contentRepositoryProvider),
+    ref.watch(characterRepositoryProvider),
+  );
+}
+
+@riverpod
+Future<DateTime?> lastBackupAt(Ref ref) {
+  return ref.watch(backupServiceProvider).getLastBackupAt();
+}
+
+@riverpod
+Future<bool> backupReminder(Ref ref) async {
+  ref.watch(charactersProvider);
+  ref.watch(contentPacksProvider);
+  return ref
+      .watch(backupServiceProvider)
+      .shouldShowBackupReminder(isWeb: kIsWeb);
 }
 
 @Riverpod(keepAlive: true)

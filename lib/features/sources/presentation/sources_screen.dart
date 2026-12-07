@@ -1,8 +1,13 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:brom/app/providers.dart';
+import 'package:brom/core/platform/file_export.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/content/known_sources_catalog.dart';
 import 'package:brom/features/sources/presentation/pack_import_helper.dart';
 import 'package:brom/l10n/app_localizations.dart';
+import 'package:content_model/content_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -84,6 +89,98 @@ class _InstalledPackTile extends ConsumerWidget {
 
   final ContentPackInfo pack;
 
+  Future<void> _exportMyContent(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final repo = ref.read(contentRepositoryProvider);
+    final spells = await repo.getPackSpells(ContentRepository.myContentPackId);
+    final items = await repo.getPackItems(ContentRepository.myContentPackId);
+    if (!context.mounted) return;
+    if (spells.isEmpty && items.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.sourcesExportMyContentEmpty)),
+        );
+      return;
+    }
+
+    final nameCtrl = TextEditingController(text: 'Meu Pacote Brom');
+    final idCtrl = TextEditingController(text: 'meu-pacote-brom');
+    final versionCtrl = TextEditingController(text: '1.0.0');
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.sourcesExportMyContentTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: nameCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.sourcesExportMyContentNameLabel,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: idCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.sourcesExportMyContentIdLabel,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: versionCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.sourcesExportMyContentVersionLabel,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.commonConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    final rawId = normalizeForSearch(idCtrl.text)
+        .replaceAll(RegExp(r'[^a-z0-9-]+'), '-')
+        .replaceAll(RegExp(r'^-+|-+$'), '');
+    final packId =
+        (rawId.isEmpty || ContentPackValidator.reservedIds.contains(rawId))
+        ? 'meu-pacote-brom'
+        : rawId;
+    final packName = nameCtrl.text.trim().isEmpty
+        ? 'Meu Pacote Brom'
+        : nameCtrl.text.trim();
+    final rawJson = await repo.exportMyContentPackJson(
+      packId: packId,
+      packName: packName,
+      version: versionCtrl.text.trim(),
+    );
+    final filename = sanitizeExportFilename(packId, '.brompack.json');
+    await ref.read(fileExporterProvider)(
+      bytes: Uint8List.fromList(utf8.encode(rawJson)),
+      filename: filename,
+      mimeType: 'application/json',
+      subject: packName,
+    );
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.exportSuccessSnackbar(filename))),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -101,7 +198,13 @@ class _InstalledPackTile extends ConsumerWidget {
         },
         title: Text(pack.name),
         subtitle: Text('$statusLabel · v${pack.version}'),
-        secondary: !pack.isBuiltIn && !pack.isMyContent
+        secondary: pack.isMyContent
+            ? IconButton(
+                tooltip: l10n.sourcesExportMyContentTooltip,
+                icon: const Icon(Icons.download_outlined),
+                onPressed: () => _exportMyContent(context, ref),
+              )
+            : !pack.isBuiltIn && !pack.isMyContent
             ? IconButton(
                 tooltip: l10n.commonDelete,
                 icon: const Icon(Icons.delete_outline),

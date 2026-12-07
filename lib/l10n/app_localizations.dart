@@ -2269,6 +2269,276 @@ abstract class AppLocalizations {
   /// **'Sobre o Brom e licenças'**
   String get settingsAboutTile;
 
+  /// No description provided for @settingsBackupSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup e restauração'**
+  String get settingsBackupSection;
+
+  /// No description provided for @settingsBackupExport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar backup completo (.brombackup.json)'**
+  String get settingsBackupExport;
+
+  /// No description provided for @settingsBackupRestore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar backup'**
+  String get settingsBackupRestore;
+
+  /// No description provided for @settingsBackupNever.
+  ///
+  /// In pt, this message translates to:
+  /// **'Último backup: nunca realizado'**
+  String get settingsBackupNever;
+
+  /// No description provided for @settingsBackupLastDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Último backup: {date}'**
+  String settingsBackupLastDate(String date);
+
+  /// No description provided for @settingsBackupNoApiKeysNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por segurança, chaves de API nunca são incluídas nos backups.'**
+  String get settingsBackupNoApiKeysNote;
+
+  /// No description provided for @settingsBackupExportSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup completo exportado.'**
+  String get settingsBackupExportSuccess;
+
+  /// No description provided for @settingsBackupInvalidTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup inválido'**
+  String get settingsBackupInvalidTitle;
+
+  /// No description provided for @settingsBackupConfirmTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar backup?'**
+  String get settingsBackupConfirmTitle;
+
+  /// No description provided for @settingsBackupConfirmSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacotes: {packs} · Personalizados: {custom} · Personagens: {chars}'**
+  String settingsBackupConfirmSummary(int packs, int custom, int chars);
+
+  /// No description provided for @settingsBackupMergeOption.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mesclar por UUID'**
+  String get settingsBackupMergeOption;
+
+  /// No description provided for @settingsBackupReplaceOption.
+  ///
+  /// In pt, this message translates to:
+  /// **'Substituir tudo'**
+  String get settingsBackupReplaceOption;
+
+  /// No description provided for @settingsBackupRestoreSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup restaurado: {added} adicionado(s), {updated} atualizado(s).'**
+  String settingsBackupRestoreSuccess(int added, int updated);
+
+  /// No description provided for @exportSheetTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar personagem'**
+  String get exportSheetTitle;
+
+  /// No description provided for @exportJsonTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'JSON (.bromchar.json)'**
+  String get exportJsonTitle;
+
+  /// No description provided for @exportJsonSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup completo da ficha com conteúdo personalizado embutido.'**
+  String get exportJsonSubtitle;
+
+  /// No description provided for @exportMarkdownTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Markdown (.md)'**
+  String get exportMarkdownTitle;
+
+  /// No description provided for @exportMarkdownSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo legível para Discord, Obsidian ou Notion.'**
+  String get exportMarkdownSubtitle;
+
+  /// No description provided for @exportCopyMarkdownTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar Markdown'**
+  String get exportCopyMarkdownTitle;
+
+  /// No description provided for @exportCopyMarkdownSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copia a ficha formatada para a área de transferência.'**
+  String get exportCopyMarkdownSubtitle;
+
+  /// No description provided for @exportPdfTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ficha em PDF (.pdf)'**
+  String get exportPdfTitle;
+
+  /// No description provided for @exportPdfSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Layout próprio A4 offline (até 3 páginas).'**
+  String get exportPdfSubtitle;
+
+  /// No description provided for @exportPdfGenerating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerando PDF...'**
+  String get exportPdfGenerating;
+
+  /// No description provided for @exportSuccessSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo \"{filename}\" pronto.'**
+  String exportSuccessSnackbar(String filename);
+
+  /// No description provided for @exportMarkdownCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ficha em Markdown copiada.'**
+  String get exportMarkdownCopied;
+
+  /// No description provided for @exportMissingContentBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo ausente'**
+  String get exportMissingContentBadge;
+
+  /// No description provided for @importCharacterAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar JSON'**
+  String get importCharacterAction;
+
+  /// No description provided for @importCharacterErrorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao importar personagem'**
+  String get importCharacterErrorTitle;
+
+  /// No description provided for @importCharacterConflictTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagem já existe'**
+  String get importCharacterConflictTitle;
+
+  /// No description provided for @importCharacterConflictBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma ficha local com o mesmo identificador de \"{name}\".'**
+  String importCharacterConflictBody(String name);
+
+  /// No description provided for @importCharacterReplace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Substituir existente'**
+  String get importCharacterReplace;
+
+  /// No description provided for @importCharacterKeepCopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar como cópia'**
+  String get importCharacterKeepCopy;
+
+  /// No description provided for @importCharacterMissingPacksTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pacotes ausentes neste dispositivo'**
+  String get importCharacterMissingPacksTitle;
+
+  /// No description provided for @importCharacterMissingPacksBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este personagem usa pacotes não instalados ({packs}). Os itens não resolvidos ficarão marcados como \"Conteúdo ausente\".'**
+  String importCharacterMissingPacksBody(String packs);
+
+  /// No description provided for @importCharacterSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagem \"{name}\" importado.'**
+  String importCharacterSuccess(String name);
+
+  /// No description provided for @sourcesExportMyContentTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar como pacote (.brompack.json)'**
+  String get sourcesExportMyContentTooltip;
+
+  /// No description provided for @sourcesExportMyContentTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar Meu Conteúdo'**
+  String get sourcesExportMyContentTitle;
+
+  /// No description provided for @sourcesExportMyContentNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do pacote'**
+  String get sourcesExportMyContentNameLabel;
+
+  /// No description provided for @sourcesExportMyContentIdLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'ID do pacote (kebab-case)'**
+  String get sourcesExportMyContentIdLabel;
+
+  /// No description provided for @sourcesExportMyContentVersionLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão'**
+  String get sourcesExportMyContentVersionLabel;
+
+  /// No description provided for @sourcesExportMyContentEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie ao menos uma magia ou item personalizado antes de exportar.'**
+  String get sourcesExportMyContentEmpty;
+
+  /// No description provided for @homeBackupReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Faça um backup dos seus dados'**
+  String get homeBackupReminderTitle;
+
+  /// No description provided for @homeBackupReminderBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na Web, limpar os dados do navegador apaga fichas e conteúdos locais. Exporte um arquivo de backup para manter tudo seguro.'**
+  String get homeBackupReminderBody;
+
+  /// No description provided for @homeBackupReminderAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar backup'**
+  String get homeBackupReminderAction;
+
+  /// No description provided for @homeBackupReminderLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Depois'**
+  String get homeBackupReminderLater;
+
   /// No description provided for @aboutTitle.
   ///
   /// In pt, this message translates to:
@@ -2278,7 +2548,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)'**
+  /// **'Versão 0.4.0 (Marco M4 · Exportação e Backup)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

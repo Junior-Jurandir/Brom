@@ -1242,11 +1242,169 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsAboutTile => 'Sobre o Brom e licenças';
 
   @override
+  String get settingsBackupSection => 'Backup e restauração';
+
+  @override
+  String get settingsBackupExport =>
+      'Exportar backup completo (.brombackup.json)';
+
+  @override
+  String get settingsBackupRestore => 'Restaurar backup';
+
+  @override
+  String get settingsBackupNever => 'Último backup: nunca realizado';
+
+  @override
+  String settingsBackupLastDate(String date) {
+    return 'Último backup: $date';
+  }
+
+  @override
+  String get settingsBackupNoApiKeysNote =>
+      'Por segurança, chaves de API nunca são incluídas nos backups.';
+
+  @override
+  String get settingsBackupExportSuccess => 'Backup completo exportado.';
+
+  @override
+  String get settingsBackupInvalidTitle => 'Backup inválido';
+
+  @override
+  String get settingsBackupConfirmTitle => 'Restaurar backup?';
+
+  @override
+  String settingsBackupConfirmSummary(int packs, int custom, int chars) {
+    return 'Pacotes: $packs · Personalizados: $custom · Personagens: $chars';
+  }
+
+  @override
+  String get settingsBackupMergeOption => 'Mesclar por UUID';
+
+  @override
+  String get settingsBackupReplaceOption => 'Substituir tudo';
+
+  @override
+  String settingsBackupRestoreSuccess(int added, int updated) {
+    return 'Backup restaurado: $added adicionado(s), $updated atualizado(s).';
+  }
+
+  @override
+  String get exportSheetTitle => 'Exportar personagem';
+
+  @override
+  String get exportJsonTitle => 'JSON (.bromchar.json)';
+
+  @override
+  String get exportJsonSubtitle =>
+      'Backup completo da ficha com conteúdo personalizado embutido.';
+
+  @override
+  String get exportMarkdownTitle => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownSubtitle =>
+      'Resumo legível para Discord, Obsidian ou Notion.';
+
+  @override
+  String get exportCopyMarkdownTitle => 'Copiar Markdown';
+
+  @override
+  String get exportCopyMarkdownSubtitle =>
+      'Copia a ficha formatada para a área de transferência.';
+
+  @override
+  String get exportPdfTitle => 'Ficha em PDF (.pdf)';
+
+  @override
+  String get exportPdfSubtitle => 'Layout próprio A4 offline (até 3 páginas).';
+
+  @override
+  String get exportPdfGenerating => 'Gerando PDF...';
+
+  @override
+  String exportSuccessSnackbar(String filename) {
+    return 'Arquivo \"$filename\" pronto.';
+  }
+
+  @override
+  String get exportMarkdownCopied => 'Ficha em Markdown copiada.';
+
+  @override
+  String get exportMissingContentBadge => 'Conteúdo ausente';
+
+  @override
+  String get importCharacterAction => 'Importar JSON';
+
+  @override
+  String get importCharacterErrorTitle => 'Erro ao importar personagem';
+
+  @override
+  String get importCharacterConflictTitle => 'Personagem já existe';
+
+  @override
+  String importCharacterConflictBody(String name) {
+    return 'Já existe uma ficha local com o mesmo identificador de \"$name\".';
+  }
+
+  @override
+  String get importCharacterReplace => 'Substituir existente';
+
+  @override
+  String get importCharacterKeepCopy => 'Importar como cópia';
+
+  @override
+  String get importCharacterMissingPacksTitle =>
+      'Pacotes ausentes neste dispositivo';
+
+  @override
+  String importCharacterMissingPacksBody(String packs) {
+    return 'Este personagem usa pacotes não instalados ($packs). Os itens não resolvidos ficarão marcados como \"Conteúdo ausente\".';
+  }
+
+  @override
+  String importCharacterSuccess(String name) {
+    return 'Personagem \"$name\" importado.';
+  }
+
+  @override
+  String get sourcesExportMyContentTooltip =>
+      'Exportar como pacote (.brompack.json)';
+
+  @override
+  String get sourcesExportMyContentTitle => 'Exportar Meu Conteúdo';
+
+  @override
+  String get sourcesExportMyContentNameLabel => 'Nome do pacote';
+
+  @override
+  String get sourcesExportMyContentIdLabel => 'ID do pacote (kebab-case)';
+
+  @override
+  String get sourcesExportMyContentVersionLabel => 'Versão';
+
+  @override
+  String get sourcesExportMyContentEmpty =>
+      'Crie ao menos uma magia ou item personalizado antes de exportar.';
+
+  @override
+  String get homeBackupReminderTitle => 'Faça um backup dos seus dados';
+
+  @override
+  String get homeBackupReminderBody =>
+      'Na Web, limpar os dados do navegador apaga fichas e conteúdos locais. Exporte um arquivo de backup para manter tudo seguro.';
+
+  @override
+  String get homeBackupReminderAction => 'Exportar backup';
+
+  @override
+  String get homeBackupReminderLater => 'Depois';
+
+  @override
   String get aboutTitle => 'Sobre o Brom';
 
   @override
   String get aboutVersionLabel =>
-      'Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)';
+      'Versão 0.4.0 (Marco M4 · Exportação e Backup)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

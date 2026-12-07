@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:brom/app/providers.dart';
 import 'package:brom/data/characters/character_repository.dart';
+import 'package:brom/features/export/presentation/character_export_sheet.dart';
+import 'package:brom/features/export/presentation/character_import_helper.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:content_model/content_model.dart';
+import 'package:dnd_rules/dnd_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,6 +66,24 @@ class _CharactersScreenState extends ConsumerState<CharactersScreen> {
     }
   }
 
+  Future<void> _exportCharacter(CharacterSummary summary) async {
+    final doc = await ref.read(characterRepositoryProvider).getById(summary.id);
+    if (doc == null || !mounted) return;
+    final content =
+        ref.read(activeContentIndexProvider).value ?? ContentIndex();
+    final sheet = computeSheet(doc, content);
+    final unitSystem =
+        ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    await showCharacterExportSheet(
+      context: context,
+      ref: ref,
+      doc: doc,
+      sheet: sheet,
+      content: content,
+      unitSystem: unitSystem,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -70,7 +91,16 @@ class _CharactersScreenState extends ConsumerState<CharactersScreen> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.charactersTitle)),
+      appBar: AppBar(
+        title: Text(l10n.charactersTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.importCharacterAction,
+            onPressed: () => pickAndImportCharacter(context, ref),
+            icon: const Icon(Icons.file_upload_outlined),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/characters/new'),
         icon: const Icon(Icons.add),
@@ -101,6 +131,12 @@ class _CharactersScreenState extends ConsumerState<CharactersScreen> {
                       onPressed: () => context.push('/characters/new'),
                       icon: const Icon(Icons.add),
                       label: Text(l10n.charactersNewButton),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: () => pickAndImportCharacter(context, ref),
+                      icon: const Icon(Icons.file_upload_outlined),
+                      label: Text(l10n.importCharacterAction),
                     ),
                   ],
                 ),
@@ -169,13 +205,19 @@ class _CharactersScreenState extends ConsumerState<CharactersScreen> {
                               subtitle: Text(item.summary),
                               trailing: PopupMenuButton<String>(
                                 onSelected: (action) {
-                                  if (action == 'duplicate') {
+                                  if (action == 'export') {
+                                    unawaited(_exportCharacter(item));
+                                  } else if (action == 'duplicate') {
                                     unawaited(_duplicate(item));
                                   } else if (action == 'delete') {
                                     unawaited(_confirmDelete(item));
                                   }
                                 },
                                 itemBuilder: (context) => [
+                                  PopupMenuItem(
+                                    value: 'export',
+                                    child: Text(l10n.exportSheetTitle),
+                                  ),
                                   PopupMenuItem(
                                     value: 'duplicate',
                                     child: Text(l10n.charactersDuplicate),

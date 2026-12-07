@@ -55,6 +55,8 @@ String buildCharacterSummary(CharacterDocument doc, ContentIndex content) {
 class CharacterRepository {
   CharacterRepository(this._db);
 
+  static const String lastLocalChangeSettingKey = 'last_local_change_at';
+
   final AppDatabase _db;
   static const Uuid _uuid = Uuid();
 
@@ -94,6 +96,20 @@ class CharacterRepository {
     return _decodeRow(row);
   }
 
+  /// Fetches all saved [CharacterDocument] records ordered by most recently updated first.
+  Future<List<CharacterDocument>> getAllDocuments() async {
+    final rows =
+        await (_db.select(_db.characters)..orderBy([
+              (t) => OrderingTerm(
+                expression: t.updatedAt,
+                mode: OrderingMode.desc,
+              ),
+              (t) => OrderingTerm(expression: t.name),
+            ]))
+            .get();
+    return rows.map(_decodeRow).whereType<CharacterDocument>().toList();
+  }
+
   /// Inserts or updates [doc] with its precomputed listing [summary].
   Future<void> save(CharacterDocument doc, {required String summary}) async {
     final totalLevel = doc.levels.isEmpty ? 1 : doc.levels.length;
@@ -110,6 +126,7 @@ class CharacterRepository {
             updatedAt: doc.updatedAt,
           ),
         );
+    await _markLocalChange();
   }
 
   /// Creates an independent copy of character [id] with a new UUID.
@@ -139,6 +156,14 @@ class CharacterRepository {
   /// Deletes character [id].
   Future<void> delete(String id) async {
     await (_db.delete(_db.characters)..where((t) => t.id.equals(id))).go();
+    await _markLocalChange();
+  }
+
+  Future<void> _markLocalChange() {
+    return _db.setSetting(
+      lastLocalChangeSettingKey,
+      DateTime.now().toIso8601String(),
+    );
   }
 
   CharacterDocument? _decodeRow(Character? row) {

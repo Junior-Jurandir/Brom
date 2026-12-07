@@ -535,6 +535,159 @@ final class FavoriteIdsProvider
 
 String _$favoriteIdsHash() => r'55c7a950d0de26a1e2cc42b8029f285eee8b516f';
 
+@ProviderFor(fileExporter)
+final fileExporterProvider = FileExporterProvider._();
+
+final class FileExporterProvider
+    extends $FunctionalProvider<FileExporter, FileExporter, FileExporter>
+    with $Provider<FileExporter> {
+  FileExporterProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'fileExporterProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$fileExporterHash();
+
+  @$internal
+  @override
+  $ProviderElement<FileExporter> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  FileExporter create(Ref ref) {
+    return fileExporter(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FileExporter value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FileExporter>(value),
+    );
+  }
+}
+
+String _$fileExporterHash() => r'2caa70bda6b101fc05965fdfb6890c88ac4e0529';
+
+@ProviderFor(backupService)
+final backupServiceProvider = BackupServiceProvider._();
+
+final class BackupServiceProvider
+    extends $FunctionalProvider<BackupService, BackupService, BackupService>
+    with $Provider<BackupService> {
+  BackupServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'backupServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$backupServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<BackupService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  BackupService create(Ref ref) {
+    return backupService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BackupService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BackupService>(value),
+    );
+  }
+}
+
+String _$backupServiceHash() => r'50d1f6e8905a8373b85acfcb04ebb34a04195d96';
+
+@ProviderFor(lastBackupAt)
+final lastBackupAtProvider = LastBackupAtProvider._();
+
+final class LastBackupAtProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DateTime?>,
+          DateTime?,
+          FutureOr<DateTime?>
+        >
+    with $FutureModifier<DateTime?>, $FutureProvider<DateTime?> {
+  LastBackupAtProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'lastBackupAtProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$lastBackupAtHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DateTime?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DateTime?> create(Ref ref) {
+    return lastBackupAt(ref);
+  }
+}
+
+String _$lastBackupAtHash() => r'e9b05300ad2711e5642640b5faeb9b47616b137d';
+
+@ProviderFor(backupReminder)
+final backupReminderProvider = BackupReminderProvider._();
+
+final class BackupReminderProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  BackupReminderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'backupReminderProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$backupReminderHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return backupReminder(ref);
+  }
+}
+
+String _$backupReminderHash() => r'82eb2c7a00baa5b5efc44d1e6626d382bc985169';
+
 @ProviderFor(ThemeModeController)
 final themeModeControllerProvider = ThemeModeControllerProvider._();
 

@@ -484,9 +484,13 @@ class SpellsTab extends StatelessWidget {
     }
 
     final byLevel = <int, List<CharacterSpellEntry>>{};
+    final unresolved = <CharacterSpellEntry>[];
     for (final e in entries) {
       final sp = content.spellById(e.spellRef);
-      if (sp == null) continue;
+      if (sp == null) {
+        unresolved.add(e);
+        continue;
+      }
       byLevel.putIfAbsent(sp.level, () => []).add(e);
     }
     final circles = byLevel.keys.toList()..sort();
@@ -628,12 +632,12 @@ class SpellsTab extends StatelessWidget {
               ),
             ),
         ],
-        if (circles.isEmpty)
+        if (circles.isEmpty && unresolved.isEmpty)
           Padding(
             padding: const EdgeInsets.all(24),
             child: Center(child: Text(l10n.sheetNoSpellsYet)),
           )
-        else
+        else ...[
           for (final circle in circles) ...[
             const SizedBox(height: 14),
             Text(
@@ -704,6 +708,45 @@ class SpellsTab extends StatelessWidget {
                 },
               ),
           ],
+          if (unresolved.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              l10n.exportMissingContentBadge,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            for (final missing in unresolved)
+              Card(
+                child: ListTile(
+                  title: Text(missing.spellRef),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Chip(
+                        label: Text(l10n.exportMissingContentBadge),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ),
+                  ),
+                  trailing: IconButton(
+                    tooltip: l10n.commonDelete,
+                    onPressed: () => unawaited(
+                      onSave(
+                        unlinkSpellFromCharacter(
+                          doc,
+                          missing.spellRef,
+                          missing.classRef,
+                          now: DateTime.now(),
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.close, size: 18),
+                  ),
+                ),
+              ),
+          ],
+        ],
       ],
     );
   }
@@ -1209,6 +1252,11 @@ class InventoryTab extends StatelessWidget {
                         Wrap(
                           spacing: 6,
                           children: [
+                            if (item == null)
+                              Chip(
+                                label: Text(l10n.exportMissingContentBadge),
+                                visualDensity: VisualDensity.compact,
+                              ),
                             if (item?.requiresAttunement ?? false)
                               FilterChip(
                                 label: Text(l10n.sheetAttunedLabel),

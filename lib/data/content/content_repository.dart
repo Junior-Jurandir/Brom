@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:content_model/content_model.dart';
 import 'package:drift/drift.dart';
@@ -209,6 +210,126 @@ class ContentRepository {
         );
   }
 
+  Future<List<ContentPackInfo>> getAllPacks() async {
+    final rows =
+        await (_db.select(_db.contentPacks)..orderBy([
+              (t) => OrderingTerm(
+                expression: t.isBuiltIn,
+                mode: OrderingMode.desc,
+              ),
+              (t) => OrderingTerm(
+                expression: t.isMyContent,
+                mode: OrderingMode.desc,
+              ),
+              (t) => OrderingTerm(expression: t.name),
+            ]))
+            .get();
+    return rows
+        .map(
+          (r) => ContentPackInfo(
+            id: r.id,
+            name: r.name,
+            version: r.version,
+            rulesVersion: r.rulesVersion,
+            catalogId: r.catalogId,
+            enabled: r.enabled,
+            isBuiltIn: r.isBuiltIn,
+            isMyContent: r.isMyContent,
+          ),
+        )
+        .toList();
+  }
+
+  Future<List<SpellEntry>> getPackSpells(String packId) async {
+    final rows =
+        await (_db.select(_db.contentEntries)
+              ..where(
+                (e) => e.packId.equals(packId) & e.type.equals(spellEntryType),
+              )
+              ..orderBy([(t) => OrderingTerm(expression: t.namePt)]))
+            .get();
+    return rows
+        .map(
+          (r) => SpellEntry.fromJson(
+            Map<String, dynamic>.from(
+              jsonDecode(r.dataJson) as Map<String, Object?>,
+            ),
+          ),
+        )
+        .toList();
+  }
+
+  Future<List<ItemEntry>> getPackItems(String packId) async {
+    final rows =
+        await (_db.select(_db.contentEntries)
+              ..where(
+                (e) => e.packId.equals(packId) & e.type.equals(itemEntryType),
+              )
+              ..orderBy([(t) => OrderingTerm(expression: t.namePt)]))
+            .get();
+    return rows
+        .map(
+          (r) => ItemEntry.fromJson(
+            Map<String, dynamic>.from(
+              jsonDecode(r.dataJson) as Map<String, Object?>,
+            ),
+          ),
+        )
+        .toList();
+  }
+
+  Future<List<String>> getFavoriteIds() async {
+    final rows = await _db.select(_db.favorites).get();
+    return rows.map((r) => r.entryId).toList();
+  }
+
+  /// Exports all entries in `my-content` as a validated `.brompack.json` string (RF-FNT-003).
+  Future<String> exportMyContentPackJson({
+    required String packId,
+    required String packName,
+    String version = '1.0.0',
+    String description = '',
+  }) async {
+    final spells = await getPackSpells(myContentPackId);
+    final items = await getPackItems(myContentPackId);
+    if (spells.isEmpty && items.isEmpty) {
+      throw StateError('Não há magias nem itens personalizados para exportar.');
+    }
+
+    String rewriteId(String id) {
+      if (id.startsWith('$myContentPackId:')) {
+        return '$packId:${id.substring(myContentPackId.length + 1)}';
+      }
+      return id;
+    }
+
+    final exportedSpells = [
+      for (final s in spells) s.copyWith(id: rewriteId(s.id), source: packId),
+    ];
+    final exportedItems = [
+      for (final i in items) i.copyWith(id: rewriteId(i.id), source: packId),
+    ];
+
+    final doc = ContentPackDocument(
+      manifest: ContentPackManifest(
+        id: packId,
+        name: packName.trim(),
+        version: version.trim().isEmpty ? '1.0.0' : version.trim(),
+        rulesVersion: ContentPackValidator.supportedRulesVersion,
+        description: description.trim(),
+      ),
+      spells: exportedSpells,
+      items: exportedItems,
+    );
+
+    final encoded = const JsonEncoder.withIndent('  ').convert(doc.toJson());
+    final validation = ContentPackValidator.validateRawJson(encoded);
+    if (!validation.isValid) {
+      throw ArgumentError(validation.errors.join(' | '));
+    }
+    return encoded;
+  }
+
   Future<void> setPackEnabled(String packId, bool enabled) async {
     await (_db.update(_db.contentPacks)..where((p) => p.id.equals(packId)))
         .write(ContentPacksCompanion(enabled: Value(enabled)));
@@ -265,6 +386,8 @@ class ContentRepository {
         ], mode: InsertMode.insertOrReplace);
       });
     });
+
+    await _markLocalChange();
 
     return PackImportOutcome.success(
       packName: manifest.name,
@@ -426,6 +549,7 @@ class ContentRepository {
     await _db
         .into(_db.contentEntries)
         .insertOnConflictUpdate(_spellToCompanion(saved));
+    await _markLocalChange();
     return saved;
   }
 
@@ -468,6 +592,7 @@ class ContentRepository {
     await _db
         .into(_db.contentEntries)
         .insertOnConflictUpdate(_itemToCompanion(saved));
+    await _markLocalChange();
     return saved;
   }
 
@@ -519,6 +644,13 @@ class ContentRepository {
           ),
         );
     return true;
+  }
+
+  Future<void> _markLocalChange() {
+    return _db.setSetting(
+      CharacterRepository.lastLocalChangeSettingKey,
+      DateTime.now().toIso8601String(),
+    );
   }
 
   ContentEntriesCompanion _spellToCompanion(SpellEntry s) => _buildCompanion(

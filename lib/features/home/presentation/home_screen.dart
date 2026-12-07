@@ -1,5 +1,6 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/app/theme/brom_theme.dart';
+import 'package:brom/features/export/presentation/backup_actions.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ class HomeScreen extends ConsumerWidget {
     final chars = ref.watch(charactersProvider).value ?? const [];
     final spellsCount = ref.watch(activeSpellsProvider).value?.length ?? 0;
     final itemsCount = ref.watch(activeItemsProvider).value?.length ?? 0;
+    final showBackupReminder = ref.watch(backupReminderProvider).value ?? false;
     final activePacksCount = packs.where((p) => p.enabled).length;
     final recentChars = chars.take(3).toList();
 
@@ -61,6 +63,62 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
+          if (showBackupReminder) ...[
+            Card(
+              color: colors.secondaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.backup_outlined,
+                          color: colors.onSecondaryContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.homeBackupReminderTitle,
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(color: colors.onSecondaryContainer),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.homeBackupReminderBody,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colors.onSecondaryContainer),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () async {
+                            await ref
+                                .read(backupServiceProvider)
+                                .dismissReminder();
+                            ref.invalidate(backupReminderProvider);
+                          },
+                          child: Text(l10n.homeBackupReminderLater),
+                        ),
+                        const SizedBox(width: 8),
+                        FilledButton(
+                          onPressed: () => exportFullBackupFlow(context, ref),
+                          child: Text(l10n.homeBackupReminderAction),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           Text(
             l10n.homeRecentCharactersTitle,
             style: Theme.of(context).textTheme.titleMedium,

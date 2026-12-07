@@ -657,8 +657,96 @@
   "settingsUnitsImperial": "Imperial (5 ft / 1 lb)",
   "settingsAboutTile": "Sobre o Brom e licenças",
 
+  "settingsBackupSection": "Backup e restauração",
+  "settingsBackupExport": "Exportar backup completo (.brombackup.json)",
+  "settingsBackupRestore": "Restaurar backup",
+  "settingsBackupNever": "Último backup: nunca realizado",
+  "settingsBackupLastDate": "Último backup: {date}",
+  "@settingsBackupLastDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "settingsBackupNoApiKeysNote": "Por segurança, chaves de API nunca são incluídas nos backups.",
+  "settingsBackupExportSuccess": "Backup completo exportado.",
+  "settingsBackupInvalidTitle": "Backup inválido",
+  "settingsBackupConfirmTitle": "Restaurar backup?",
+  "settingsBackupConfirmSummary": "Pacotes: {packs} · Personalizados: {custom} · Personagens: {chars}",
+  "@settingsBackupConfirmSummary": {
+    "placeholders": {
+      "packs": { "type": "int" },
+      "custom": { "type": "int" },
+      "chars": { "type": "int" }
+    }
+  },
+  "settingsBackupMergeOption": "Mesclar por UUID",
+  "settingsBackupReplaceOption": "Substituir tudo",
+  "settingsBackupRestoreSuccess": "Backup restaurado: {added} adicionado(s), {updated} atualizado(s).",
+  "@settingsBackupRestoreSuccess": {
+    "placeholders": {
+      "added": { "type": "int" },
+      "updated": { "type": "int" }
+    }
+  },
+
+  "exportSheetTitle": "Exportar personagem",
+  "exportJsonTitle": "JSON (.bromchar.json)",
+  "exportJsonSubtitle": "Backup completo da ficha com conteúdo personalizado embutido.",
+  "exportMarkdownTitle": "Markdown (.md)",
+  "exportMarkdownSubtitle": "Resumo legível para Discord, Obsidian ou Notion.",
+  "exportCopyMarkdownTitle": "Copiar Markdown",
+  "exportCopyMarkdownSubtitle": "Copia a ficha formatada para a área de transferência.",
+  "exportPdfTitle": "Ficha em PDF (.pdf)",
+  "exportPdfSubtitle": "Layout próprio A4 offline (até 3 páginas).",
+  "exportPdfGenerating": "Gerando PDF...",
+  "exportSuccessSnackbar": "Arquivo \"{filename}\" pronto.",
+  "@exportSuccessSnackbar": {
+    "placeholders": {
+      "filename": { "type": "String" }
+    }
+  },
+  "exportMarkdownCopied": "Ficha em Markdown copiada.",
+  "exportMissingContentBadge": "Conteúdo ausente",
+
+  "importCharacterAction": "Importar JSON",
+  "importCharacterErrorTitle": "Erro ao importar personagem",
+  "importCharacterConflictTitle": "Personagem já existe",
+  "importCharacterConflictBody": "Já existe uma ficha local com o mesmo identificador de \"{name}\".",
+  "@importCharacterConflictBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importCharacterReplace": "Substituir existente",
+  "importCharacterKeepCopy": "Importar como cópia",
+  "importCharacterMissingPacksTitle": "Pacotes ausentes neste dispositivo",
+  "importCharacterMissingPacksBody": "Este personagem usa pacotes não instalados ({packs}). Os itens não resolvidos ficarão marcados como \"Conteúdo ausente\".",
+  "@importCharacterMissingPacksBody": {
+    "placeholders": {
+      "packs": { "type": "String" }
+    }
+  },
+  "importCharacterSuccess": "Personagem \"{name}\" importado.",
+  "@importCharacterSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "sourcesExportMyContentTooltip": "Exportar como pacote (.brompack.json)",
+  "sourcesExportMyContentTitle": "Exportar Meu Conteúdo",
+  "sourcesExportMyContentNameLabel": "Nome do pacote",
+  "sourcesExportMyContentIdLabel": "ID do pacote (kebab-case)",
+  "sourcesExportMyContentVersionLabel": "Versão",
+  "sourcesExportMyContentEmpty": "Crie ao menos uma magia ou item personalizado antes de exportar.",
+
+  "homeBackupReminderTitle": "Faça um backup dos seus dados",
+  "homeBackupReminderBody": "Na Web, limpar os dados do navegador apaga fichas e conteúdos locais. Exporte um arquivo de backup para manter tudo seguro.",
+  "homeBackupReminderAction": "Exportar backup",
+  "homeBackupReminderLater": "Depois",
+
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.3.0 (Marco M3 · Níveis, Multiclasse, Magias e Inventário)",
+  "aboutVersionLabel": "Versão 0.4.0 (Marco M4 · Exportação e Backup)",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

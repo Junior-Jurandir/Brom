@@ -1,8 +1,10 @@
 import 'package:brom/app/providers.dart';
+import 'package:brom/features/export/presentation/backup_actions.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:content_model/content_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -15,6 +17,12 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(themeModeControllerProvider).value ?? ThemeMode.system;
     final currentUnits =
         ref.watch(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final lastBackupAt = ref.watch(lastBackupAtProvider).value;
+    final backupStatusText = lastBackupAt == null
+        ? l10n.settingsBackupNever
+        : l10n.settingsBackupLastDate(
+            DateFormat('dd/MM/yyyy HH:mm').format(lastBackupAt),
+          );
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -82,6 +90,31 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.settingsBackupSection,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.backup_outlined),
+                  title: Text(l10n.settingsBackupExport),
+                  subtitle: Text(backupStatusText),
+                  onTap: () => exportFullBackupFlow(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.restore_outlined),
+                  title: Text(l10n.settingsBackupRestore),
+                  subtitle: Text(l10n.settingsBackupNoApiKeysNote),
+                  onTap: () => pickAndRestoreBackupFlow(context, ref),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),

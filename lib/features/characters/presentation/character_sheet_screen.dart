@@ -7,6 +7,7 @@ import 'package:brom/features/characters/presentation/widgets/builder_steps.dart
 import 'package:brom/features/characters/presentation/widgets/dice_roller_sheet.dart';
 import 'package:brom/features/characters/presentation/widgets/sheet_tabs.dart';
 import 'package:brom/features/characters/presentation/widgets/stat_breakdown_sheet.dart';
+import 'package:brom/features/export/presentation/character_export_sheet.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:content_model/content_model.dart';
 import 'package:dnd_rules/dnd_rules.dart';
@@ -355,6 +356,18 @@ class CharacterSheetScreen extends ConsumerWidget {
                       onPressed: () => showFreeDiceRollerSheet(context),
                       icon: const Icon(Icons.casino_outlined),
                     ),
+                    IconButton(
+                      tooltip: l10n.exportSheetTitle,
+                      onPressed: () => showCharacterExportSheet(
+                        context: context,
+                        ref: ref,
+                        doc: doc,
+                        sheet: sheet,
+                        content: content,
+                        unitSystem: unitSystem,
+                      ),
+                      icon: const Icon(Icons.share_outlined),
+                    ),
                     if (sheet.totalLevel < 20)
                       IconButton(
                         tooltip: l10n.sheetLevelUpAction,
@@ -364,7 +377,16 @@ class CharacterSheetScreen extends ConsumerWidget {
                       ),
                     PopupMenuButton<String>(
                       onSelected: (action) async {
-                        if (action == 'level_up') {
+                        if (action == 'export') {
+                          await showCharacterExportSheet(
+                            context: context,
+                            ref: ref,
+                            doc: doc,
+                            sheet: sheet,
+                            content: content,
+                            unitSystem: unitSystem,
+                          );
+                        } else if (action == 'level_up') {
                           if (context.mounted) {
                             await context.push(
                               '/characters/$encodedId/level-up',
@@ -395,6 +417,10 @@ class CharacterSheetScreen extends ConsumerWidget {
                         }
                       },
                       itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'export',
+                          child: Text(l10n.exportSheetTitle),
+                        ),
                         if (sheet.totalLevel < 20)
                           PopupMenuItem(
                             value: 'level_up',

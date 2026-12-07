@@ -66,8 +66,66 @@ class Characters extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Saved campaigns (`RF-CAM-001`..`006`).
+class Campaigns extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get status => text()();
+  TextColumn get documentJson => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Join table linking local editable characters to campaigns.
+class CampaignCharacters extends Table {
+  TextColumn get campaignId => text()();
+  TextColumn get characterId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {campaignId, characterId};
+}
+
+/// Session diary entries belonging to a campaign (`RF-CAM-004`).
+class SessionLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get campaignId => text()();
+  IntColumn get sessionNumber => integer()();
+  DateTimeColumn get sessionDate => dateTime()();
+  TextColumn get title => text()();
+  TextColumn get documentJson => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Structured campaign notes: NPCs, locations, quests, factions, notes (`RF-CAM-005`).
+class CampaignNotes extends Table {
+  TextColumn get id => text()();
+  TextColumn get campaignId => text()();
+  TextColumn get kind => text()();
+  TextColumn get title => text()();
+  TextColumn get documentJson => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
-  tables: [AppSettings, ContentPacks, ContentEntries, Favorites, Characters],
+  tables: [
+    AppSettings,
+    ContentPacks,
+    ContentEntries,
+    Favorites,
+    Characters,
+    Campaigns,
+    CampaignCharacters,
+    SessionLogs,
+    CampaignNotes,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
@@ -76,7 +134,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -91,6 +149,12 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 3) {
         await m.createTable(characters);
+      }
+      if (from < 4) {
+        await m.createTable(campaigns);
+        await m.createTable(campaignCharacters);
+        await m.createTable(sessionLogs);
+        await m.createTable(campaignNotes);
       }
     },
   );

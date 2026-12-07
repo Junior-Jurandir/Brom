@@ -296,5 +296,72 @@ void main() {
       );
       expect(index.subraceById('srd-5.1:subrace:high-elf')?.raceId, race.id);
     });
+
+    test(
+      'CampaignDocument, SessionLogDocument, CampaignNoteDocument round-trip JSON',
+      () {
+        final now = DateTime.utc(2026, 12, 6, 20);
+        final campaign = CampaignDocument(
+          id: 'camp-1',
+          name: 'A Mina Perdida',
+          synopsis: 'Explorando ruínas antigas.',
+          gmName: 'Jurandir',
+          sources: const ['srd-5.1'],
+          status: CampaignStatus.active,
+          characterIds: const ['char-1'],
+          createdAt: now,
+          updatedAt: now,
+        );
+        final session = SessionLogDocument(
+          id: 'sess-1',
+          campaignId: campaign.id,
+          number: 1,
+          date: now,
+          title: 'Emboscada na Estrada',
+          summary: 'O grupo salvou a caravana.',
+          xpAwarded: 300,
+          currencyAwarded: const Currency(gp: 50),
+          loot: const [
+            SessionLootEntry(
+              itemRef: 'srd-5.1:item:dagger',
+              label: 'Adaga',
+              qty: 2,
+            ),
+          ],
+          createdAt: now,
+          updatedAt: now,
+        );
+        final note = CampaignNoteDocument(
+          id: 'note-1',
+          campaignId: campaign.id,
+          kind: CampaignNoteKind.quest,
+          title: 'Encontrar Gundren',
+          body: 'Seguir os rastros até o esconderijo.',
+          questStatus: QuestStatus.open,
+          tags: const ['missão', 'phandalin'],
+          createdAt: now,
+          updatedAt: now,
+        );
+
+        expect(
+          CampaignDocument.fromJson(
+            jsonDecode(jsonEncode(campaign.toJson())) as Map<String, dynamic>,
+          ),
+          campaign,
+        );
+        expect(
+          SessionLogDocument.fromJson(
+            jsonDecode(jsonEncode(session.toJson())) as Map<String, dynamic>,
+          ),
+          session,
+        );
+        expect(
+          CampaignNoteDocument.fromJson(
+            jsonDecode(jsonEncode(note.toJson())) as Map<String, dynamic>,
+          ),
+          note,
+        );
+      },
+    );
   });
 }

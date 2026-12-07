@@ -1978,6 +1978,1490 @@ class CharactersCompanion extends UpdateCompanion<Character> {
   }
 }
 
+class $CampaignsTable extends Campaigns
+    with TableInfo<$CampaignsTable, Campaign> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CampaignsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _documentJsonMeta = const VerificationMeta(
+    'documentJson',
+  );
+  @override
+  late final GeneratedColumn<String> documentJson = GeneratedColumn<String>(
+    'document_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    status,
+    documentJson,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'campaigns';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Campaign> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('document_json')) {
+      context.handle(
+        _documentJsonMeta,
+        documentJson.isAcceptableOrUnknown(
+          data['document_json']!,
+          _documentJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_documentJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Campaign map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Campaign(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      documentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CampaignsTable createAlias(String alias) {
+    return $CampaignsTable(attachedDatabase, alias);
+  }
+}
+
+class Campaign extends DataClass implements Insertable<Campaign> {
+  final String id;
+  final String name;
+  final String status;
+  final String documentJson;
+  final DateTime updatedAt;
+  const Campaign({
+    required this.id,
+    required this.name,
+    required this.status,
+    required this.documentJson,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['status'] = Variable<String>(status);
+    map['document_json'] = Variable<String>(documentJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CampaignsCompanion toCompanion(bool nullToAbsent) {
+    return CampaignsCompanion(
+      id: Value(id),
+      name: Value(name),
+      status: Value(status),
+      documentJson: Value(documentJson),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory Campaign.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Campaign(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      status: serializer.fromJson<String>(json['status']),
+      documentJson: serializer.fromJson<String>(json['documentJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'status': serializer.toJson<String>(status),
+      'documentJson': serializer.toJson<String>(documentJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  Campaign copyWith({
+    String? id,
+    String? name,
+    String? status,
+    String? documentJson,
+    DateTime? updatedAt,
+  }) => Campaign(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    status: status ?? this.status,
+    documentJson: documentJson ?? this.documentJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  Campaign copyWithCompanion(CampaignsCompanion data) {
+    return Campaign(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      status: data.status.present ? data.status.value : this.status,
+      documentJson: data.documentJson.present
+          ? data.documentJson.value
+          : this.documentJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Campaign(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('status: $status, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, status, documentJson, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Campaign &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.status == this.status &&
+          other.documentJson == this.documentJson &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CampaignsCompanion extends UpdateCompanion<Campaign> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> status;
+  final Value<String> documentJson;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CampaignsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.status = const Value.absent(),
+    this.documentJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CampaignsCompanion.insert({
+    required String id,
+    required String name,
+    required String status,
+    required String documentJson,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       status = Value(status),
+       documentJson = Value(documentJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<Campaign> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? status,
+    Expression<String>? documentJson,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (status != null) 'status': status,
+      if (documentJson != null) 'document_json': documentJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CampaignsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? status,
+    Value<String>? documentJson,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CampaignsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      status: status ?? this.status,
+      documentJson: documentJson ?? this.documentJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (documentJson.present) {
+      map['document_json'] = Variable<String>(documentJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CampaignsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('status: $status, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CampaignCharactersTable extends CampaignCharacters
+    with TableInfo<$CampaignCharactersTable, CampaignCharacter> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CampaignCharactersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _characterIdMeta = const VerificationMeta(
+    'characterId',
+  );
+  @override
+  late final GeneratedColumn<String> characterId = GeneratedColumn<String>(
+    'character_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [campaignId, characterId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'campaign_characters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CampaignCharacter> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('character_id')) {
+      context.handle(
+        _characterIdMeta,
+        characterId.isAcceptableOrUnknown(
+          data['character_id']!,
+          _characterIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_characterIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {campaignId, characterId};
+  @override
+  CampaignCharacter map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CampaignCharacter(
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      characterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}character_id'],
+      )!,
+    );
+  }
+
+  @override
+  $CampaignCharactersTable createAlias(String alias) {
+    return $CampaignCharactersTable(attachedDatabase, alias);
+  }
+}
+
+class CampaignCharacter extends DataClass
+    implements Insertable<CampaignCharacter> {
+  final String campaignId;
+  final String characterId;
+  const CampaignCharacter({
+    required this.campaignId,
+    required this.characterId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['character_id'] = Variable<String>(characterId);
+    return map;
+  }
+
+  CampaignCharactersCompanion toCompanion(bool nullToAbsent) {
+    return CampaignCharactersCompanion(
+      campaignId: Value(campaignId),
+      characterId: Value(characterId),
+    );
+  }
+
+  factory CampaignCharacter.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CampaignCharacter(
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      characterId: serializer.fromJson<String>(json['characterId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'campaignId': serializer.toJson<String>(campaignId),
+      'characterId': serializer.toJson<String>(characterId),
+    };
+  }
+
+  CampaignCharacter copyWith({String? campaignId, String? characterId}) =>
+      CampaignCharacter(
+        campaignId: campaignId ?? this.campaignId,
+        characterId: characterId ?? this.characterId,
+      );
+  CampaignCharacter copyWithCompanion(CampaignCharactersCompanion data) {
+    return CampaignCharacter(
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      characterId: data.characterId.present
+          ? data.characterId.value
+          : this.characterId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CampaignCharacter(')
+          ..write('campaignId: $campaignId, ')
+          ..write('characterId: $characterId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(campaignId, characterId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CampaignCharacter &&
+          other.campaignId == this.campaignId &&
+          other.characterId == this.characterId);
+}
+
+class CampaignCharactersCompanion extends UpdateCompanion<CampaignCharacter> {
+  final Value<String> campaignId;
+  final Value<String> characterId;
+  final Value<int> rowid;
+  const CampaignCharactersCompanion({
+    this.campaignId = const Value.absent(),
+    this.characterId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CampaignCharactersCompanion.insert({
+    required String campaignId,
+    required String characterId,
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId),
+       characterId = Value(characterId);
+  static Insertable<CampaignCharacter> custom({
+    Expression<String>? campaignId,
+    Expression<String>? characterId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (characterId != null) 'character_id': characterId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CampaignCharactersCompanion copyWith({
+    Value<String>? campaignId,
+    Value<String>? characterId,
+    Value<int>? rowid,
+  }) {
+    return CampaignCharactersCompanion(
+      campaignId: campaignId ?? this.campaignId,
+      characterId: characterId ?? this.characterId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (characterId.present) {
+      map['character_id'] = Variable<String>(characterId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CampaignCharactersCompanion(')
+          ..write('campaignId: $campaignId, ')
+          ..write('characterId: $characterId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SessionLogsTable extends SessionLogs
+    with TableInfo<$SessionLogsTable, SessionLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SessionLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionNumberMeta = const VerificationMeta(
+    'sessionNumber',
+  );
+  @override
+  late final GeneratedColumn<int> sessionNumber = GeneratedColumn<int>(
+    'session_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionDateMeta = const VerificationMeta(
+    'sessionDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> sessionDate = GeneratedColumn<DateTime>(
+    'session_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _documentJsonMeta = const VerificationMeta(
+    'documentJson',
+  );
+  @override
+  late final GeneratedColumn<String> documentJson = GeneratedColumn<String>(
+    'document_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    sessionNumber,
+    sessionDate,
+    title,
+    documentJson,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'session_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SessionLog> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('session_number')) {
+      context.handle(
+        _sessionNumberMeta,
+        sessionNumber.isAcceptableOrUnknown(
+          data['session_number']!,
+          _sessionNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionNumberMeta);
+    }
+    if (data.containsKey('session_date')) {
+      context.handle(
+        _sessionDateMeta,
+        sessionDate.isAcceptableOrUnknown(
+          data['session_date']!,
+          _sessionDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionDateMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('document_json')) {
+      context.handle(
+        _documentJsonMeta,
+        documentJson.isAcceptableOrUnknown(
+          data['document_json']!,
+          _documentJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_documentJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SessionLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SessionLog(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      sessionNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}session_number'],
+      )!,
+      sessionDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}session_date'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      documentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SessionLogsTable createAlias(String alias) {
+    return $SessionLogsTable(attachedDatabase, alias);
+  }
+}
+
+class SessionLog extends DataClass implements Insertable<SessionLog> {
+  final String id;
+  final String campaignId;
+  final int sessionNumber;
+  final DateTime sessionDate;
+  final String title;
+  final String documentJson;
+  final DateTime updatedAt;
+  const SessionLog({
+    required this.id,
+    required this.campaignId,
+    required this.sessionNumber,
+    required this.sessionDate,
+    required this.title,
+    required this.documentJson,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['session_number'] = Variable<int>(sessionNumber);
+    map['session_date'] = Variable<DateTime>(sessionDate);
+    map['title'] = Variable<String>(title);
+    map['document_json'] = Variable<String>(documentJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SessionLogsCompanion toCompanion(bool nullToAbsent) {
+    return SessionLogsCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      sessionNumber: Value(sessionNumber),
+      sessionDate: Value(sessionDate),
+      title: Value(title),
+      documentJson: Value(documentJson),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SessionLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SessionLog(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      sessionNumber: serializer.fromJson<int>(json['sessionNumber']),
+      sessionDate: serializer.fromJson<DateTime>(json['sessionDate']),
+      title: serializer.fromJson<String>(json['title']),
+      documentJson: serializer.fromJson<String>(json['documentJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'sessionNumber': serializer.toJson<int>(sessionNumber),
+      'sessionDate': serializer.toJson<DateTime>(sessionDate),
+      'title': serializer.toJson<String>(title),
+      'documentJson': serializer.toJson<String>(documentJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SessionLog copyWith({
+    String? id,
+    String? campaignId,
+    int? sessionNumber,
+    DateTime? sessionDate,
+    String? title,
+    String? documentJson,
+    DateTime? updatedAt,
+  }) => SessionLog(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    sessionNumber: sessionNumber ?? this.sessionNumber,
+    sessionDate: sessionDate ?? this.sessionDate,
+    title: title ?? this.title,
+    documentJson: documentJson ?? this.documentJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SessionLog copyWithCompanion(SessionLogsCompanion data) {
+    return SessionLog(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      sessionNumber: data.sessionNumber.present
+          ? data.sessionNumber.value
+          : this.sessionNumber,
+      sessionDate: data.sessionDate.present
+          ? data.sessionDate.value
+          : this.sessionDate,
+      title: data.title.present ? data.title.value : this.title,
+      documentJson: data.documentJson.present
+          ? data.documentJson.value
+          : this.documentJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SessionLog(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('sessionNumber: $sessionNumber, ')
+          ..write('sessionDate: $sessionDate, ')
+          ..write('title: $title, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    sessionNumber,
+    sessionDate,
+    title,
+    documentJson,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SessionLog &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.sessionNumber == this.sessionNumber &&
+          other.sessionDate == this.sessionDate &&
+          other.title == this.title &&
+          other.documentJson == this.documentJson &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SessionLogsCompanion extends UpdateCompanion<SessionLog> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<int> sessionNumber;
+  final Value<DateTime> sessionDate;
+  final Value<String> title;
+  final Value<String> documentJson;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SessionLogsCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.sessionNumber = const Value.absent(),
+    this.sessionDate = const Value.absent(),
+    this.title = const Value.absent(),
+    this.documentJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SessionLogsCompanion.insert({
+    required String id,
+    required String campaignId,
+    required int sessionNumber,
+    required DateTime sessionDate,
+    required String title,
+    required String documentJson,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       campaignId = Value(campaignId),
+       sessionNumber = Value(sessionNumber),
+       sessionDate = Value(sessionDate),
+       title = Value(title),
+       documentJson = Value(documentJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<SessionLog> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<int>? sessionNumber,
+    Expression<DateTime>? sessionDate,
+    Expression<String>? title,
+    Expression<String>? documentJson,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (sessionNumber != null) 'session_number': sessionNumber,
+      if (sessionDate != null) 'session_date': sessionDate,
+      if (title != null) 'title': title,
+      if (documentJson != null) 'document_json': documentJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SessionLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<int>? sessionNumber,
+    Value<DateTime>? sessionDate,
+    Value<String>? title,
+    Value<String>? documentJson,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SessionLogsCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      sessionNumber: sessionNumber ?? this.sessionNumber,
+      sessionDate: sessionDate ?? this.sessionDate,
+      title: title ?? this.title,
+      documentJson: documentJson ?? this.documentJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (sessionNumber.present) {
+      map['session_number'] = Variable<int>(sessionNumber.value);
+    }
+    if (sessionDate.present) {
+      map['session_date'] = Variable<DateTime>(sessionDate.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (documentJson.present) {
+      map['document_json'] = Variable<String>(documentJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SessionLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('sessionNumber: $sessionNumber, ')
+          ..write('sessionDate: $sessionDate, ')
+          ..write('title: $title, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CampaignNotesTable extends CampaignNotes
+    with TableInfo<$CampaignNotesTable, CampaignNote> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CampaignNotesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _documentJsonMeta = const VerificationMeta(
+    'documentJson',
+  );
+  @override
+  late final GeneratedColumn<String> documentJson = GeneratedColumn<String>(
+    'document_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    kind,
+    title,
+    documentJson,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'campaign_notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CampaignNote> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('document_json')) {
+      context.handle(
+        _documentJsonMeta,
+        documentJson.isAcceptableOrUnknown(
+          data['document_json']!,
+          _documentJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_documentJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CampaignNote map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CampaignNote(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      documentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CampaignNotesTable createAlias(String alias) {
+    return $CampaignNotesTable(attachedDatabase, alias);
+  }
+}
+
+class CampaignNote extends DataClass implements Insertable<CampaignNote> {
+  final String id;
+  final String campaignId;
+  final String kind;
+  final String title;
+  final String documentJson;
+  final DateTime updatedAt;
+  const CampaignNote({
+    required this.id,
+    required this.campaignId,
+    required this.kind,
+    required this.title,
+    required this.documentJson,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['kind'] = Variable<String>(kind);
+    map['title'] = Variable<String>(title);
+    map['document_json'] = Variable<String>(documentJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CampaignNotesCompanion toCompanion(bool nullToAbsent) {
+    return CampaignNotesCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      kind: Value(kind),
+      title: Value(title),
+      documentJson: Value(documentJson),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CampaignNote.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CampaignNote(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      title: serializer.fromJson<String>(json['title']),
+      documentJson: serializer.fromJson<String>(json['documentJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'kind': serializer.toJson<String>(kind),
+      'title': serializer.toJson<String>(title),
+      'documentJson': serializer.toJson<String>(documentJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CampaignNote copyWith({
+    String? id,
+    String? campaignId,
+    String? kind,
+    String? title,
+    String? documentJson,
+    DateTime? updatedAt,
+  }) => CampaignNote(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    kind: kind ?? this.kind,
+    title: title ?? this.title,
+    documentJson: documentJson ?? this.documentJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CampaignNote copyWithCompanion(CampaignNotesCompanion data) {
+    return CampaignNote(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      title: data.title.present ? data.title.value : this.title,
+      documentJson: data.documentJson.present
+          ? data.documentJson.value
+          : this.documentJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CampaignNote(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, campaignId, kind, title, documentJson, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CampaignNote &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.kind == this.kind &&
+          other.title == this.title &&
+          other.documentJson == this.documentJson &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CampaignNotesCompanion extends UpdateCompanion<CampaignNote> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String> kind;
+  final Value<String> title;
+  final Value<String> documentJson;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CampaignNotesCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.title = const Value.absent(),
+    this.documentJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CampaignNotesCompanion.insert({
+    required String id,
+    required String campaignId,
+    required String kind,
+    required String title,
+    required String documentJson,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       campaignId = Value(campaignId),
+       kind = Value(kind),
+       title = Value(title),
+       documentJson = Value(documentJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<CampaignNote> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? kind,
+    Expression<String>? title,
+    Expression<String>? documentJson,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (kind != null) 'kind': kind,
+      if (title != null) 'title': title,
+      if (documentJson != null) 'document_json': documentJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CampaignNotesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String>? kind,
+    Value<String>? title,
+    Value<String>? documentJson,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CampaignNotesCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      kind: kind ?? this.kind,
+      title: title ?? this.title,
+      documentJson: documentJson ?? this.documentJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (documentJson.present) {
+      map['document_json'] = Variable<String>(documentJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CampaignNotesCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1986,6 +3470,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ContentEntriesTable contentEntries = $ContentEntriesTable(this);
   late final $FavoritesTable favorites = $FavoritesTable(this);
   late final $CharactersTable characters = $CharactersTable(this);
+  late final $CampaignsTable campaigns = $CampaignsTable(this);
+  late final $CampaignCharactersTable campaignCharacters =
+      $CampaignCharactersTable(this);
+  late final $SessionLogsTable sessionLogs = $SessionLogsTable(this);
+  late final $CampaignNotesTable campaignNotes = $CampaignNotesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1996,6 +3485,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     contentEntries,
     favorites,
     characters,
+    campaigns,
+    campaignCharacters,
+    sessionLogs,
+    campaignNotes,
   ];
 }
 
@@ -3101,6 +4594,867 @@ typedef $$CharactersTableProcessedTableManager =
       Character,
       PrefetchHooks Function()
     >;
+typedef $$CampaignsTableCreateCompanionBuilder = CampaignsCompanion Function({
+  required String id,
+  required String name,
+  required String status,
+  required String documentJson,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$CampaignsTableUpdateCompanionBuilder = CampaignsCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String> status,
+  Value<String> documentJson,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$CampaignsTableFilterComposer
+    extends Composer<_$AppDatabase, $CampaignsTable> {
+  $$CampaignsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CampaignsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CampaignsTable> {
+  $$CampaignsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CampaignsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CampaignsTable> {
+  $$CampaignsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CampaignsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CampaignsTable,
+          Campaign,
+          $$CampaignsTableFilterComposer,
+          $$CampaignsTableOrderingComposer,
+          $$CampaignsTableAnnotationComposer,
+          $$CampaignsTableCreateCompanionBuilder,
+          $$CampaignsTableUpdateCompanionBuilder,
+          (Campaign, BaseReferences<_$AppDatabase, $CampaignsTable, Campaign>),
+          Campaign,
+          PrefetchHooks Function()
+        > {
+  $$CampaignsTableTableManager(_$AppDatabase db, $CampaignsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CampaignsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CampaignsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CampaignsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> documentJson = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignsCompanion(
+                id: id,
+                name: name,
+                status: status,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String status,
+                required String documentJson,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignsCompanion.insert(
+                id: id,
+                name: name,
+                status: status,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CampaignsTable, Campaign>(table),
+                  BaseReferences<_$AppDatabase, $CampaignsTable, Campaign>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CampaignsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CampaignsTable,
+      Campaign,
+      $$CampaignsTableFilterComposer,
+      $$CampaignsTableOrderingComposer,
+      $$CampaignsTableAnnotationComposer,
+      $$CampaignsTableCreateCompanionBuilder,
+      $$CampaignsTableUpdateCompanionBuilder,
+      (Campaign, BaseReferences<_$AppDatabase, $CampaignsTable, Campaign>),
+      Campaign,
+      PrefetchHooks Function()
+    >;
+typedef $$CampaignCharactersTableCreateCompanionBuilder =
+    CampaignCharactersCompanion Function({
+      required String campaignId,
+      required String characterId,
+      Value<int> rowid,
+    });
+typedef $$CampaignCharactersTableUpdateCompanionBuilder =
+    CampaignCharactersCompanion Function({
+      Value<String> campaignId,
+      Value<String> characterId,
+      Value<int> rowid,
+    });
+
+class $$CampaignCharactersTableFilterComposer
+    extends Composer<_$AppDatabase, $CampaignCharactersTable> {
+  $$CampaignCharactersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CampaignCharactersTableOrderingComposer
+    extends Composer<_$AppDatabase, $CampaignCharactersTable> {
+  $$CampaignCharactersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CampaignCharactersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CampaignCharactersTable> {
+  $$CampaignCharactersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => column,
+  );
+}
+
+class $$CampaignCharactersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CampaignCharactersTable,
+          CampaignCharacter,
+          $$CampaignCharactersTableFilterComposer,
+          $$CampaignCharactersTableOrderingComposer,
+          $$CampaignCharactersTableAnnotationComposer,
+          $$CampaignCharactersTableCreateCompanionBuilder,
+          $$CampaignCharactersTableUpdateCompanionBuilder,
+          (
+            CampaignCharacter,
+            BaseReferences<
+              _$AppDatabase,
+              $CampaignCharactersTable,
+              CampaignCharacter
+            >,
+          ),
+          CampaignCharacter,
+          PrefetchHooks Function()
+        > {
+  $$CampaignCharactersTableTableManager(
+    _$AppDatabase db,
+    $CampaignCharactersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CampaignCharactersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CampaignCharactersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CampaignCharactersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> campaignId = const Value.absent(),
+                Value<String> characterId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignCharactersCompanion(
+                campaignId: campaignId,
+                characterId: characterId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String campaignId,
+                required String characterId,
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignCharactersCompanion.insert(
+                campaignId: campaignId,
+                characterId: characterId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CampaignCharactersTable, CampaignCharacter>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CampaignCharactersTable,
+                    CampaignCharacter
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CampaignCharactersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CampaignCharactersTable,
+      CampaignCharacter,
+      $$CampaignCharactersTableFilterComposer,
+      $$CampaignCharactersTableOrderingComposer,
+      $$CampaignCharactersTableAnnotationComposer,
+      $$CampaignCharactersTableCreateCompanionBuilder,
+      $$CampaignCharactersTableUpdateCompanionBuilder,
+      (
+        CampaignCharacter,
+        BaseReferences<
+          _$AppDatabase,
+          $CampaignCharactersTable,
+          CampaignCharacter
+        >,
+      ),
+      CampaignCharacter,
+      PrefetchHooks Function()
+    >;
+typedef $$SessionLogsTableCreateCompanionBuilder =
+    SessionLogsCompanion Function({
+      required String id,
+      required String campaignId,
+      required int sessionNumber,
+      required DateTime sessionDate,
+      required String title,
+      required String documentJson,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SessionLogsTableUpdateCompanionBuilder =
+    SessionLogsCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<int> sessionNumber,
+      Value<DateTime> sessionDate,
+      Value<String> title,
+      Value<String> documentJson,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SessionLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $SessionLogsTable> {
+  $$SessionLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sessionNumber => $composableBuilder(
+    column: $table.sessionNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get sessionDate => $composableBuilder(
+    column: $table.sessionDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SessionLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SessionLogsTable> {
+  $$SessionLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sessionNumber => $composableBuilder(
+    column: $table.sessionNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get sessionDate => $composableBuilder(
+    column: $table.sessionDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SessionLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SessionLogsTable> {
+  $$SessionLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sessionNumber => $composableBuilder(
+    column: $table.sessionNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get sessionDate => $composableBuilder(
+    column: $table.sessionDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SessionLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SessionLogsTable,
+          SessionLog,
+          $$SessionLogsTableFilterComposer,
+          $$SessionLogsTableOrderingComposer,
+          $$SessionLogsTableAnnotationComposer,
+          $$SessionLogsTableCreateCompanionBuilder,
+          $$SessionLogsTableUpdateCompanionBuilder,
+          (
+            SessionLog,
+            BaseReferences<_$AppDatabase, $SessionLogsTable, SessionLog>,
+          ),
+          SessionLog,
+          PrefetchHooks Function()
+        > {
+  $$SessionLogsTableTableManager(_$AppDatabase db, $SessionLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SessionLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SessionLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SessionLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<int> sessionNumber = const Value.absent(),
+                Value<DateTime> sessionDate = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> documentJson = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SessionLogsCompanion(
+                id: id,
+                campaignId: campaignId,
+                sessionNumber: sessionNumber,
+                sessionDate: sessionDate,
+                title: title,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String campaignId,
+                required int sessionNumber,
+                required DateTime sessionDate,
+                required String title,
+                required String documentJson,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SessionLogsCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                sessionNumber: sessionNumber,
+                sessionDate: sessionDate,
+                title: title,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SessionLogsTable, SessionLog>(table),
+                  BaseReferences<_$AppDatabase, $SessionLogsTable, SessionLog>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SessionLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SessionLogsTable,
+      SessionLog,
+      $$SessionLogsTableFilterComposer,
+      $$SessionLogsTableOrderingComposer,
+      $$SessionLogsTableAnnotationComposer,
+      $$SessionLogsTableCreateCompanionBuilder,
+      $$SessionLogsTableUpdateCompanionBuilder,
+      (
+        SessionLog,
+        BaseReferences<_$AppDatabase, $SessionLogsTable, SessionLog>,
+      ),
+      SessionLog,
+      PrefetchHooks Function()
+    >;
+typedef $$CampaignNotesTableCreateCompanionBuilder =
+    CampaignNotesCompanion Function({
+      required String id,
+      required String campaignId,
+      required String kind,
+      required String title,
+      required String documentJson,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$CampaignNotesTableUpdateCompanionBuilder =
+    CampaignNotesCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String> kind,
+      Value<String> title,
+      Value<String> documentJson,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$CampaignNotesTableFilterComposer
+    extends Composer<_$AppDatabase, $CampaignNotesTable> {
+  $$CampaignNotesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CampaignNotesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CampaignNotesTable> {
+  $$CampaignNotesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CampaignNotesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CampaignNotesTable> {
+  $$CampaignNotesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CampaignNotesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CampaignNotesTable,
+          CampaignNote,
+          $$CampaignNotesTableFilterComposer,
+          $$CampaignNotesTableOrderingComposer,
+          $$CampaignNotesTableAnnotationComposer,
+          $$CampaignNotesTableCreateCompanionBuilder,
+          $$CampaignNotesTableUpdateCompanionBuilder,
+          (
+            CampaignNote,
+            BaseReferences<_$AppDatabase, $CampaignNotesTable, CampaignNote>,
+          ),
+          CampaignNote,
+          PrefetchHooks Function()
+        > {
+  $$CampaignNotesTableTableManager(_$AppDatabase db, $CampaignNotesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CampaignNotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CampaignNotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CampaignNotesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> documentJson = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignNotesCompanion(
+                id: id,
+                campaignId: campaignId,
+                kind: kind,
+                title: title,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String campaignId,
+                required String kind,
+                required String title,
+                required String documentJson,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CampaignNotesCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                kind: kind,
+                title: title,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CampaignNotesTable, CampaignNote>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CampaignNotesTable,
+                    CampaignNote
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CampaignNotesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CampaignNotesTable,
+      CampaignNote,
+      $$CampaignNotesTableFilterComposer,
+      $$CampaignNotesTableOrderingComposer,
+      $$CampaignNotesTableAnnotationComposer,
+      $$CampaignNotesTableCreateCompanionBuilder,
+      $$CampaignNotesTableUpdateCompanionBuilder,
+      (
+        CampaignNote,
+        BaseReferences<_$AppDatabase, $CampaignNotesTable, CampaignNote>,
+      ),
+      CampaignNote,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3115,4 +5469,12 @@ class $AppDatabaseManager {
       $$FavoritesTableTableManager(_db, _db.favorites);
   $$CharactersTableTableManager get characters =>
       $$CharactersTableTableManager(_db, _db.characters);
+  $$CampaignsTableTableManager get campaigns =>
+      $$CampaignsTableTableManager(_db, _db.campaigns);
+  $$CampaignCharactersTableTableManager get campaignCharacters =>
+      $$CampaignCharactersTableTableManager(_db, _db.campaignCharacters);
+  $$SessionLogsTableTableManager get sessionLogs =>
+      $$SessionLogsTableTableManager(_db, _db.sessionLogs);
+  $$CampaignNotesTableTableManager get campaignNotes =>
+      $$CampaignNotesTableTableManager(_db, _db.campaignNotes);
 }

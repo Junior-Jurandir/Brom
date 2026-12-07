@@ -641,7 +641,113 @@
 
   "campaignsTitle": "Campanhas",
   "campaignsEmptyTitle": "Nenhuma campanha registrada",
-  "campaignsEmptyBody": "O registro de campanhas, diário de sessões e vínculo de fichas entra no marco M5.",
+  "campaignsEmptyBody": "Crie uma campanha para acompanhar o grupo, o diário de sessões, PNJs e missões ou importe um arquivo .bromcampaign.json.",
+  "campaignsNewButton": "Nova campanha",
+  "campaignsImportButton": "Importar campanha",
+  "campaignsSearchHint": "Buscar campanha ou mestre...",
+  "campaignsEmptySearch": "Nenhuma campanha encontrada com este filtro.",
+  "campaignsFilterAll": "Todas",
+  "campaignsFilterActive": "Ativas",
+  "campaignsFilterPaused": "Pausadas",
+  "campaignsFilterCompleted": "Concluídas",
+  "campaignsGmPrefix": "Mestre: {name}",
+  "@campaignsGmPrefix": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "campaignsGmBrom": "Mestre: Brom (IA)",
+  "campaignsPartyCount": "{local} jogável(is) · {ref} de referência",
+  "@campaignsPartyCount": {
+    "placeholders": {
+      "local": { "type": "int" },
+      "ref": { "type": "int" }
+    }
+  },
+  "campaignsDeleteTitle": "Excluir campanha?",
+  "campaignsDeleteBody": "Tem certeza que deseja excluir \"{name}\"? O diário e registros da campanha também serão removidos.",
+  "@campaignsDeleteBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "campaignEditorNewTitle": "Nova campanha",
+  "campaignEditorEditTitle": "Editar campanha",
+  "campaignEditorNameLabel": "Nome da campanha",
+  "campaignEditorNameRequired": "Informe o nome da campanha.",
+  "campaignEditorSynopsisLabel": "Sinopse / premissa",
+  "campaignEditorGmIsBromLabel": "Brom será o Mestre",
+  "campaignEditorGmNameLabel": "Nome do Mestre",
+  "campaignEditorStatusLabel": "Status",
+  "campaignEditorSourcesLabel": "Fontes usadas",
+  "campaignEditorCoverLabel": "Imagem de capa (opcional)",
+  "campaignEditorPickCover": "Escolher imagem",
+  "campaignEditorRemoveCover": "Remover capa",
+  "campaignDetailNotFound": "Campanha não encontrada.",
+  "campaignTabParty": "Grupo",
+  "campaignTabDiary": "Diário",
+  "campaignTabNotes": "Registros",
+  "campaignLinkedCharsTitle": "Personagens vinculados",
+  "campaignLinkedCharsEmpty": "Nenhum personagem local vinculado ainda.",
+  "campaignLinkCharAction": "Vincular personagem",
+  "campaignLinkCharNoneAvailable": "Todos os personagens locais já estão vinculados ou não há fichas criadas.",
+  "campaignRefCharsTitle": "Personagens de referência (somente leitura)",
+  "campaignRefCharsEmpty": "Importe fichas (.bromchar.json) dos colegas de mesa para consultar aqui.",
+  "campaignImportRefAction": "Importar ficha de referência",
+  "campaignRefReadOnlyBanner": "Cópia de referência (somente leitura)",
+  "campaignRefSaveCopyAction": "Salvar cópia editável",
+  "campaignRefCopySaved": "Cópia editável salva em Meus Personagens.",
+  "campaignSessionsEmpty": "Nenhuma sessão registrada ainda.",
+  "campaignNewSessionAction": "Nova sessão",
+  "campaignEditSessionTitle": "Editar sessão",
+  "campaignSessionNumberLabel": "Sessão nº",
+  "campaignSessionDateLabel": "Data",
+  "campaignSessionTitleLabel": "Título da sessão",
+  "campaignSessionTitleRequired": "Informe o título da sessão.",
+  "campaignSessionSummaryLabel": "Resumo (suporta Markdown)",
+  "campaignSessionXpLabel": "XP concedido",
+  "campaignSessionAddLoot": "Adicionar item ao tesouro",
+  "campaignSessionCustomLootHint": "Ou descreva item livre",
+  "campaignSessionRewardsApplied": "Recompensas aplicadas",
+  "campaignSessionApplyRewardsAction": "Aplicar XP/tesouro",
+  "campaignSessionApplyTitle": "Aplicar recompensas aos personagens",
+  "campaignSessionSplitCurrencyLabel": "Dividir moedas igualmente entre os selecionados",
+  "campaignSessionApplyNoTargets": "Vincule ao menos um personagem local à campanha para aplicar recompensas.",
+  "campaignSessionAppliedSnackbar": "Recompensas aplicadas a {count} personagem(ns).",
+  "@campaignSessionAppliedSnackbar": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "campaignNotesEmpty": "Nenhum registro nesta categoria.",
+  "campaignNewNoteAction": "Novo registro",
+  "campaignEditNoteTitle": "Editar registro",
+  "campaignNoteKindLabel": "Categoria",
+  "campaignNoteTitleLabel": "Título / Nome",
+  "campaignNoteTitleRequired": "Informe o título do registro.",
+  "campaignNoteBodyLabel": "Descrição / notas",
+  "campaignNoteTagsLabel": "Marcadores (separados por vírgula)",
+  "campaignNoteQuestStatusLabel": "Estado da missão",
+  "campaignExportAction": "Exportar (.bromcampaign.json)",
+  "campaignImportErrorTitle": "Erro ao importar campanha",
+  "campaignImportConflictTitle": "Campanha já existe",
+  "campaignImportConflictBody": "Já existe uma campanha local com o identificador de \"{name}\".",
+  "@campaignImportConflictBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "campaignImportSuccess": "Campanha \"{name}\" importada.",
+  "@campaignImportSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeActiveCampaignsTitle": "Campanhas ativas",
+  "homeActiveCampaignsEmpty": "Nenhuma campanha ativa",
+  "homeCreateCampaignCta": "Criar campanha",
+  "homeContinueBromTitle": "Continuar com o Brom",
+  "homeContinueBromSubtitle": "Abrir a mesa do Mestre IA e iniciar uma aventura.",
 
   "bromTitle": "Brom · Mestre IA",
   "bromQuote": "\"Puxe uma cadeira, viajante. A lareira ainda tem brasas, e eu ainda tenho histórias.\"",
@@ -746,7 +852,7 @@
   "homeBackupReminderLater": "Depois",
 
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.4.0 (Marco M4 · Exportação e Backup)",
+  "aboutVersionLabel": "Versão 0.5.0 (Marco M5 · Campanhas)",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

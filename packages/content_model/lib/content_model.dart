@@ -1,4 +1,5 @@
 export 'src/background_entry.dart';
+export 'src/campaign_models.dart';
 export 'src/character_document.dart';
 export 'src/class_entry.dart';
 export 'src/content_index.dart';

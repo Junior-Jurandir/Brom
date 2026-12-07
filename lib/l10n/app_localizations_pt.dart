@@ -1201,7 +1201,254 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get campaignsEmptyBody =>
-      'O registro de campanhas, diário de sessões e vínculo de fichas entra no marco M5.';
+      'Crie uma campanha para acompanhar o grupo, o diário de sessões, PNJs e missões ou importe um arquivo .bromcampaign.json.';
+
+  @override
+  String get campaignsNewButton => 'Nova campanha';
+
+  @override
+  String get campaignsImportButton => 'Importar campanha';
+
+  @override
+  String get campaignsSearchHint => 'Buscar campanha ou mestre...';
+
+  @override
+  String get campaignsEmptySearch =>
+      'Nenhuma campanha encontrada com este filtro.';
+
+  @override
+  String get campaignsFilterAll => 'Todas';
+
+  @override
+  String get campaignsFilterActive => 'Ativas';
+
+  @override
+  String get campaignsFilterPaused => 'Pausadas';
+
+  @override
+  String get campaignsFilterCompleted => 'Concluídas';
+
+  @override
+  String campaignsGmPrefix(String name) {
+    return 'Mestre: $name';
+  }
+
+  @override
+  String get campaignsGmBrom => 'Mestre: Brom (IA)';
+
+  @override
+  String campaignsPartyCount(int local, int ref) {
+    return '$local jogável(is) · $ref de referência';
+  }
+
+  @override
+  String get campaignsDeleteTitle => 'Excluir campanha?';
+
+  @override
+  String campaignsDeleteBody(String name) {
+    return 'Tem certeza que deseja excluir \"$name\"? O diário e registros da campanha também serão removidos.';
+  }
+
+  @override
+  String get campaignEditorNewTitle => 'Nova campanha';
+
+  @override
+  String get campaignEditorEditTitle => 'Editar campanha';
+
+  @override
+  String get campaignEditorNameLabel => 'Nome da campanha';
+
+  @override
+  String get campaignEditorNameRequired => 'Informe o nome da campanha.';
+
+  @override
+  String get campaignEditorSynopsisLabel => 'Sinopse / premissa';
+
+  @override
+  String get campaignEditorGmIsBromLabel => 'Brom será o Mestre';
+
+  @override
+  String get campaignEditorGmNameLabel => 'Nome do Mestre';
+
+  @override
+  String get campaignEditorStatusLabel => 'Status';
+
+  @override
+  String get campaignEditorSourcesLabel => 'Fontes usadas';
+
+  @override
+  String get campaignEditorCoverLabel => 'Imagem de capa (opcional)';
+
+  @override
+  String get campaignEditorPickCover => 'Escolher imagem';
+
+  @override
+  String get campaignEditorRemoveCover => 'Remover capa';
+
+  @override
+  String get campaignDetailNotFound => 'Campanha não encontrada.';
+
+  @override
+  String get campaignTabParty => 'Grupo';
+
+  @override
+  String get campaignTabDiary => 'Diário';
+
+  @override
+  String get campaignTabNotes => 'Registros';
+
+  @override
+  String get campaignLinkedCharsTitle => 'Personagens vinculados';
+
+  @override
+  String get campaignLinkedCharsEmpty =>
+      'Nenhum personagem local vinculado ainda.';
+
+  @override
+  String get campaignLinkCharAction => 'Vincular personagem';
+
+  @override
+  String get campaignLinkCharNoneAvailable =>
+      'Todos os personagens locais já estão vinculados ou não há fichas criadas.';
+
+  @override
+  String get campaignRefCharsTitle =>
+      'Personagens de referência (somente leitura)';
+
+  @override
+  String get campaignRefCharsEmpty =>
+      'Importe fichas (.bromchar.json) dos colegas de mesa para consultar aqui.';
+
+  @override
+  String get campaignImportRefAction => 'Importar ficha de referência';
+
+  @override
+  String get campaignRefReadOnlyBanner =>
+      'Cópia de referência (somente leitura)';
+
+  @override
+  String get campaignRefSaveCopyAction => 'Salvar cópia editável';
+
+  @override
+  String get campaignRefCopySaved =>
+      'Cópia editável salva em Meus Personagens.';
+
+  @override
+  String get campaignSessionsEmpty => 'Nenhuma sessão registrada ainda.';
+
+  @override
+  String get campaignNewSessionAction => 'Nova sessão';
+
+  @override
+  String get campaignEditSessionTitle => 'Editar sessão';
+
+  @override
+  String get campaignSessionNumberLabel => 'Sessão nº';
+
+  @override
+  String get campaignSessionDateLabel => 'Data';
+
+  @override
+  String get campaignSessionTitleLabel => 'Título da sessão';
+
+  @override
+  String get campaignSessionTitleRequired => 'Informe o título da sessão.';
+
+  @override
+  String get campaignSessionSummaryLabel => 'Resumo (suporta Markdown)';
+
+  @override
+  String get campaignSessionXpLabel => 'XP concedido';
+
+  @override
+  String get campaignSessionAddLoot => 'Adicionar item ao tesouro';
+
+  @override
+  String get campaignSessionCustomLootHint => 'Ou descreva item livre';
+
+  @override
+  String get campaignSessionRewardsApplied => 'Recompensas aplicadas';
+
+  @override
+  String get campaignSessionApplyRewardsAction => 'Aplicar XP/tesouro';
+
+  @override
+  String get campaignSessionApplyTitle => 'Aplicar recompensas aos personagens';
+
+  @override
+  String get campaignSessionSplitCurrencyLabel =>
+      'Dividir moedas igualmente entre os selecionados';
+
+  @override
+  String get campaignSessionApplyNoTargets =>
+      'Vincule ao menos um personagem local à campanha para aplicar recompensas.';
+
+  @override
+  String campaignSessionAppliedSnackbar(int count) {
+    return 'Recompensas aplicadas a $count personagem(ns).';
+  }
+
+  @override
+  String get campaignNotesEmpty => 'Nenhum registro nesta categoria.';
+
+  @override
+  String get campaignNewNoteAction => 'Novo registro';
+
+  @override
+  String get campaignEditNoteTitle => 'Editar registro';
+
+  @override
+  String get campaignNoteKindLabel => 'Categoria';
+
+  @override
+  String get campaignNoteTitleLabel => 'Título / Nome';
+
+  @override
+  String get campaignNoteTitleRequired => 'Informe o título do registro.';
+
+  @override
+  String get campaignNoteBodyLabel => 'Descrição / notas';
+
+  @override
+  String get campaignNoteTagsLabel => 'Marcadores (separados por vírgula)';
+
+  @override
+  String get campaignNoteQuestStatusLabel => 'Estado da missão';
+
+  @override
+  String get campaignExportAction => 'Exportar (.bromcampaign.json)';
+
+  @override
+  String get campaignImportErrorTitle => 'Erro ao importar campanha';
+
+  @override
+  String get campaignImportConflictTitle => 'Campanha já existe';
+
+  @override
+  String campaignImportConflictBody(String name) {
+    return 'Já existe uma campanha local com o identificador de \"$name\".';
+  }
+
+  @override
+  String campaignImportSuccess(String name) {
+    return 'Campanha \"$name\" importada.';
+  }
+
+  @override
+  String get homeActiveCampaignsTitle => 'Campanhas ativas';
+
+  @override
+  String get homeActiveCampaignsEmpty => 'Nenhuma campanha ativa';
+
+  @override
+  String get homeCreateCampaignCta => 'Criar campanha';
+
+  @override
+  String get homeContinueBromTitle => 'Continuar com o Brom';
+
+  @override
+  String get homeContinueBromSubtitle =>
+      'Abrir a mesa do Mestre IA e iniciar uma aventura.';
 
   @override
   String get bromTitle => 'Brom · Mestre IA';
@@ -1403,8 +1650,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre o Brom';
 
   @override
-  String get aboutVersionLabel =>
-      'Versão 0.4.0 (Marco M4 · Exportação e Backup)';
+  String get aboutVersionLabel => 'Versão 0.5.0 (Marco M5 · Campanhas)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

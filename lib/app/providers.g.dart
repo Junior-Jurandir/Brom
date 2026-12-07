@@ -496,6 +496,326 @@ final class CharacterByIdFamily extends $Family
   String toString() => r'characterByIdProvider';
 }
 
+@ProviderFor(campaignRepository)
+final campaignRepositoryProvider = CampaignRepositoryProvider._();
+
+final class CampaignRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CampaignRepository,
+          CampaignRepository,
+          CampaignRepository
+        >
+    with $Provider<CampaignRepository> {
+  CampaignRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'campaignRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$campaignRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CampaignRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CampaignRepository create(Ref ref) {
+    return campaignRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CampaignRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CampaignRepository>(value),
+    );
+  }
+}
+
+String _$campaignRepositoryHash() =>
+    r'ac7cea15122a2be2a9f74f8e1f3561b2a9a8589a';
+
+@ProviderFor(campaigns)
+final campaignsProvider = CampaignsProvider._();
+
+final class CampaignsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<CampaignSummary>>,
+          List<CampaignSummary>,
+          Stream<List<CampaignSummary>>
+        >
+    with
+        $FutureModifier<List<CampaignSummary>>,
+        $StreamProvider<List<CampaignSummary>> {
+  CampaignsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'campaignsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$campaignsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<CampaignSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<CampaignSummary>> create(Ref ref) {
+    return campaigns(ref);
+  }
+}
+
+String _$campaignsHash() => r'098a6c35fadd9944098a786cb79963a149212447';
+
+@ProviderFor(campaignById)
+final campaignByIdProvider = CampaignByIdFamily._();
+
+final class CampaignByIdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CampaignDocument?>,
+          CampaignDocument?,
+          Stream<CampaignDocument?>
+        >
+    with
+        $FutureModifier<CampaignDocument?>,
+        $StreamProvider<CampaignDocument?> {
+  CampaignByIdProvider._({
+    required CampaignByIdFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'campaignByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$campaignByIdHash();
+
+  @override
+  String toString() {
+    return r'campaignByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<CampaignDocument?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<CampaignDocument?> create(Ref ref) {
+    final argument = this.argument as String;
+    return campaignById(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CampaignByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$campaignByIdHash() => r'df8635a4981a1f1d0e0990d880686ccfa5229ccb';
+
+final class CampaignByIdFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<CampaignDocument?>, String> {
+  CampaignByIdFamily._()
+    : super(
+        retry: null,
+        name: r'campaignByIdProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  CampaignByIdProvider call(String id) =>
+      CampaignByIdProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'campaignByIdProvider';
+}
+
+@ProviderFor(campaignSessions)
+final campaignSessionsProvider = CampaignSessionsFamily._();
+
+final class CampaignSessionsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SessionLogDocument>>,
+          List<SessionLogDocument>,
+          Stream<List<SessionLogDocument>>
+        >
+    with
+        $FutureModifier<List<SessionLogDocument>>,
+        $StreamProvider<List<SessionLogDocument>> {
+  CampaignSessionsProvider._({
+    required CampaignSessionsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'campaignSessionsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$campaignSessionsHash();
+
+  @override
+  String toString() {
+    return r'campaignSessionsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<SessionLogDocument>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<SessionLogDocument>> create(Ref ref) {
+    final argument = this.argument as String;
+    return campaignSessions(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CampaignSessionsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$campaignSessionsHash() => r'04ccc06fe35d012d6aff9fe87229f9dce6a8a0c4';
+
+final class CampaignSessionsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<SessionLogDocument>>, String> {
+  CampaignSessionsFamily._()
+    : super(
+        retry: null,
+        name: r'campaignSessionsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  CampaignSessionsProvider call(String campaignId) =>
+      CampaignSessionsProvider._(argument: campaignId, from: this);
+
+  @override
+  String toString() => r'campaignSessionsProvider';
+}
+
+@ProviderFor(campaignNotes)
+final campaignNotesProvider = CampaignNotesFamily._();
+
+final class CampaignNotesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<CampaignNoteDocument>>,
+          List<CampaignNoteDocument>,
+          Stream<List<CampaignNoteDocument>>
+        >
+    with
+        $FutureModifier<List<CampaignNoteDocument>>,
+        $StreamProvider<List<CampaignNoteDocument>> {
+  CampaignNotesProvider._({
+    required CampaignNotesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'campaignNotesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$campaignNotesHash();
+
+  @override
+  String toString() {
+    return r'campaignNotesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<CampaignNoteDocument>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<CampaignNoteDocument>> create(Ref ref) {
+    final argument = this.argument as String;
+    return campaignNotes(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CampaignNotesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$campaignNotesHash() => r'fff54373b9f153b1b622ec453754b8e49589052b';
+
+final class CampaignNotesFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<CampaignNoteDocument>>, String> {
+  CampaignNotesFamily._()
+    : super(
+        retry: null,
+        name: r'campaignNotesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  CampaignNotesProvider call(String campaignId) =>
+      CampaignNotesProvider._(argument: campaignId, from: this);
+
+  @override
+  String toString() => r'campaignNotesProvider';
+}
+
 @ProviderFor(favoriteIds)
 final favoriteIdsProvider = FavoriteIdsProvider._();
 
@@ -615,7 +935,7 @@ final class BackupServiceProvider
   }
 }
 
-String _$backupServiceHash() => r'50d1f6e8905a8373b85acfcb04ebb34a04195d96';
+String _$backupServiceHash() => r'cbcb313f362c05d46355ae39a5aaba753e5d383a';
 
 @ProviderFor(lastBackupAt)
 final lastBackupAtProvider = LastBackupAtProvider._();
@@ -686,7 +1006,7 @@ final class BackupReminderProvider
   }
 }
 
-String _$backupReminderHash() => r'82eb2c7a00baa5b5efc44d1e6626d382bc985169';
+String _$backupReminderHash() => r'f0c5872b633481a21908f59f5f15a027eac07261';
 
 @ProviderFor(ThemeModeController)
 final themeModeControllerProvider = ThemeModeControllerProvider._();

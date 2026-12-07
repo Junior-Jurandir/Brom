@@ -2,6 +2,7 @@ import 'package:brom/app/providers.dart';
 import 'package:brom/app/theme/brom_theme.dart';
 import 'package:brom/features/export/presentation/backup_actions.dart';
 import 'package:brom/l10n/app_localizations.dart';
+import 'package:content_model/content_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,10 +16,15 @@ class HomeScreen extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     final packs = ref.watch(contentPacksProvider).value ?? const [];
     final chars = ref.watch(charactersProvider).value ?? const [];
+    final camps = ref.watch(campaignsProvider).value ?? const [];
     final spellsCount = ref.watch(activeSpellsProvider).value?.length ?? 0;
     final itemsCount = ref.watch(activeItemsProvider).value?.length ?? 0;
     final showBackupReminder = ref.watch(backupReminderProvider).value ?? false;
     final activePacksCount = packs.where((p) => p.enabled).length;
+    final activeCampaigns = camps
+        .where((c) => c.status == CampaignStatus.active)
+        .take(3)
+        .toList();
     final recentChars = chars.take(3).toList();
 
     return Scaffold(
@@ -119,6 +125,83 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
           ],
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.local_fire_department_outlined,
+                color: colors.primary,
+              ),
+              title: Text(l10n.homeContinueBromTitle),
+              subtitle: Text(l10n.homeContinueBromSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go('/brom'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.library_books_outlined,
+                color: colors.secondary,
+              ),
+              title: Text(l10n.homeActiveSourcesCardTitle),
+              subtitle: Text(
+                l10n.homeActiveSourcesSummary(
+                  activePacksCount,
+                  spellsCount,
+                  itemsCount,
+                ),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/sources'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.settings_outlined),
+              title: Text(l10n.homeOpenSettings),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/settings'),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.homeActiveCampaignsTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          if (activeCampaigns.isEmpty)
+            Card(
+              child: ListTile(
+                leading: Icon(Icons.map_outlined, color: colors.tertiary),
+                title: Text(l10n.homeActiveCampaignsEmpty),
+                trailing: FilledButton(
+                  onPressed: () => context.push('/campaigns/new'),
+                  child: Text(l10n.homeCreateCampaignCta),
+                ),
+              ),
+            )
+          else
+            for (final c in activeCampaigns)
+              Card(
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: colors.tertiaryContainer,
+                    foregroundColor: colors.onTertiaryContainer,
+                    child: const Icon(Icons.map_outlined),
+                  ),
+                  title: Text(c.name),
+                  subtitle: Text(
+                    '${c.gmIsBrom ? l10n.campaignsGmBrom : (c.gmName.trim().isEmpty ? c.status.ptBr : l10n.campaignsGmPrefix(c.gmName))} · '
+                    '${l10n.campaignsPartyCount(c.characterCount, c.referenceCount)}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () =>
+                      context.push('/campaigns/${Uri.encodeComponent(c.id)}'),
+                ),
+              ),
+          const SizedBox(height: 14),
           Text(
             l10n.homeRecentCharactersTitle,
             style: Theme.of(context).textTheme.titleMedium,
@@ -151,34 +234,6 @@ class HomeScreen extends ConsumerWidget {
                       context.push('/characters/${Uri.encodeComponent(c.id)}'),
                 ),
               ),
-          const SizedBox(height: 12),
-          Card(
-            child: ListTile(
-              leading: Icon(
-                Icons.library_books_outlined,
-                color: colors.secondary,
-              ),
-              title: Text(l10n.homeActiveSourcesCardTitle),
-              subtitle: Text(
-                l10n.homeActiveSourcesSummary(
-                  activePacksCount,
-                  spellsCount,
-                  itemsCount,
-                ),
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/sources'),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.settings_outlined),
-              title: Text(l10n.homeOpenSettings),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/settings'),
-            ),
-          ),
           const SizedBox(height: 8),
           Card(
             child: ListTile(

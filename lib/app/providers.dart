@@ -1,4 +1,5 @@
 import 'package:brom/core/platform/file_export.dart';
+import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
@@ -85,6 +86,31 @@ Stream<CharacterDocument?> characterById(Ref ref, String id) {
   return ref.watch(characterRepositoryProvider).watchById(id);
 }
 
+@Riverpod(keepAlive: true)
+CampaignRepository campaignRepository(Ref ref) {
+  return CampaignRepository(ref.watch(appDatabaseProvider));
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<CampaignSummary>> campaigns(Ref ref) {
+  return ref.watch(campaignRepositoryProvider).watchAll();
+}
+
+@riverpod
+Stream<CampaignDocument?> campaignById(Ref ref, String id) {
+  return ref.watch(campaignRepositoryProvider).watchById(id);
+}
+
+@riverpod
+Stream<List<SessionLogDocument>> campaignSessions(Ref ref, String campaignId) {
+  return ref.watch(campaignRepositoryProvider).watchSessions(campaignId);
+}
+
+@riverpod
+Stream<List<CampaignNoteDocument>> campaignNotes(Ref ref, String campaignId) {
+  return ref.watch(campaignRepositoryProvider).watchNotes(campaignId);
+}
+
 @riverpod
 Stream<Set<String>> favoriteIds(Ref ref) {
   return ref.watch(contentRepositoryProvider).watchFavoriteIds();
@@ -99,6 +125,7 @@ BackupService backupService(Ref ref) {
     ref.watch(appDatabaseProvider),
     ref.watch(contentRepositoryProvider),
     ref.watch(characterRepositoryProvider),
+    ref.watch(campaignRepositoryProvider),
   );
 }
 
@@ -110,6 +137,7 @@ Future<DateTime?> lastBackupAt(Ref ref) {
 @riverpod
 Future<bool> backupReminder(Ref ref) async {
   ref.watch(charactersProvider);
+  ref.watch(campaignsProvider);
   ref.watch(contentPacksProvider);
   return ref
       .watch(backupServiceProvider)

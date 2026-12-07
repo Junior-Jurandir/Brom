@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
@@ -37,6 +38,24 @@ class BackupPackPayload {
   };
 }
 
+class BackupCampaignPayload {
+  const BackupCampaignPayload({
+    required this.campaign,
+    required this.sessions,
+    required this.notes,
+  });
+
+  final CampaignDocument campaign;
+  final List<SessionLogDocument> sessions;
+  final List<CampaignNoteDocument> notes;
+
+  Map<String, dynamic> toJson() => {
+    'campaign': campaign.toJson(),
+    'sessionLogs': sessions.map((s) => s.toJson()).toList(),
+    'notes': notes.map((n) => n.toJson()).toList(),
+  };
+}
+
 class BackupDocument {
   const BackupDocument({
     required this.schemaVersion,
@@ -47,6 +66,7 @@ class BackupDocument {
     required this.myItems,
     required this.favorites,
     required this.characters,
+    this.campaigns = const [],
     required this.preferences,
   });
 
@@ -58,6 +78,7 @@ class BackupDocument {
   final List<ItemEntry> myItems;
   final List<String> favorites;
   final List<CharacterDocument> characters;
+  final List<BackupCampaignPayload> campaigns;
   final Map<String, String> preferences;
 }
 
@@ -92,11 +113,17 @@ class BackupRestoreReport {
 /// Security invariant (`RNF-SEG-002`): intentionally has no reference to
 /// `SecureKeyStore`; API keys are never exported or backed up.
 class BackupService {
-  BackupService(this._db, this._contentRepo, this._characterRepo);
+  BackupService(
+    this._db,
+    this._contentRepo,
+    this._characterRepo, [
+    CampaignRepository? campaignRepo,
+  ]) : _campaignRepo = campaignRepo ?? CampaignRepository(_db);
 
   final AppDatabase _db;
   final ContentRepository _contentRepo;
   final CharacterRepository _characterRepo;
+  final CampaignRepository _campaignRepo;
 
   Future<String> exportBackupJson({DateTime? now}) async {
     final timestamp = now ?? DateTime.now();
@@ -141,6 +168,19 @@ class BackupService {
     );
     final favorites = await _contentRepo.getFavoriteIds();
     final characters = await _characterRepo.getAllDocuments();
+    final campaigns = await _campaignRepo.getAllDocuments();
+    final campaignsPayload = <Map<String, dynamic>>[];
+    for (final c in campaigns) {
+      final sessions = await _campaignRepo.getSessions(c.id);
+      final notes = await _campaignRepo.getNotes(c.id);
+      campaignsPayload.add(
+        BackupCampaignPayload(
+          campaign: c,
+          sessions: sessions,
+          notes: notes,
+        ).toJson(),
+      );
+    }
 
     final themeMode = await _db.getSetting('theme_mode');
     final unitSystem = await _db.getSetting('unit_system');
@@ -170,7 +210,7 @@ class BackupService {
                   .toJson(),
             )
             .toList(),
-        'campaigns': const <Object?>[],
+        'campaigns': campaignsPayload,
         'adventures': const <Object?>[],
         'preferences': preferences,
       },
@@ -323,6 +363,43 @@ class BackupService {
       }
     }
 
+    final campaigns = <BackupCampaignPayload>[];
+    if (rawData['campaigns'] is List<Object?>) {
+      for (final item in rawData['campaigns'] as List<Object?>) {
+        if (item is! Map<String, Object?>) continue;
+        final rawCamp = item['campaign'];
+        if (rawCamp is! Map<String, Object?>) continue;
+        try {
+          final campDoc = CampaignDocument.fromJson(
+            Map<String, dynamic>.from(rawCamp),
+          );
+          final sessions = <SessionLogDocument>[
+            if (item['sessionLogs'] is List<Object?>)
+              for (final s in item['sessionLogs'] as List<Object?>)
+                if (s is Map<String, Object?>)
+                  SessionLogDocument.fromJson(Map<String, dynamic>.from(s)),
+          ];
+          final notes = <CampaignNoteDocument>[
+            if (item['notes'] is List<Object?>)
+              for (final n in item['notes'] as List<Object?>)
+                if (n is Map<String, Object?>)
+                  CampaignNoteDocument.fromJson(Map<String, dynamic>.from(n)),
+          ];
+          campaigns.add(
+            BackupCampaignPayload(
+              campaign: campDoc,
+              sessions: sessions,
+              notes: notes,
+            ),
+          );
+        } on Object catch (e) {
+          return BackupParseResult.invalid([
+            'Erro ao ler campanha no backup: $e',
+          ]);
+        }
+      }
+    }
+
     final preferences = <String, String>{};
     if (rawData['preferences'] is Map<String, Object?>) {
       for (final entry
@@ -343,6 +420,7 @@ class BackupService {
         myItems: myItems,
         favorites: favorites,
         characters: characters,
+        campaigns: campaigns,
         preferences: preferences,
       ),
     );
@@ -379,6 +457,10 @@ class BackupService {
             .go();
         await _db.delete(_db.favorites).go();
         await _db.delete(_db.characters).go();
+        await _db.delete(_db.campaignNotes).go();
+        await _db.delete(_db.sessionLogs).go();
+        await _db.delete(_db.campaignCharacters).go();
+        await _db.delete(_db.campaigns).go();
       }
 
       for (final pack in backup.importedPacks) {
@@ -462,6 +544,39 @@ class BackupService {
         }
       }
 
+      for (final payload in backup.campaigns) {
+        final existing = await _campaignRepo.getById(payload.campaign.id);
+        if (existing == null ||
+            mode == BackupRestoreMode.replaceAll ||
+            payload.campaign.updatedAt.isAfter(existing.updatedAt)) {
+          await _campaignRepo.save(payload.campaign);
+        }
+        final existingSessions = {
+          for (final s in await _campaignRepo.getSessions(payload.campaign.id))
+            s.id: s,
+        };
+        for (final s in payload.sessions) {
+          final cur = existingSessions[s.id];
+          if (cur == null ||
+              mode == BackupRestoreMode.replaceAll ||
+              s.updatedAt.isAfter(cur.updatedAt)) {
+            await _campaignRepo.saveSession(s);
+          }
+        }
+        final existingNotes = {
+          for (final n in await _campaignRepo.getNotes(payload.campaign.id))
+            n.id: n,
+        };
+        for (final n in payload.notes) {
+          final cur = existingNotes[n.id];
+          if (cur == null ||
+              mode == BackupRestoreMode.replaceAll ||
+              n.updatedAt.isAfter(cur.updatedAt)) {
+            await _campaignRepo.saveNote(n);
+          }
+        }
+      }
+
       const allowedPrefKeys = {
         'theme_mode',
         'unit_system',
@@ -505,13 +620,14 @@ class BackupService {
   }) async {
     final current = now ?? DateTime.now();
     final chars = await _characterRepo.getAllDocuments();
+    final camps = await _campaignRepo.getAllDocuments();
     final mySpells = await _contentRepo.getPackSpells(
       ContentRepository.myContentPackId,
     );
     final myItems = await _contentRepo.getPackItems(
       ContentRepository.myContentPackId,
     );
-    if (chars.isEmpty && mySpells.isEmpty && myItems.isEmpty) {
+    if (chars.isEmpty && camps.isEmpty && mySpells.isEmpty && myItems.isEmpty) {
       return false;
     }
 

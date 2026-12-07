@@ -2194,8 +2194,458 @@ abstract class AppLocalizations {
   /// No description provided for @campaignsEmptyBody.
   ///
   /// In pt, this message translates to:
-  /// **'O registro de campanhas, diário de sessões e vínculo de fichas entra no marco M5.'**
+  /// **'Crie uma campanha para acompanhar o grupo, o diário de sessões, PNJs e missões ou importe um arquivo .bromcampaign.json.'**
   String get campaignsEmptyBody;
+
+  /// No description provided for @campaignsNewButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova campanha'**
+  String get campaignsNewButton;
+
+  /// No description provided for @campaignsImportButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar campanha'**
+  String get campaignsImportButton;
+
+  /// No description provided for @campaignsSearchHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar campanha ou mestre...'**
+  String get campaignsSearchHint;
+
+  /// No description provided for @campaignsEmptySearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma campanha encontrada com este filtro.'**
+  String get campaignsEmptySearch;
+
+  /// No description provided for @campaignsFilterAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas'**
+  String get campaignsFilterAll;
+
+  /// No description provided for @campaignsFilterActive.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativas'**
+  String get campaignsFilterActive;
+
+  /// No description provided for @campaignsFilterPaused.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausadas'**
+  String get campaignsFilterPaused;
+
+  /// No description provided for @campaignsFilterCompleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluídas'**
+  String get campaignsFilterCompleted;
+
+  /// No description provided for @campaignsGmPrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mestre: {name}'**
+  String campaignsGmPrefix(String name);
+
+  /// No description provided for @campaignsGmBrom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mestre: Brom (IA)'**
+  String get campaignsGmBrom;
+
+  /// No description provided for @campaignsPartyCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{local} jogável(is) · {ref} de referência'**
+  String campaignsPartyCount(int local, int ref);
+
+  /// No description provided for @campaignsDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir campanha?'**
+  String get campaignsDeleteTitle;
+
+  /// No description provided for @campaignsDeleteBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir \"{name}\"? O diário e registros da campanha também serão removidos.'**
+  String campaignsDeleteBody(String name);
+
+  /// No description provided for @campaignEditorNewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova campanha'**
+  String get campaignEditorNewTitle;
+
+  /// No description provided for @campaignEditorEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar campanha'**
+  String get campaignEditorEditTitle;
+
+  /// No description provided for @campaignEditorNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da campanha'**
+  String get campaignEditorNameLabel;
+
+  /// No description provided for @campaignEditorNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome da campanha.'**
+  String get campaignEditorNameRequired;
+
+  /// No description provided for @campaignEditorSynopsisLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sinopse / premissa'**
+  String get campaignEditorSynopsisLabel;
+
+  /// No description provided for @campaignEditorGmIsBromLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brom será o Mestre'**
+  String get campaignEditorGmIsBromLabel;
+
+  /// No description provided for @campaignEditorGmNameLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Mestre'**
+  String get campaignEditorGmNameLabel;
+
+  /// No description provided for @campaignEditorStatusLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get campaignEditorStatusLabel;
+
+  /// No description provided for @campaignEditorSourcesLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes usadas'**
+  String get campaignEditorSourcesLabel;
+
+  /// No description provided for @campaignEditorCoverLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem de capa (opcional)'**
+  String get campaignEditorCoverLabel;
+
+  /// No description provided for @campaignEditorPickCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher imagem'**
+  String get campaignEditorPickCover;
+
+  /// No description provided for @campaignEditorRemoveCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover capa'**
+  String get campaignEditorRemoveCover;
+
+  /// No description provided for @campaignDetailNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha não encontrada.'**
+  String get campaignDetailNotFound;
+
+  /// No description provided for @campaignTabParty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grupo'**
+  String get campaignTabParty;
+
+  /// No description provided for @campaignTabDiary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diário'**
+  String get campaignTabDiary;
+
+  /// No description provided for @campaignTabNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registros'**
+  String get campaignTabNotes;
+
+  /// No description provided for @campaignLinkedCharsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagens vinculados'**
+  String get campaignLinkedCharsTitle;
+
+  /// No description provided for @campaignLinkedCharsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum personagem local vinculado ainda.'**
+  String get campaignLinkedCharsEmpty;
+
+  /// No description provided for @campaignLinkCharAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincular personagem'**
+  String get campaignLinkCharAction;
+
+  /// No description provided for @campaignLinkCharNoneAvailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os personagens locais já estão vinculados ou não há fichas criadas.'**
+  String get campaignLinkCharNoneAvailable;
+
+  /// No description provided for @campaignRefCharsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagens de referência (somente leitura)'**
+  String get campaignRefCharsTitle;
+
+  /// No description provided for @campaignRefCharsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importe fichas (.bromchar.json) dos colegas de mesa para consultar aqui.'**
+  String get campaignRefCharsEmpty;
+
+  /// No description provided for @campaignImportRefAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar ficha de referência'**
+  String get campaignImportRefAction;
+
+  /// No description provided for @campaignRefReadOnlyBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cópia de referência (somente leitura)'**
+  String get campaignRefReadOnlyBanner;
+
+  /// No description provided for @campaignRefSaveCopyAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar cópia editável'**
+  String get campaignRefSaveCopyAction;
+
+  /// No description provided for @campaignRefCopySaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cópia editável salva em Meus Personagens.'**
+  String get campaignRefCopySaved;
+
+  /// No description provided for @campaignSessionsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma sessão registrada ainda.'**
+  String get campaignSessionsEmpty;
+
+  /// No description provided for @campaignNewSessionAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova sessão'**
+  String get campaignNewSessionAction;
+
+  /// No description provided for @campaignEditSessionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar sessão'**
+  String get campaignEditSessionTitle;
+
+  /// No description provided for @campaignSessionNumberLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão nº'**
+  String get campaignSessionNumberLabel;
+
+  /// No description provided for @campaignSessionDateLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data'**
+  String get campaignSessionDateLabel;
+
+  /// No description provided for @campaignSessionTitleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título da sessão'**
+  String get campaignSessionTitleLabel;
+
+  /// No description provided for @campaignSessionTitleRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o título da sessão.'**
+  String get campaignSessionTitleRequired;
+
+  /// No description provided for @campaignSessionSummaryLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo (suporta Markdown)'**
+  String get campaignSessionSummaryLabel;
+
+  /// No description provided for @campaignSessionXpLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'XP concedido'**
+  String get campaignSessionXpLabel;
+
+  /// No description provided for @campaignSessionAddLoot.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar item ao tesouro'**
+  String get campaignSessionAddLoot;
+
+  /// No description provided for @campaignSessionCustomLootHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou descreva item livre'**
+  String get campaignSessionCustomLootHint;
+
+  /// No description provided for @campaignSessionRewardsApplied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recompensas aplicadas'**
+  String get campaignSessionRewardsApplied;
+
+  /// No description provided for @campaignSessionApplyRewardsAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar XP/tesouro'**
+  String get campaignSessionApplyRewardsAction;
+
+  /// No description provided for @campaignSessionApplyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar recompensas aos personagens'**
+  String get campaignSessionApplyTitle;
+
+  /// No description provided for @campaignSessionSplitCurrencyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividir moedas igualmente entre os selecionados'**
+  String get campaignSessionSplitCurrencyLabel;
+
+  /// No description provided for @campaignSessionApplyNoTargets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vincule ao menos um personagem local à campanha para aplicar recompensas.'**
+  String get campaignSessionApplyNoTargets;
+
+  /// No description provided for @campaignSessionAppliedSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recompensas aplicadas a {count} personagem(ns).'**
+  String campaignSessionAppliedSnackbar(int count);
+
+  /// No description provided for @campaignNotesEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum registro nesta categoria.'**
+  String get campaignNotesEmpty;
+
+  /// No description provided for @campaignNewNoteAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo registro'**
+  String get campaignNewNoteAction;
+
+  /// No description provided for @campaignEditNoteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar registro'**
+  String get campaignEditNoteTitle;
+
+  /// No description provided for @campaignNoteKindLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get campaignNoteKindLabel;
+
+  /// No description provided for @campaignNoteTitleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título / Nome'**
+  String get campaignNoteTitleLabel;
+
+  /// No description provided for @campaignNoteTitleRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o título do registro.'**
+  String get campaignNoteTitleRequired;
+
+  /// No description provided for @campaignNoteBodyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição / notas'**
+  String get campaignNoteBodyLabel;
+
+  /// No description provided for @campaignNoteTagsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcadores (separados por vírgula)'**
+  String get campaignNoteTagsLabel;
+
+  /// No description provided for @campaignNoteQuestStatusLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estado da missão'**
+  String get campaignNoteQuestStatusLabel;
+
+  /// No description provided for @campaignExportAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar (.bromcampaign.json)'**
+  String get campaignExportAction;
+
+  /// No description provided for @campaignImportErrorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao importar campanha'**
+  String get campaignImportErrorTitle;
+
+  /// No description provided for @campaignImportConflictTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha já existe'**
+  String get campaignImportConflictTitle;
+
+  /// No description provided for @campaignImportConflictBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma campanha local com o identificador de \"{name}\".'**
+  String campaignImportConflictBody(String name);
+
+  /// No description provided for @campaignImportSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha \"{name}\" importada.'**
+  String campaignImportSuccess(String name);
+
+  /// No description provided for @homeActiveCampaignsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanhas ativas'**
+  String get homeActiveCampaignsTitle;
+
+  /// No description provided for @homeActiveCampaignsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma campanha ativa'**
+  String get homeActiveCampaignsEmpty;
+
+  /// No description provided for @homeCreateCampaignCta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar campanha'**
+  String get homeCreateCampaignCta;
+
+  /// No description provided for @homeContinueBromTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar com o Brom'**
+  String get homeContinueBromTitle;
+
+  /// No description provided for @homeContinueBromSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir a mesa do Mestre IA e iniciar uma aventura.'**
+  String get homeContinueBromSubtitle;
 
   /// No description provided for @bromTitle.
   ///
@@ -2548,7 +2998,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.4.0 (Marco M4 · Exportação e Backup)'**
+  /// **'Versão 0.5.0 (Marco M5 · Campanhas)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

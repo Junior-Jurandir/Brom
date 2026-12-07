@@ -386,6 +386,12 @@ class CharacterSheetScreen extends ConsumerWidget {
                             content: content,
                             unitSystem: unitSystem,
                           );
+                        } else if (action == 'ask_brom') {
+                          if (context.mounted) {
+                            await context.push(
+                              '/brom/advisor/new?characterId=$encodedId',
+                            );
+                          }
                         } else if (action == 'level_up') {
                           if (context.mounted) {
                             await context.push(
@@ -417,6 +423,10 @@ class CharacterSheetScreen extends ConsumerWidget {
                         }
                       },
                       itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'ask_brom',
+                          child: Text(l10n.bromAdvisorAskShortcut),
+                        ),
                         PopupMenuItem(
                           value: 'export',
                           child: Text(l10n.exportSheetTitle),

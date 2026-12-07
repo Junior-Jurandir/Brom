@@ -17,8 +17,9 @@ gantt
     section Mesa
     M5 Campanhas               :m5, after m4, 2w
     section Brom
-    M6 Brom One-shot           :m6, after m5, 5w
-    M7 Brom Campanhas          :m7, after m6, 4w
+    M6A Base IA e Conselheiro  :m6a, after m5, 2w
+    M6B Brom One-shot          :m6b, after m6a, 4w
+    M7 Brom Campanhas          :m7, after m6b, 4w
 ```
 
 > As durações são estimativas para desenvolvimento em tempo parcial com apoio de agentes de IA. O que importa é a ordem.
@@ -87,13 +88,19 @@ gantt
 - Export/import de campanha.
 - Aba Início vira painel.
 
-## M6 · Brom One-shot
+## M6A · Base de IA + Brom Conselheiro (somente leitura)
 
-- `packages/brom_ai`: provedores LLM, orquestrador, ferramentas, gerenciador de contexto.
-- Configuração de chaves e modelos; guia de chave gratuita.
-- Sessão Zero, roteiro oculto, chat narrativo com streaming, rolagens honestas, cartões de evento, combate simplificado, Carta X, salvar/continuar, resumo final.
-- Persona Brom ajustada com sessões de *playtest*.
-- Bateria de cenários de teste com LLM falso (determinístico).
+- `packages/brom_ai`: clientes HTTPS com streaming SSE (Groq, Hugging Face, Anthropic), protocolo dual (*tool calling* nativo + fallback JSON), *backoff* 429, contador de tokens e `ContextBuilder` enxuto.
+- Tela de **Chaves e Modelos de IA** em Configurações (`flutter_secure_storage`, teste de conexão, guia de chave gratuita e aviso Web).
+- Ferramentas determinísticas **somente leitura** (`lookup_srd`, `inspect_character`, `inspect_campaign`, `preview_progression`) conectadas ao SRD 5.1, pacotes ativos, ficha calculada e campanhas.
+- **Modo Conselheiro** na aba Brom (+ atalhos na Ficha e na Campanha) com histórico salvo por consulta.
+
+**Pronto quando:** o jogador configura uma chave, consulta regras do SRD, recebe dicas táticas/de sinergia sobre o personagem/campanha e discute rotas de avanço sem alterar a ficha automaticamente.
+
+## M6B · Brom One-shot
+
+- Sessão Zero, roteiro oculto, chat narrativo com streaming, rolagens honestas, cartões de evento com Desfazer, combate simplificado, Carta X, companheiro PNJ, salvar/continuar, resumo final e exportação em Markdown.
+- Persona Brom ajustada com sessões de *playtest* e bateria determinística com `FakeLlmProvider`.
 
 **Pronto quando:** cada jogador do grupo completa uma one-shot curta sem intervenção manual na ficha.
 

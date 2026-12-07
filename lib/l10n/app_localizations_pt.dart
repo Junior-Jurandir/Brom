@@ -1451,7 +1451,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abrir a mesa do Mestre IA e iniciar uma aventura.';
 
   @override
-  String get bromTitle => 'Brom · Mestre IA';
+  String get bromTitle => 'Brom · Mestre e Conselheiro';
 
   @override
   String get bromQuote =>
@@ -1459,7 +1459,165 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bromSetupHint =>
-      'As sessões solo com o Brom e a configuração de chaves (Groq, Hugging Face e Anthropic) entram no marco M6.';
+      'Converse com o Brom para tirar dúvidas do SRD 5.1, receber dicas para sua ficha ou analisar rotas de avanço e sinergia da campanha.';
+
+  @override
+  String get bromConfigureAiAction => 'Configurar chaves de IA';
+
+  @override
+  String bromActiveProviderLabel(String provider, String model) {
+    return 'Provedor ativo: $provider · $model';
+  }
+
+  @override
+  String get bromNoKeyBanner =>
+      'Configure sua chave gratuita (Groq, Hugging Face ou Anthropic) para conversar com o Brom.';
+
+  @override
+  String get bromAdvisorSectionTitle => 'Conselheiro da Mesa';
+
+  @override
+  String get bromAdvisorNewButton => 'Nova consulta';
+
+  @override
+  String get bromAdvisorEmpty =>
+      'Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.';
+
+  @override
+  String get bromOneShotSoonTitle =>
+      'One-shot Solo com o Brom (em breve no M6B)';
+
+  @override
+  String get bromOneShotSoonBody =>
+      'Aventuras completas com Sessão Zero, roteiro oculto, rolagens honestas, combate em teatro da mente e Carta X entram na próxima etapa.';
+
+  @override
+  String get bromAdvisorTitle => 'Brom · Conselheiro';
+
+  @override
+  String get bromAdvisorNewTitle => 'Nova consulta';
+
+  @override
+  String get bromAdvisorAskShortcut => 'Pedir dica ao Brom';
+
+  @override
+  String get bromAdvisorCharacterLabel => 'Personagem';
+
+  @override
+  String get bromAdvisorCampaignLabel => 'Campanha';
+
+  @override
+  String get bromAdvisorNoneSelected => 'Nenhum';
+
+  @override
+  String get bromAdvisorReadOnlyNotice =>
+      'Modo somente leitura: o Brom consulta o SRD, sua ficha e a campanha sem alterar dados.';
+
+  @override
+  String get bromAdvisorInputHint =>
+      'Pergunte sobre táticas, magias, multiclasse ou regras...';
+
+  @override
+  String bromAdvisorConsultingTool(String tool) {
+    return 'Consultando: $tool...';
+  }
+
+  @override
+  String get bromAdvisorToolsUsedPrefix => 'Fontes consultadas';
+
+  @override
+  String bromAdvisorTokensLabel(int tokens) {
+    return '$tokens tokens';
+  }
+
+  @override
+  String get bromAdvisorTokenLimitWarning =>
+      'Sessão longa: próximo do limite confortável de planos gratuitos. Considere abrir uma nova consulta.';
+
+  @override
+  String get bromAdvisorOpenSettingsAction => 'Abrir chaves de IA';
+
+  @override
+  String get bromAdvisorStarterTactics =>
+      'Qual a melhor tática em combate para este personagem?';
+
+  @override
+  String get bromAdvisorStarterProgression =>
+      'Compare rotas de avanço ou multiclasse para os próximos níveis.';
+
+  @override
+  String get bromAdvisorStarterParty =>
+      'Analise a sinergia e lacunas do grupo desta campanha.';
+
+  @override
+  String get bromAdvisorStarterSrd =>
+      'Quais magias ou itens do SRD 5.1 combinam com meu estilo de jogo?';
+
+  @override
+  String get settingsAiTile => 'Chaves e modelos de IA (Brom)';
+
+  @override
+  String get settingsAiTileSubtitle => 'Groq, Hugging Face, Anthropic · BYOK';
+
+  @override
+  String get aiSettingsTitle => 'Chaves e Modelos de IA';
+
+  @override
+  String get aiSettingsProviderLabel => 'Provedor padrão';
+
+  @override
+  String aiSettingsKeySavedMask(String masked) {
+    return 'Chave salva: $masked';
+  }
+
+  @override
+  String get aiSettingsKeyMissing =>
+      'Nenhuma chave configurada para este provedor.';
+
+  @override
+  String get aiSettingsKeyFieldLabel => 'Chave de API';
+
+  @override
+  String get aiSettingsKeySaveAction => 'Salvar chave';
+
+  @override
+  String get aiSettingsKeySavedSnackbar =>
+      'Chave salva em armazenamento seguro.';
+
+  @override
+  String get aiSettingsKeyDeletedSnackbar => 'Chave removida.';
+
+  @override
+  String get aiSettingsModelLabel => 'Modelo recomendado';
+
+  @override
+  String get aiSettingsCustomModelLabel => 'ID personalizado do modelo';
+
+  @override
+  String get aiSettingsNativeToolsLabel =>
+      'Usar tool calling nativo (desative se o modelo falhar nas consultas)';
+
+  @override
+  String get aiSettingsTestConnection => 'Testar conexão';
+
+  @override
+  String get aiSettingsWebWarning =>
+      'No navegador (Web), a chave é cifrada com WebCrypto e guardada localmente no armazenamento do navegador; evite usar em computadores públicos.';
+
+  @override
+  String get aiSettingsGuideTitle => 'Como gerar uma chave gratuita';
+
+  @override
+  String get aiSettingsGuideGroq =>
+      '1. Acesse console.groq.com/keys\n2. Crie uma conta gratuita e clique em Create API Key.\n3. Cole a chave aqui (começa com gsk_). Planos gratuitos oferecem cota diária generosa para Llama e Qwen.';
+
+  @override
+  String get aiSettingsGuideHf =>
+      '1. Acesse huggingface.co/settings/tokens\n2. Gere um token Fine-grained com permissão de \"Make calls to Inference Providers\".\n3. Cole o token aqui (começa com hf_).';
+
+  @override
+  String get aiSettingsGuideAnthropic =>
+      '1. Acesse console.anthropic.com/settings/keys\n2. Crie uma chave de API (começa com sk-ant-).\n3. Exige créditos pré-pagos na conta Anthropic.';
 
   @override
   String get settingsTitle => 'Configurações';
@@ -1650,7 +1808,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre o Brom';
 
   @override
-  String get aboutVersionLabel => 'Versão 0.5.0 (Marco M5 · Campanhas)';
+  String get aboutVersionLabel =>
+      'Versão 0.6.0 (Marco M6A · Base de IA e Brom Conselheiro)';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

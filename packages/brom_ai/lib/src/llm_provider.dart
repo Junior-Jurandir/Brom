@@ -13,12 +13,47 @@ enum LlmProviderId {
 /// Role of a message sent to or received from an LLM provider.
 enum LlmRole { system, user, assistant, tool }
 
+/// JSON-Schema tool specification passed to native tool-calling models.
+class LlmToolDefinition {
+  const LlmToolDefinition({
+    required this.name,
+    required this.description,
+    required this.parametersSchema,
+  });
+
+  final String name;
+  final String description;
+  final Map<String, Object?> parametersSchema;
+}
+
+/// Tool invocation requested by an LLM turn.
+class LlmToolCall {
+  const LlmToolCall({
+    required this.id,
+    required this.name,
+    required this.arguments,
+  });
+
+  final String id;
+  final String name;
+  final Map<String, Object?> arguments;
+}
+
 /// Single chat message in a provider-agnostic format.
 class LlmMessage {
-  const LlmMessage({required this.role, required this.content});
+  const LlmMessage({
+    required this.role,
+    required this.content,
+    this.toolCallId,
+    this.toolName,
+    this.toolCalls = const [],
+  });
 
   final LlmRole role;
   final String content;
+  final String? toolCallId;
+  final String? toolName;
+  final List<LlmToolCall> toolCalls;
 }
 
 /// Model metadata surfaced in Settings.
@@ -42,6 +77,8 @@ class LlmRequest {
     required this.messages,
     this.temperature = 0.7,
     this.maxOutputTokens = 1024,
+    this.tools = const [],
+    this.useNativeTools = false,
   });
 
   final String apiKey;
@@ -49,6 +86,8 @@ class LlmRequest {
   final List<LlmMessage> messages;
   final double temperature;
   final int maxOutputTokens;
+  final List<LlmToolDefinition> tools;
+  final bool useNativeTools;
 }
 
 /// Incremental streaming event from an [LlmProvider].
@@ -66,11 +105,13 @@ class LlmTurnCompleted extends LlmStreamEvent {
     required this.fullText,
     this.estimatedInputTokens = 0,
     this.estimatedOutputTokens = 0,
+    this.toolCalls = const [],
   });
 
   final String fullText;
   final int estimatedInputTokens;
   final int estimatedOutputTokens;
+  final List<LlmToolCall> toolCalls;
 }
 
 class LlmStreamError extends LlmStreamEvent {
@@ -100,8 +141,17 @@ class LlmFailure implements Exception {
 
 /// Non-streaming JSON response wrapper.
 class LlmResponse {
-  const LlmResponse({required this.text});
+  const LlmResponse({
+    required this.text,
+    this.estimatedInputTokens = 0,
+    this.estimatedOutputTokens = 0,
+    this.toolCalls = const [],
+  });
+
   final String text;
+  final int estimatedInputTokens;
+  final int estimatedOutputTokens;
+  final List<LlmToolCall> toolCalls;
 }
 
 /// Result of a provider connection test in Settings.
@@ -119,3 +169,6 @@ abstract interface class LlmProvider {
   Future<LlmResponse> generateJson(LlmRequest request);
   Future<ConnectionCheck> testConnection(String apiKey, String model);
 }
+
+/// Helper to estimate token count cleanly (~4 chars per token).
+int estimateTokenCount(String text) => (text.length + 3) ~/ 4;

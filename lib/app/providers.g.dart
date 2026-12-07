@@ -1008,6 +1008,264 @@ final class BackupReminderProvider
 
 String _$backupReminderHash() => r'f0c5872b633481a21908f59f5f15a027eac07261';
 
+@ProviderFor(llmProviderFactory)
+final llmProviderFactoryProvider = LlmProviderFactoryProvider._();
+
+final class LlmProviderFactoryProvider
+    extends
+        $FunctionalProvider<
+          LlmProviderFactory,
+          LlmProviderFactory,
+          LlmProviderFactory
+        >
+    with $Provider<LlmProviderFactory> {
+  LlmProviderFactoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'llmProviderFactoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$llmProviderFactoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LlmProviderFactory> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LlmProviderFactory create(Ref ref) {
+    return llmProviderFactory(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LlmProviderFactory value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LlmProviderFactory>(value),
+    );
+  }
+}
+
+String _$llmProviderFactoryHash() =>
+    r'd1174753c5a7c276ebd8de510c0f851fafc2fb0f';
+
+@ProviderFor(advisorRepository)
+final advisorRepositoryProvider = AdvisorRepositoryProvider._();
+
+final class AdvisorRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AdvisorRepository,
+          AdvisorRepository,
+          AdvisorRepository
+        >
+    with $Provider<AdvisorRepository> {
+  AdvisorRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'advisorRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$advisorRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AdvisorRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AdvisorRepository create(Ref ref) {
+    return advisorRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AdvisorRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AdvisorRepository>(value),
+    );
+  }
+}
+
+String _$advisorRepositoryHash() => r'3798d2df32e1a0222f39e128c91c959a038c24b0';
+
+@ProviderFor(advisorThreads)
+final advisorThreadsProvider = AdvisorThreadsProvider._();
+
+final class AdvisorThreadsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<AdvisorThreadSummary>>,
+          List<AdvisorThreadSummary>,
+          Stream<List<AdvisorThreadSummary>>
+        >
+    with
+        $FutureModifier<List<AdvisorThreadSummary>>,
+        $StreamProvider<List<AdvisorThreadSummary>> {
+  AdvisorThreadsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'advisorThreadsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$advisorThreadsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<AdvisorThreadSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<AdvisorThreadSummary>> create(Ref ref) {
+    return advisorThreads(ref);
+  }
+}
+
+String _$advisorThreadsHash() => r'd0ed96ee7b89f1762b8d33d942f99db7e1bdc15e';
+
+@ProviderFor(advisorThreadById)
+final advisorThreadByIdProvider = AdvisorThreadByIdFamily._();
+
+final class AdvisorThreadByIdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<AdvisorThreadDocument?>,
+          AdvisorThreadDocument?,
+          Stream<AdvisorThreadDocument?>
+        >
+    with
+        $FutureModifier<AdvisorThreadDocument?>,
+        $StreamProvider<AdvisorThreadDocument?> {
+  AdvisorThreadByIdProvider._({
+    required AdvisorThreadByIdFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'advisorThreadByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$advisorThreadByIdHash();
+
+  @override
+  String toString() {
+    return r'advisorThreadByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<AdvisorThreadDocument?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<AdvisorThreadDocument?> create(Ref ref) {
+    final argument = this.argument as String;
+    return advisorThreadById(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AdvisorThreadByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$advisorThreadByIdHash() => r'cefdb689fc65a8eafd942853c074b75e5920bff0';
+
+final class AdvisorThreadByIdFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<AdvisorThreadDocument?>, String> {
+  AdvisorThreadByIdFamily._()
+    : super(
+        retry: null,
+        name: r'advisorThreadByIdProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  AdvisorThreadByIdProvider call(String id) =>
+      AdvisorThreadByIdProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'advisorThreadByIdProvider';
+}
+
+@ProviderFor(AiConfigController)
+final aiConfigControllerProvider = AiConfigControllerProvider._();
+
+final class AiConfigControllerProvider
+    extends $AsyncNotifierProvider<AiConfigController, AiConfigState> {
+  AiConfigControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'aiConfigControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$aiConfigControllerHash();
+
+  @$internal
+  @override
+  AiConfigController create() => AiConfigController();
+}
+
+String _$aiConfigControllerHash() =>
+    r'16127964665281696b5ca38b18610dc16b1c6f0d';
+
+abstract class _$AiConfigController extends $AsyncNotifier<AiConfigState> {
+  FutureOr<AiConfigState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<AiConfigState>, AiConfigState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<AiConfigState>, AiConfigState>,
+              AsyncValue<AiConfigState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(ThemeModeController)
 final themeModeControllerProvider = ThemeModeControllerProvider._();
 

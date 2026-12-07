@@ -114,6 +114,21 @@ class CampaignNotes extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Persisted Brom Conselheiro consultation threads (`RF-BRM-018`).
+class AdvisorThreads extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get characterId => text().nullable()();
+  TextColumn get campaignId => text().nullable()();
+  TextColumn get messagesJson => text()();
+  IntColumn get totalInputTokens => integer().withDefault(const Constant(0))();
+  IntColumn get totalOutputTokens => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     AppSettings,
@@ -125,6 +140,7 @@ class CampaignNotes extends Table {
     CampaignCharacters,
     SessionLogs,
     CampaignNotes,
+    AdvisorThreads,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -134,7 +150,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -155,6 +171,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(campaignCharacters);
         await m.createTable(sessionLogs);
         await m.createTable(campaignNotes);
+      }
+      if (from < 5) {
+        await m.createTable(advisorThreads);
       }
     },
   );

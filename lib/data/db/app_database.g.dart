@@ -3462,6 +3462,536 @@ class CampaignNotesCompanion extends UpdateCompanion<CampaignNote> {
   }
 }
 
+class $AdvisorThreadsTable extends AdvisorThreads
+    with TableInfo<$AdvisorThreadsTable, AdvisorThread> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AdvisorThreadsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _characterIdMeta = const VerificationMeta(
+    'characterId',
+  );
+  @override
+  late final GeneratedColumn<String> characterId = GeneratedColumn<String>(
+    'character_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _messagesJsonMeta = const VerificationMeta(
+    'messagesJson',
+  );
+  @override
+  late final GeneratedColumn<String> messagesJson = GeneratedColumn<String>(
+    'messages_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalInputTokensMeta = const VerificationMeta(
+    'totalInputTokens',
+  );
+  @override
+  late final GeneratedColumn<int> totalInputTokens = GeneratedColumn<int>(
+    'total_input_tokens',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _totalOutputTokensMeta = const VerificationMeta(
+    'totalOutputTokens',
+  );
+  @override
+  late final GeneratedColumn<int> totalOutputTokens = GeneratedColumn<int>(
+    'total_output_tokens',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    characterId,
+    campaignId,
+    messagesJson,
+    totalInputTokens,
+    totalOutputTokens,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'advisor_threads';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AdvisorThread> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('character_id')) {
+      context.handle(
+        _characterIdMeta,
+        characterId.isAcceptableOrUnknown(
+          data['character_id']!,
+          _characterIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    }
+    if (data.containsKey('messages_json')) {
+      context.handle(
+        _messagesJsonMeta,
+        messagesJson.isAcceptableOrUnknown(
+          data['messages_json']!,
+          _messagesJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_messagesJsonMeta);
+    }
+    if (data.containsKey('total_input_tokens')) {
+      context.handle(
+        _totalInputTokensMeta,
+        totalInputTokens.isAcceptableOrUnknown(
+          data['total_input_tokens']!,
+          _totalInputTokensMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_output_tokens')) {
+      context.handle(
+        _totalOutputTokensMeta,
+        totalOutputTokens.isAcceptableOrUnknown(
+          data['total_output_tokens']!,
+          _totalOutputTokensMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AdvisorThread map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AdvisorThread(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      characterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}character_id'],
+      ),
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      ),
+      messagesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}messages_json'],
+      )!,
+      totalInputTokens: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_input_tokens'],
+      )!,
+      totalOutputTokens: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_output_tokens'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AdvisorThreadsTable createAlias(String alias) {
+    return $AdvisorThreadsTable(attachedDatabase, alias);
+  }
+}
+
+class AdvisorThread extends DataClass implements Insertable<AdvisorThread> {
+  final String id;
+  final String title;
+  final String? characterId;
+  final String? campaignId;
+  final String messagesJson;
+  final int totalInputTokens;
+  final int totalOutputTokens;
+  final DateTime updatedAt;
+  const AdvisorThread({
+    required this.id,
+    required this.title,
+    this.characterId,
+    this.campaignId,
+    required this.messagesJson,
+    required this.totalInputTokens,
+    required this.totalOutputTokens,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || characterId != null) {
+      map['character_id'] = Variable<String>(characterId);
+    }
+    if (!nullToAbsent || campaignId != null) {
+      map['campaign_id'] = Variable<String>(campaignId);
+    }
+    map['messages_json'] = Variable<String>(messagesJson);
+    map['total_input_tokens'] = Variable<int>(totalInputTokens);
+    map['total_output_tokens'] = Variable<int>(totalOutputTokens);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  AdvisorThreadsCompanion toCompanion(bool nullToAbsent) {
+    return AdvisorThreadsCompanion(
+      id: Value(id),
+      title: Value(title),
+      characterId: characterId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(characterId),
+      campaignId: campaignId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(campaignId),
+      messagesJson: Value(messagesJson),
+      totalInputTokens: Value(totalInputTokens),
+      totalOutputTokens: Value(totalOutputTokens),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AdvisorThread.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AdvisorThread(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      characterId: serializer.fromJson<String?>(json['characterId']),
+      campaignId: serializer.fromJson<String?>(json['campaignId']),
+      messagesJson: serializer.fromJson<String>(json['messagesJson']),
+      totalInputTokens: serializer.fromJson<int>(json['totalInputTokens']),
+      totalOutputTokens: serializer.fromJson<int>(json['totalOutputTokens']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'characterId': serializer.toJson<String?>(characterId),
+      'campaignId': serializer.toJson<String?>(campaignId),
+      'messagesJson': serializer.toJson<String>(messagesJson),
+      'totalInputTokens': serializer.toJson<int>(totalInputTokens),
+      'totalOutputTokens': serializer.toJson<int>(totalOutputTokens),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  AdvisorThread copyWith({
+    String? id,
+    String? title,
+    Value<String?> characterId = const Value.absent(),
+    Value<String?> campaignId = const Value.absent(),
+    String? messagesJson,
+    int? totalInputTokens,
+    int? totalOutputTokens,
+    DateTime? updatedAt,
+  }) => AdvisorThread(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    characterId: characterId.present ? characterId.value : this.characterId,
+    campaignId: campaignId.present ? campaignId.value : this.campaignId,
+    messagesJson: messagesJson ?? this.messagesJson,
+    totalInputTokens: totalInputTokens ?? this.totalInputTokens,
+    totalOutputTokens: totalOutputTokens ?? this.totalOutputTokens,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AdvisorThread copyWithCompanion(AdvisorThreadsCompanion data) {
+    return AdvisorThread(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      characterId: data.characterId.present
+          ? data.characterId.value
+          : this.characterId,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      messagesJson: data.messagesJson.present
+          ? data.messagesJson.value
+          : this.messagesJson,
+      totalInputTokens: data.totalInputTokens.present
+          ? data.totalInputTokens.value
+          : this.totalInputTokens,
+      totalOutputTokens: data.totalOutputTokens.present
+          ? data.totalOutputTokens.value
+          : this.totalOutputTokens,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdvisorThread(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('characterId: $characterId, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('messagesJson: $messagesJson, ')
+          ..write('totalInputTokens: $totalInputTokens, ')
+          ..write('totalOutputTokens: $totalOutputTokens, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    characterId,
+    campaignId,
+    messagesJson,
+    totalInputTokens,
+    totalOutputTokens,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AdvisorThread &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.characterId == this.characterId &&
+          other.campaignId == this.campaignId &&
+          other.messagesJson == this.messagesJson &&
+          other.totalInputTokens == this.totalInputTokens &&
+          other.totalOutputTokens == this.totalOutputTokens &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AdvisorThreadsCompanion extends UpdateCompanion<AdvisorThread> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<String?> characterId;
+  final Value<String?> campaignId;
+  final Value<String> messagesJson;
+  final Value<int> totalInputTokens;
+  final Value<int> totalOutputTokens;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const AdvisorThreadsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.characterId = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.messagesJson = const Value.absent(),
+    this.totalInputTokens = const Value.absent(),
+    this.totalOutputTokens = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AdvisorThreadsCompanion.insert({
+    required String id,
+    required String title,
+    this.characterId = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    required String messagesJson,
+    this.totalInputTokens = const Value.absent(),
+    this.totalOutputTokens = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       messagesJson = Value(messagesJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<AdvisorThread> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? characterId,
+    Expression<String>? campaignId,
+    Expression<String>? messagesJson,
+    Expression<int>? totalInputTokens,
+    Expression<int>? totalOutputTokens,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (characterId != null) 'character_id': characterId,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (messagesJson != null) 'messages_json': messagesJson,
+      if (totalInputTokens != null) 'total_input_tokens': totalInputTokens,
+      if (totalOutputTokens != null) 'total_output_tokens': totalOutputTokens,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AdvisorThreadsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<String?>? characterId,
+    Value<String?>? campaignId,
+    Value<String>? messagesJson,
+    Value<int>? totalInputTokens,
+    Value<int>? totalOutputTokens,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AdvisorThreadsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      characterId: characterId ?? this.characterId,
+      campaignId: campaignId ?? this.campaignId,
+      messagesJson: messagesJson ?? this.messagesJson,
+      totalInputTokens: totalInputTokens ?? this.totalInputTokens,
+      totalOutputTokens: totalOutputTokens ?? this.totalOutputTokens,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (characterId.present) {
+      map['character_id'] = Variable<String>(characterId.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (messagesJson.present) {
+      map['messages_json'] = Variable<String>(messagesJson.value);
+    }
+    if (totalInputTokens.present) {
+      map['total_input_tokens'] = Variable<int>(totalInputTokens.value);
+    }
+    if (totalOutputTokens.present) {
+      map['total_output_tokens'] = Variable<int>(totalOutputTokens.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdvisorThreadsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('characterId: $characterId, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('messagesJson: $messagesJson, ')
+          ..write('totalInputTokens: $totalInputTokens, ')
+          ..write('totalOutputTokens: $totalOutputTokens, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3475,6 +4005,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $CampaignCharactersTable(this);
   late final $SessionLogsTable sessionLogs = $SessionLogsTable(this);
   late final $CampaignNotesTable campaignNotes = $CampaignNotesTable(this);
+  late final $AdvisorThreadsTable advisorThreads = $AdvisorThreadsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3489,6 +4020,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     campaignCharacters,
     sessionLogs,
     campaignNotes,
+    advisorThreads,
   ];
 }
 
@@ -5455,6 +5987,284 @@ typedef $$CampaignNotesTableProcessedTableManager =
       CampaignNote,
       PrefetchHooks Function()
     >;
+typedef $$AdvisorThreadsTableCreateCompanionBuilder =
+    AdvisorThreadsCompanion Function({
+      required String id,
+      required String title,
+      Value<String?> characterId,
+      Value<String?> campaignId,
+      required String messagesJson,
+      Value<int> totalInputTokens,
+      Value<int> totalOutputTokens,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$AdvisorThreadsTableUpdateCompanionBuilder =
+    AdvisorThreadsCompanion Function({
+      Value<String> id,
+      Value<String> title,
+      Value<String?> characterId,
+      Value<String?> campaignId,
+      Value<String> messagesJson,
+      Value<int> totalInputTokens,
+      Value<int> totalOutputTokens,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$AdvisorThreadsTableFilterComposer
+    extends Composer<_$AppDatabase, $AdvisorThreadsTable> {
+  $$AdvisorThreadsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get messagesJson => $composableBuilder(
+    column: $table.messagesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalInputTokens => $composableBuilder(
+    column: $table.totalInputTokens,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalOutputTokens => $composableBuilder(
+    column: $table.totalOutputTokens,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AdvisorThreadsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AdvisorThreadsTable> {
+  $$AdvisorThreadsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get messagesJson => $composableBuilder(
+    column: $table.messagesJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalInputTokens => $composableBuilder(
+    column: $table.totalInputTokens,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalOutputTokens => $composableBuilder(
+    column: $table.totalOutputTokens,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AdvisorThreadsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AdvisorThreadsTable> {
+  $$AdvisorThreadsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get messagesJson => $composableBuilder(
+    column: $table.messagesJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalInputTokens => $composableBuilder(
+    column: $table.totalInputTokens,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalOutputTokens => $composableBuilder(
+    column: $table.totalOutputTokens,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AdvisorThreadsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AdvisorThreadsTable,
+          AdvisorThread,
+          $$AdvisorThreadsTableFilterComposer,
+          $$AdvisorThreadsTableOrderingComposer,
+          $$AdvisorThreadsTableAnnotationComposer,
+          $$AdvisorThreadsTableCreateCompanionBuilder,
+          $$AdvisorThreadsTableUpdateCompanionBuilder,
+          (
+            AdvisorThread,
+            BaseReferences<_$AppDatabase, $AdvisorThreadsTable, AdvisorThread>,
+          ),
+          AdvisorThread,
+          PrefetchHooks Function()
+        > {
+  $$AdvisorThreadsTableTableManager(
+    _$AppDatabase db,
+    $AdvisorThreadsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AdvisorThreadsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AdvisorThreadsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AdvisorThreadsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> characterId = const Value.absent(),
+                Value<String?> campaignId = const Value.absent(),
+                Value<String> messagesJson = const Value.absent(),
+                Value<int> totalInputTokens = const Value.absent(),
+                Value<int> totalOutputTokens = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AdvisorThreadsCompanion(
+                id: id,
+                title: title,
+                characterId: characterId,
+                campaignId: campaignId,
+                messagesJson: messagesJson,
+                totalInputTokens: totalInputTokens,
+                totalOutputTokens: totalOutputTokens,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                Value<String?> characterId = const Value.absent(),
+                Value<String?> campaignId = const Value.absent(),
+                required String messagesJson,
+                Value<int> totalInputTokens = const Value.absent(),
+                Value<int> totalOutputTokens = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AdvisorThreadsCompanion.insert(
+                id: id,
+                title: title,
+                characterId: characterId,
+                campaignId: campaignId,
+                messagesJson: messagesJson,
+                totalInputTokens: totalInputTokens,
+                totalOutputTokens: totalOutputTokens,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AdvisorThreadsTable, AdvisorThread>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AdvisorThreadsTable,
+                    AdvisorThread
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AdvisorThreadsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AdvisorThreadsTable,
+      AdvisorThread,
+      $$AdvisorThreadsTableFilterComposer,
+      $$AdvisorThreadsTableOrderingComposer,
+      $$AdvisorThreadsTableAnnotationComposer,
+      $$AdvisorThreadsTableCreateCompanionBuilder,
+      $$AdvisorThreadsTableUpdateCompanionBuilder,
+      (
+        AdvisorThread,
+        BaseReferences<_$AppDatabase, $AdvisorThreadsTable, AdvisorThread>,
+      ),
+      AdvisorThread,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5477,4 +6287,6 @@ class $AppDatabaseManager {
       $$SessionLogsTableTableManager(_db, _db.sessionLogs);
   $$CampaignNotesTableTableManager get campaignNotes =>
       $$CampaignNotesTableTableManager(_db, _db.campaignNotes);
+  $$AdvisorThreadsTableTableManager get advisorThreads =>
+      $$AdvisorThreadsTableTableManager(_db, _db.advisorThreads);
 }

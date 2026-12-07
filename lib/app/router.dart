@@ -1,5 +1,6 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/app/shell/app_shell.dart';
+import 'package:brom/features/brom/presentation/advisor_chat_screen.dart';
 import 'package:brom/features/brom/presentation/brom_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaign_detail_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaign_editor_screen.dart';
@@ -17,6 +18,7 @@ import 'package:brom/features/compendium/presentation/spell_editor_screen.dart';
 import 'package:brom/features/home/presentation/home_screen.dart';
 import 'package:brom/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:brom/features/settings/presentation/about_screen.dart';
+import 'package:brom/features/settings/presentation/ai_settings_screen.dart';
 import 'package:brom/features/settings/presentation/settings_screen.dart';
 import 'package:brom/features/sources/presentation/sources_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -101,6 +103,26 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
         parentNavigatorKey: _rootNavigatorKey,
         path: '/settings',
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/settings/ai',
+        builder: (context, state) => const AiSettingsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/brom/advisor/new',
+        builder: (context, state) => AdvisorChatScreen(
+          initialCharacterId: state.uri.queryParameters['characterId'],
+          initialCampaignId: state.uri.queryParameters['campaignId'],
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/brom/advisor/:threadId',
+        builder: (context, state) => AdvisorChatScreen(
+          threadId: Uri.decodeComponent(state.pathParameters['threadId']!),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,

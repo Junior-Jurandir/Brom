@@ -142,34 +142,43 @@ Detalhes técnicos: [05-exportacao-importacao.md](../tecnico/05-exportacao-impor
 | RF-EXP-005 | Compartilhar arquivos exportados pelo menu de compartilhamento nativo (Android) ou download (Web). | M | M4 |
 | RF-EXP-006 | **Backup completo** (todos os personagens, campanhas, conteúdo personalizado, aventuras do Brom, configurações *exceto* chaves de API) em um arquivo; e restauração. | M | M4 |
 | RF-EXP-007 | Lembrete periódico de backup (especialmente na Web, onde limpar dados do navegador apaga tudo). | S | M4 |
-| RF-EXP-008 | Exportar log de aventura do Brom em Markdown. | S | M6 |
+| RF-EXP-008 | Exportar log de aventura do Brom em Markdown. | S | M6B |
 
 ---
 
 ## 7. Brom, Mestre de RPG com IA (`BRM`)
 
-Detalhes: [06-brom-mestre-ia.md](../tecnico/06-brom-mestre-ia.md).
+Detalhes: [06-brom-mestre-ia.md](../tecnico/06-brom-mestre-ia.md) · [ADR 0008](../adr/0008-brom-conselheiro-e-contexto-srd-campanha.md).
 
-### 7.1 One-shot (MVP)
+### 7.1 Conselheiro da Mesa (somente leitura)
 
 | ID | Requisito | Prior. | Marco |
 |---|---|---|---|
-| RF-BRM-001 | Iniciar one-shot escolhendo um personagem salvo (1 jogador, 1 personagem). | M | M6 |
-| RF-BRM-002 | **Sessão Zero** rápida: tom (heroico, sombrio, cômico, investigativo), duração estimada (curta ~30 min / média ~1 h / longa ~2 h), temas a evitar (*linhas*) e temas a tratar com cuidado (*véus*). | M | M6 |
-| RF-BRM-003 | Brom gera um **roteiro oculto** da aventura (gancho, cenas, PNJs, encontros com monstros do SRD, segredos, recompensas) adequado ao nível do personagem. | M | M6 |
-| RF-BRM-004 | Interface de chat narrativo com *streaming* do texto, ações rápidas sugeridas e campo livre. | M | M6 |
-| RF-BRM-005 | **Rolagens honestas:** quando um teste é necessário, o app pede a rolagem ao jogador, que escolhe *rolar no app* ou *informar resultado de dado físico*. Rolagens de PNJs/monstros são feitas pelo app e exibidas. | M | M6 |
-| RF-BRM-006 | Ficha integrada: dano, cura, espaços de magia, itens ganhos/perdidos, condições e XP são aplicados na ficha **real** via ferramentas do app e exibidos como "cartões de evento". | M | M6 |
-| RF-BRM-007 | Combate simplificado (teatro da mente): iniciativa, turnos, PV de monstros, condições, controlados pelo app. | M | M6 |
-| RF-BRM-008 | Desfazer o último evento de estado (ex.: dano aplicado errado). | S | M6 |
-| RF-BRM-009 | Botão **Carta X**: Brom interrompe, ajusta a cena e evita o tema. | M | M6 |
-| RF-BRM-010 | Salvar e continuar a aventura depois (estado persistido localmente). | M | M6 |
-| RF-BRM-011 | Ao final: resumo da aventura, recompensas aplicadas e opção de exportar o log. | M | M6 |
-| RF-BRM-012 | Opção de companheiro PNJ controlado pelo Brom para jogos solo em níveis baixos. | S | M6 |
-| RF-BRM-013 | Mostrar consumo estimado de tokens da sessão e alertar sobre limites do plano gratuito. | S | M6 |
-| RF-BRM-014 | Modo "dados visíveis/ocultos": mostrar ou não a CD dos testes ao jogador. | C | M6 |
+| RF-BRM-015 | Modo **Conselheiro** somente leitura com consulta ao **SRD 5.1** (e pacotes ativos), à ficha do personagem e aos dados da campanha. | M | M6A |
+| RF-BRM-016 | Dar dicas táticas de uso da ficha (recursos, magias, ataques) e sinergia com o grupo (incluindo fichas de referência) quando solicitado, sem alterar dados automaticamente. | M | M6A |
+| RF-BRM-017 | Simular e discutir rotas de avanço de nível, pré-requisitos de multiclasse e magias elegíveis usando o motor determinístico (`dnd_rules`). | M | M6A |
+| RF-BRM-018 | Atalhos *"Pedir dica ao Brom"* na Ficha do Personagem e na tela de Campanha, com histórico persistido das consultas. | S | M6A |
 
-### 7.2 Campanhas com o Brom
+### 7.2 One-shot (MVP)
+
+| ID | Requisito | Prior. | Marco |
+|---|---|---|---|
+| RF-BRM-001 | Iniciar one-shot escolhendo um personagem salvo (1 jogador, 1 personagem). | M | M6B |
+| RF-BRM-002 | **Sessão Zero** rápida: tom (heroico, sombrio, cômico, investigativo), duração estimada (curta ~30 min / média ~1 h / longa ~2 h), temas a evitar (*linhas*) e temas a tratar com cuidado (*véus*). | M | M6B |
+| RF-BRM-003 | Brom gera um **roteiro oculto** da aventura (gancho, cenas, PNJs, encontros com monstros do SRD, segredos, recompensas) adequado ao nível do personagem. | M | M6B |
+| RF-BRM-004 | Interface de chat narrativo com *streaming* do texto, ações rápidas sugeridas e campo livre. | M | M6B |
+| RF-BRM-005 | **Rolagens honestas:** quando um teste é necessário, o app pede a rolagem ao jogador, que escolhe *rolar no app* ou *informar resultado de dado físico*. Rolagens de PNJs/monstros são feitas pelo app e exibidas. | M | M6B |
+| RF-BRM-006 | Ficha integrada: dano, cura, espaços de magia, itens ganhos/perdidos, condições e XP são aplicados na ficha **real** via ferramentas do app e exibidos como "cartões de evento". | M | M6B |
+| RF-BRM-007 | Combate simplificado (teatro da mente): iniciativa, turnos, PV de monstros, condições, controlados pelo app. | M | M6B |
+| RF-BRM-008 | Desfazer o último evento de estado (ex.: dano aplicado errado). | S | M6B |
+| RF-BRM-009 | Botão **Carta X**: Brom interrompe, ajusta a cena e evita o tema. | M | M6B |
+| RF-BRM-010 | Salvar e continuar a aventura depois (estado persistido localmente). | M | M6B |
+| RF-BRM-011 | Ao final: resumo da aventura, recompensas aplicadas e opção de exportar o log. | M | M6B |
+| RF-BRM-012 | Opção de companheiro PNJ controlado pelo Brom para jogos solo em níveis baixos. | S | M6B |
+| RF-BRM-013 | Mostrar consumo estimado de tokens da sessão e alertar sobre limites do plano gratuito. | S | M6A |
+| RF-BRM-014 | Modo "dados visíveis/ocultos": mostrar ou não a CD dos testes ao jogador. | C | M6B |
+
+### 7.3 Campanhas com o Brom
 
 | ID | Requisito | Prior. | Marco |
 |---|---|---|---|
@@ -185,9 +194,9 @@ Detalhes: [06-brom-mestre-ia.md](../tecnico/06-brom-mestre-ia.md).
 
 | ID | Requisito | Prior. | Marco |
 |---|---|---|---|
-| RF-CFG-001 | Cadastrar chave de API por provedor (**Groq**, **Hugging Face**, **Anthropic**), testar conexão e escolher provedor/modelo padrão do Brom. | M | M6 |
-| RF-CFG-002 | Chaves guardadas em armazenamento seguro; exibidas mascaradas; botão para apagar. | M | M6 |
-| RF-CFG-003 | Guia passo a passo (com links) de como gerar chave gratuita em cada provedor. | S | M6 |
+| RF-CFG-001 | Cadastrar chave de API por provedor (**Groq**, **Hugging Face**, **Anthropic**), testar conexão e escolher provedor/modelo padrão do Brom. | M | M6A |
+| RF-CFG-002 | Chaves guardadas em armazenamento seguro; exibidas mascaradas; botão para apagar. | M | M6A |
+| RF-CFG-003 | Guia passo a passo (com links) de como gerar chave gratuita em cada provedor. | S | M6A |
 | RF-CFG-004 | Tema claro/escuro/sistema; tamanho de fonte da narrativa. | S | M0 |
 | RF-CFG-005 | Unidades: métrico (padrão, 1,5 m por quadrado) ou imperial. | S | M1 |
 | RF-CFG-006 | Tela "Sobre": versão, licença CC-BY do SRD e créditos da tradução. | M | M1 |

@@ -37,7 +37,7 @@ O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; 
 
 ## 🚦 Status
 
-**Fase atual:** M5 (Campanhas) concluído — próximo marco: **M6 (Brom One-shot)**. Ver [Roadmap](docs/produto/04-roadmap.md).
+**Fase atual:** M6A (Base de IA e Brom Conselheiro) concluído — próximo marco: **M6B (Brom One-shot)**. Ver [Roadmap](docs/produto/04-roadmap.md).
 
 ## ⚖️ Licença e atribuição
 

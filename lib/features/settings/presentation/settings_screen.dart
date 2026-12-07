@@ -93,6 +93,16 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.vpn_key_outlined),
+              title: Text(l10n.settingsAiTile),
+              subtitle: Text(l10n.settingsAiTileSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/settings/ai'),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             l10n.settingsBackupSection,
             style: Theme.of(context).textTheme.titleMedium,

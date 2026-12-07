@@ -50,7 +50,13 @@ class CampaignDetailScreen extends ConsumerWidget {
                 ),
                 PopupMenuButton<String>(
                   onSelected: (action) async {
-                    if (action == 'edit') {
+                    if (action == 'ask_brom') {
+                      if (context.mounted) {
+                        await context.push(
+                          '/brom/advisor/new?campaignId=${Uri.encodeComponent(campaign.id)}',
+                        );
+                      }
+                    } else if (action == 'edit') {
                       if (context.mounted) {
                         await context.push(
                           '/campaigns/${Uri.encodeComponent(campaign.id)}/edit',
@@ -87,6 +93,10 @@ class CampaignDetailScreen extends ConsumerWidget {
                     }
                   },
                   itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: 'ask_brom',
+                      child: Text(l10n.bromAdvisorAskShortcut),
+                    ),
                     PopupMenuItem(value: 'edit', child: Text(l10n.commonEdit)),
                     PopupMenuItem(
                       value: 'delete',

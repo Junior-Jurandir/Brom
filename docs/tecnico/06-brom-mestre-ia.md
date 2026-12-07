@@ -1,6 +1,6 @@
 # 06 · Brom, Mestre de RPG com IA
 
-Este documento especifica o pacote **`packages/brom_ai`** e o funcionamento do Mestre de RPG com IA (**M6** para *one-shots* solo; **M7** para campanhas longas).
+Este documento especifica o pacote **`packages/brom_ai`** e o funcionamento do Brom com IA (**M6A** para infraestrutura BYOK + **Conselheiro** somente leitura; **M6B** para *one-shots* solo; **M7** para campanhas longas). Ver [ADR 0008](../adr/0008-brom-conselheiro-e-contexto-srd-campanha.md).
 
 ---
 
@@ -55,7 +55,10 @@ flowchart TD
 | `apply_condition` / `remove_condition` | `condition`, `duration?` | Atualiza condições na ficha. |
 | `take_rest` | `type: short | long` | Aplica regras de descanso (no curto, pergunta quais Dados de Vida gastar). |
 | `award_xp` | `amount`, `reason` | Soma XP na ficha (e avisa se atingiu novo nível). |
-| `lookup_srd` | `type: spell | item | monster | rule`, `query` | Consulta offline no `ContentIndex` para evitar alucinações de regras e monstros. |
+| `lookup_srd` | `type: spell \| item \| class \| race \| subclass \| background`, `query` | Consulta offline no `ContentIndex` ativo para evitar alucinações de regras, magias, itens e classes (**M6A**). |
+| `inspect_character` | `section: overview \| combat \| spells \| inventory \| progression` | Lê valores calculados em `dnd_rules` da ficha vinculada (**M6A**, somente leitura). |
+| `inspect_campaign` | `section: overview \| party \| sessions \| notes`, `query?` | Lê sinopse, grupo (incluindo fichas de referência), diário e registros da campanha (**M6A**, somente leitura). |
+| `preview_progression` | `targetClassId`, `levelsAhead?` | Simula rotas de avanço (1–3 níveis), pré-requisitos de multiclasse (`canMulticlass`) e magias elegíveis (`eligibleSpellsForClass`) sem editar a ficha (**M6A**). |
 | `combat_start` | `enemies: [{monsterRef, name, count}]` | Inicia combate simplificado (teatro da mente), rola iniciativa e cria barra de turnos (`RF-BRM-007`). |
 | `combat_next_turn` / `combat_damage_enemy` / `combat_end` | `enemyId?`, `amount?` | Avança turnos, controla PV de inimigos e encerra o encontro. |
 | `advance_scene` | `sceneId`, `summary` | Atualiza o estado do roteiro oculto (`worldState`). |
@@ -120,9 +123,14 @@ Nem todo modelo gratuito disponível no Groq ou Hugging Face executa *tool calli
 
 ---
 
-## 6. Ciclo de vida: One-shot (M6) e Campanha (M7)
+## 6. Ciclo de vida: Conselheiro (M6A), One-shot (M6B) e Campanha (M7)
 
-### 6.1 One-shot (M6)
+### 6.0 Modo Conselheiro (M6A, `RF-BRM-015`–`018`)
+
+- **Somente leitura:** o Brom pode responder dúvidas de regras no SRD 5.1 (e pacotes ativos), sugerir táticas com base nos recursos/magias/itens da ficha, analisar sinergia com o grupo da campanha (inclusive fichas de referência) e comparar rotas de avanço/multiclasse usando `preview_progression`, sem alterar ficha ou campanha.
+- Pode ser aberto diretamente pela aba **Brom** ou pelos atalhos *"Pedir dica ao Brom"* na Ficha e na Campanha, mantendo histórico salvo por consulta.
+
+### 6.1 One-shot (M6B)
 
 1. **Seleção de personagem** (`RF-BRM-001`): o jogador escolhe um personagem local (nível 1–20). Se nível 1–2 solo, o Brom oferece incluir um **companheiro PNJ** simples (`RF-BRM-012`) para equilibrar encontros.
 2. **Sessão Zero (`RF-BRM-002`):** tom (*heroico, sombrio, cômico, investigativo*), duração (*curta ~30 min / média ~1 h / longa ~2 h*), tema opcional do jogador, *linhas* e *véus*.

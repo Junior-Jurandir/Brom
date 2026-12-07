@@ -2650,7 +2650,7 @@ abstract class AppLocalizations {
   /// No description provided for @bromTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Brom · Mestre IA'**
+  /// **'Brom · Mestre e Conselheiro'**
   String get bromTitle;
 
   /// No description provided for @bromQuote.
@@ -2662,8 +2662,272 @@ abstract class AppLocalizations {
   /// No description provided for @bromSetupHint.
   ///
   /// In pt, this message translates to:
-  /// **'As sessões solo com o Brom e a configuração de chaves (Groq, Hugging Face e Anthropic) entram no marco M6.'**
+  /// **'Converse com o Brom para tirar dúvidas do SRD 5.1, receber dicas para sua ficha ou analisar rotas de avanço e sinergia da campanha.'**
   String get bromSetupHint;
+
+  /// No description provided for @bromConfigureAiAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurar chaves de IA'**
+  String get bromConfigureAiAction;
+
+  /// No description provided for @bromActiveProviderLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Provedor ativo: {provider} · {model}'**
+  String bromActiveProviderLabel(String provider, String model);
+
+  /// No description provided for @bromNoKeyBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configure sua chave gratuita (Groq, Hugging Face ou Anthropic) para conversar com o Brom.'**
+  String get bromNoKeyBanner;
+
+  /// No description provided for @bromAdvisorSectionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conselheiro da Mesa'**
+  String get bromAdvisorSectionTitle;
+
+  /// No description provided for @bromAdvisorNewButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova consulta'**
+  String get bromAdvisorNewButton;
+
+  /// No description provided for @bromAdvisorEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.'**
+  String get bromAdvisorEmpty;
+
+  /// No description provided for @bromOneShotSoonTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'One-shot Solo com o Brom (em breve no M6B)'**
+  String get bromOneShotSoonTitle;
+
+  /// No description provided for @bromOneShotSoonBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aventuras completas com Sessão Zero, roteiro oculto, rolagens honestas, combate em teatro da mente e Carta X entram na próxima etapa.'**
+  String get bromOneShotSoonBody;
+
+  /// No description provided for @bromAdvisorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brom · Conselheiro'**
+  String get bromAdvisorTitle;
+
+  /// No description provided for @bromAdvisorNewTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova consulta'**
+  String get bromAdvisorNewTitle;
+
+  /// No description provided for @bromAdvisorAskShortcut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pedir dica ao Brom'**
+  String get bromAdvisorAskShortcut;
+
+  /// No description provided for @bromAdvisorCharacterLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagem'**
+  String get bromAdvisorCharacterLabel;
+
+  /// No description provided for @bromAdvisorCampaignLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha'**
+  String get bromAdvisorCampaignLabel;
+
+  /// No description provided for @bromAdvisorNoneSelected.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum'**
+  String get bromAdvisorNoneSelected;
+
+  /// No description provided for @bromAdvisorReadOnlyNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo somente leitura: o Brom consulta o SRD, sua ficha e a campanha sem alterar dados.'**
+  String get bromAdvisorReadOnlyNotice;
+
+  /// No description provided for @bromAdvisorInputHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pergunte sobre táticas, magias, multiclasse ou regras...'**
+  String get bromAdvisorInputHint;
+
+  /// No description provided for @bromAdvisorConsultingTool.
+  ///
+  /// In pt, this message translates to:
+  /// **'Consultando: {tool}...'**
+  String bromAdvisorConsultingTool(String tool);
+
+  /// No description provided for @bromAdvisorToolsUsedPrefix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes consultadas'**
+  String get bromAdvisorToolsUsedPrefix;
+
+  /// No description provided for @bromAdvisorTokensLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'{tokens} tokens'**
+  String bromAdvisorTokensLabel(int tokens);
+
+  /// No description provided for @bromAdvisorTokenLimitWarning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão longa: próximo do limite confortável de planos gratuitos. Considere abrir uma nova consulta.'**
+  String get bromAdvisorTokenLimitWarning;
+
+  /// No description provided for @bromAdvisorOpenSettingsAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir chaves de IA'**
+  String get bromAdvisorOpenSettingsAction;
+
+  /// No description provided for @bromAdvisorStarterTactics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qual a melhor tática em combate para este personagem?'**
+  String get bromAdvisorStarterTactics;
+
+  /// No description provided for @bromAdvisorStarterProgression.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compare rotas de avanço ou multiclasse para os próximos níveis.'**
+  String get bromAdvisorStarterProgression;
+
+  /// No description provided for @bromAdvisorStarterParty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analise a sinergia e lacunas do grupo desta campanha.'**
+  String get bromAdvisorStarterParty;
+
+  /// No description provided for @bromAdvisorStarterSrd.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quais magias ou itens do SRD 5.1 combinam com meu estilo de jogo?'**
+  String get bromAdvisorStarterSrd;
+
+  /// No description provided for @settingsAiTile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chaves e modelos de IA (Brom)'**
+  String get settingsAiTile;
+
+  /// No description provided for @settingsAiTileSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Groq, Hugging Face, Anthropic · BYOK'**
+  String get settingsAiTileSubtitle;
+
+  /// No description provided for @aiSettingsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chaves e Modelos de IA'**
+  String get aiSettingsTitle;
+
+  /// No description provided for @aiSettingsProviderLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Provedor padrão'**
+  String get aiSettingsProviderLabel;
+
+  /// No description provided for @aiSettingsKeySavedMask.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave salva: {masked}'**
+  String aiSettingsKeySavedMask(String masked);
+
+  /// No description provided for @aiSettingsKeyMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma chave configurada para este provedor.'**
+  String get aiSettingsKeyMissing;
+
+  /// No description provided for @aiSettingsKeyFieldLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave de API'**
+  String get aiSettingsKeyFieldLabel;
+
+  /// No description provided for @aiSettingsKeySaveAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar chave'**
+  String get aiSettingsKeySaveAction;
+
+  /// No description provided for @aiSettingsKeySavedSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave salva em armazenamento seguro.'**
+  String get aiSettingsKeySavedSnackbar;
+
+  /// No description provided for @aiSettingsKeyDeletedSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave removida.'**
+  String get aiSettingsKeyDeletedSnackbar;
+
+  /// No description provided for @aiSettingsModelLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modelo recomendado'**
+  String get aiSettingsModelLabel;
+
+  /// No description provided for @aiSettingsCustomModelLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'ID personalizado do modelo'**
+  String get aiSettingsCustomModelLabel;
+
+  /// No description provided for @aiSettingsNativeToolsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar tool calling nativo (desative se o modelo falhar nas consultas)'**
+  String get aiSettingsNativeToolsLabel;
+
+  /// No description provided for @aiSettingsTestConnection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Testar conexão'**
+  String get aiSettingsTestConnection;
+
+  /// No description provided for @aiSettingsWebWarning.
+  ///
+  /// In pt, this message translates to:
+  /// **'No navegador (Web), a chave é cifrada com WebCrypto e guardada localmente no armazenamento do navegador; evite usar em computadores públicos.'**
+  String get aiSettingsWebWarning;
+
+  /// No description provided for @aiSettingsGuideTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como gerar uma chave gratuita'**
+  String get aiSettingsGuideTitle;
+
+  /// No description provided for @aiSettingsGuideGroq.
+  ///
+  /// In pt, this message translates to:
+  /// **'1. Acesse console.groq.com/keys\n2. Crie uma conta gratuita e clique em Create API Key.\n3. Cole a chave aqui (começa com gsk_). Planos gratuitos oferecem cota diária generosa para Llama e Qwen.'**
+  String get aiSettingsGuideGroq;
+
+  /// No description provided for @aiSettingsGuideHf.
+  ///
+  /// In pt, this message translates to:
+  /// **'1. Acesse huggingface.co/settings/tokens\n2. Gere um token Fine-grained com permissão de \"Make calls to Inference Providers\".\n3. Cole o token aqui (começa com hf_).'**
+  String get aiSettingsGuideHf;
+
+  /// No description provided for @aiSettingsGuideAnthropic.
+  ///
+  /// In pt, this message translates to:
+  /// **'1. Acesse console.anthropic.com/settings/keys\n2. Crie uma chave de API (começa com sk-ant-).\n3. Exige créditos pré-pagos na conta Anthropic.'**
+  String get aiSettingsGuideAnthropic;
 
   /// No description provided for @settingsTitle.
   ///
@@ -2998,7 +3262,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.5.0 (Marco M5 · Campanhas)'**
+  /// **'Versão 0.6.0 (Marco M6A · Base de IA e Brom Conselheiro)'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

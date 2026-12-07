@@ -749,9 +749,75 @@
   "homeContinueBromTitle": "Continuar com o Brom",
   "homeContinueBromSubtitle": "Abrir a mesa do Mestre IA e iniciar uma aventura.",
 
-  "bromTitle": "Brom · Mestre IA",
+  "bromTitle": "Brom · Mestre e Conselheiro",
   "bromQuote": "\"Puxe uma cadeira, viajante. A lareira ainda tem brasas, e eu ainda tenho histórias.\"",
-  "bromSetupHint": "As sessões solo com o Brom e a configuração de chaves (Groq, Hugging Face e Anthropic) entram no marco M6.",
+  "bromSetupHint": "Converse com o Brom para tirar dúvidas do SRD 5.1, receber dicas para sua ficha ou analisar rotas de avanço e sinergia da campanha.",
+  "bromConfigureAiAction": "Configurar chaves de IA",
+  "bromActiveProviderLabel": "Provedor ativo: {provider} · {model}",
+  "@bromActiveProviderLabel": {
+    "placeholders": {
+      "provider": { "type": "String" },
+      "model": { "type": "String" }
+    }
+  },
+  "bromNoKeyBanner": "Configure sua chave gratuita (Groq, Hugging Face ou Anthropic) para conversar com o Brom.",
+  "bromAdvisorSectionTitle": "Conselheiro da Mesa",
+  "bromAdvisorNewButton": "Nova consulta",
+  "bromAdvisorEmpty": "Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.",
+  "bromOneShotSoonTitle": "One-shot Solo com o Brom (em breve no M6B)",
+  "bromOneShotSoonBody": "Aventuras completas com Sessão Zero, roteiro oculto, rolagens honestas, combate em teatro da mente e Carta X entram na próxima etapa.",
+  "bromAdvisorTitle": "Brom · Conselheiro",
+  "bromAdvisorNewTitle": "Nova consulta",
+  "bromAdvisorAskShortcut": "Pedir dica ao Brom",
+  "bromAdvisorCharacterLabel": "Personagem",
+  "bromAdvisorCampaignLabel": "Campanha",
+  "bromAdvisorNoneSelected": "Nenhum",
+  "bromAdvisorReadOnlyNotice": "Modo somente leitura: o Brom consulta o SRD, sua ficha e a campanha sem alterar dados.",
+  "bromAdvisorInputHint": "Pergunte sobre táticas, magias, multiclasse ou regras...",
+  "bromAdvisorConsultingTool": "Consultando: {tool}...",
+  "@bromAdvisorConsultingTool": {
+    "placeholders": {
+      "tool": { "type": "String" }
+    }
+  },
+  "bromAdvisorToolsUsedPrefix": "Fontes consultadas",
+  "bromAdvisorTokensLabel": "{tokens} tokens",
+  "@bromAdvisorTokensLabel": {
+    "placeholders": {
+      "tokens": { "type": "int" }
+    }
+  },
+  "bromAdvisorTokenLimitWarning": "Sessão longa: próximo do limite confortável de planos gratuitos. Considere abrir uma nova consulta.",
+  "bromAdvisorOpenSettingsAction": "Abrir chaves de IA",
+  "bromAdvisorStarterTactics": "Qual a melhor tática em combate para este personagem?",
+  "bromAdvisorStarterProgression": "Compare rotas de avanço ou multiclasse para os próximos níveis.",
+  "bromAdvisorStarterParty": "Analise a sinergia e lacunas do grupo desta campanha.",
+  "bromAdvisorStarterSrd": "Quais magias ou itens do SRD 5.1 combinam com meu estilo de jogo?",
+
+  "settingsAiTile": "Chaves e modelos de IA (Brom)",
+  "settingsAiTileSubtitle": "Groq, Hugging Face, Anthropic · BYOK",
+  "aiSettingsTitle": "Chaves e Modelos de IA",
+  "aiSettingsProviderLabel": "Provedor padrão",
+  "aiSettingsKeySavedMask": "Chave salva: {masked}",
+  "@aiSettingsKeySavedMask": {
+    "placeholders": {
+      "masked": { "type": "String" }
+    }
+  },
+  "aiSettingsKeyMissing": "Nenhuma chave configurada para este provedor.",
+  "aiSettingsKeyFieldLabel": "Chave de API",
+  "aiSettingsKeySaveAction": "Salvar chave",
+  "aiSettingsKeySavedSnackbar": "Chave salva em armazenamento seguro.",
+  "aiSettingsKeyDeletedSnackbar": "Chave removida.",
+  "aiSettingsModelLabel": "Modelo recomendado",
+  "aiSettingsCustomModelLabel": "ID personalizado do modelo",
+  "aiSettingsNativeToolsLabel": "Usar tool calling nativo (desative se o modelo falhar nas consultas)",
+  "aiSettingsTestConnection": "Testar conexão",
+  "aiSettingsWebWarning": "No navegador (Web), a chave é cifrada com WebCrypto e guardada localmente no armazenamento do navegador; evite usar em computadores públicos.",
+  "aiSettingsGuideTitle": "Como gerar uma chave gratuita",
+  "aiSettingsGuideGroq": "1. Acesse console.groq.com/keys\n2. Crie uma conta gratuita e clique em Create API Key.\n3. Cole a chave aqui (começa com gsk_). Planos gratuitos oferecem cota diária generosa para Llama e Qwen.",
+  "aiSettingsGuideHf": "1. Acesse huggingface.co/settings/tokens\n2. Gere um token Fine-grained com permissão de \"Make calls to Inference Providers\".\n3. Cole o token aqui (começa com hf_).",
+  "aiSettingsGuideAnthropic": "1. Acesse console.anthropic.com/settings/keys\n2. Crie uma chave de API (começa com sk-ant-).\n3. Exige créditos pré-pagos na conta Anthropic.",
 
   "settingsTitle": "Configurações",
   "settingsThemeSection": "Aparência",
@@ -852,7 +918,7 @@
   "homeBackupReminderLater": "Depois",
 
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.5.0 (Marco M5 · Campanhas)",
+  "aboutVersionLabel": "Versão 0.6.0 (Marco M6A · Base de IA e Brom Conselheiro)",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

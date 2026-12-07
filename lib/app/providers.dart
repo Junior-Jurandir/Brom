@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:brom/core/platform/file_export.dart';
 import 'package:brom/data/brom/adventure_repository.dart';
 import 'package:brom/data/brom/advisor_repository.dart';
+import 'package:brom/data/brom/memory_repository.dart';
 import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
@@ -225,6 +226,7 @@ BackupService backupService(Ref ref) {
     ref.watch(characterRepositoryProvider),
     ref.watch(campaignRepositoryProvider),
     ref.watch(adventureRepositoryProvider),
+    ref.watch(memoryRepositoryProvider),
   );
 }
 
@@ -276,6 +278,21 @@ Stream<List<AdventureSummary>> adventures(Ref ref) {
 @riverpod
 Stream<AdventureDocument?> adventureById(Ref ref, String id) {
   return ref.watch(adventureRepositoryProvider).watchById(id);
+}
+
+@riverpod
+Stream<AdventureDocument?> adventureByCampaign(Ref ref, String campaignId) {
+  return ref.watch(adventureRepositoryProvider).watchByCampaignId(campaignId);
+}
+
+@Riverpod(keepAlive: true)
+MemoryRepository memoryRepository(Ref ref) {
+  return MemoryRepository(ref.watch(appDatabaseProvider));
+}
+
+@riverpod
+Stream<List<MemoryEntry>> memoriesByScope(Ref ref, String scopeId) {
+  return ref.watch(memoryRepositoryProvider).watchByScope(scopeId);
 }
 
 @Riverpod(keepAlive: true)

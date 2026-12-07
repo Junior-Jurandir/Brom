@@ -2719,6 +2719,150 @@ abstract class AppLocalizations {
   /// **'Nova One-shot'**
   String get bromOneShotNewButton;
 
+  /// No description provided for @bromCampaignNewButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Campanha'**
+  String get bromCampaignNewButton;
+
+  /// No description provided for @bromModeOneShot.
+  ///
+  /// In pt, this message translates to:
+  /// **'One-shot'**
+  String get bromModeOneShot;
+
+  /// No description provided for @bromModeCampaign.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha com Brom'**
+  String get bromModeCampaign;
+
+  /// No description provided for @bromCampaignSessionBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Campanha · Sessão {number}'**
+  String bromCampaignSessionBadge(int number);
+
+  /// No description provided for @bromCampaignSessionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão {number}'**
+  String bromCampaignSessionTitle(int number);
+
+  /// No description provided for @bromEndSessionAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar Sessão {number}'**
+  String bromEndSessionAction(int number);
+
+  /// No description provided for @bromEndSessionConfirmBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar a crônica no diário da campanha, consolidar memórias e pausar entre sessões?'**
+  String get bromEndSessionConfirmBody;
+
+  /// No description provided for @bromIntermissionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Intermissão · Sessão {number} concluída'**
+  String bromIntermissionTitle(int number);
+
+  /// No description provided for @bromStartNextSessionButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciar Sessão {number}'**
+  String bromStartNextSessionButton(int number);
+
+  /// No description provided for @bromLevelUpBetweenSessions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subir de nível'**
+  String get bromLevelUpBetweenSessions;
+
+  /// No description provided for @bromOpenMemoryAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Memória do Brom'**
+  String get bromOpenMemoryAction;
+
+  /// No description provided for @bromOpenCampaignAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir campanha'**
+  String get bromOpenCampaignAction;
+
+  /// No description provided for @bromOpenBromTableAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir Mesa do Brom'**
+  String get bromOpenBromTableAction;
+
+  /// No description provided for @bromMemoryTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Memória do Brom'**
+  String get bromMemoryTitle;
+
+  /// No description provided for @bromMemoryEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma memória registrada ainda. Ao encerrar sessões ou usar ferramentas de registro, fatos aparecerão aqui.'**
+  String get bromMemoryEmpty;
+
+  /// No description provided for @bromMemoryEditedBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editado por você'**
+  String get bromMemoryEditedBadge;
+
+  /// No description provided for @bromMemoryAddButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova memória'**
+  String get bromMemoryAddButton;
+
+  /// No description provided for @bromMemoryEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar memória'**
+  String get bromMemoryEditTitle;
+
+  /// No description provided for @bromMemoryKindLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get bromMemoryKindLabel;
+
+  /// No description provided for @bromMemoryTitleLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título'**
+  String get bromMemoryTitleLabel;
+
+  /// No description provided for @bromMemoryBodyLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição / fato consolidado'**
+  String get bromMemoryBodyLabel;
+
+  /// No description provided for @bromMemoryKeywordsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavras-chave (separadas por vírgula)'**
+  String get bromMemoryKeywordsLabel;
+
+  /// No description provided for @bromMemoryFilterAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get bromMemoryFilterAll;
+
+  /// No description provided for @campaignTabMemory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Memória'**
+  String get campaignTabMemory;
+
   /// No description provided for @bromOneShotEmpty.
   ///
   /// In pt, this message translates to:
@@ -3610,7 +3754,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.6.1 · D&D 5e SRD 5.1'**
+  /// **'Versão 0.7.0 · D&D 5e SRD 5.1'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

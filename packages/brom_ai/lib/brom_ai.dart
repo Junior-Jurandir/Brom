@@ -6,6 +6,8 @@ export 'src/anthropic_provider.dart';
 export 'src/dual_protocol_parser.dart';
 export 'src/fake_llm_provider.dart';
 export 'src/llm_provider.dart';
+export 'src/memory_manager.dart';
+export 'src/memory_models.dart';
 export 'src/oneshot_context_builder.dart';
 export 'src/oneshot_orchestrator.dart';
 export 'src/oneshot_tools.dart';

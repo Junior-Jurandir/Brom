@@ -2,6 +2,7 @@ import 'package:brom/app/providers.dart';
 import 'package:brom/app/shell/app_shell.dart';
 import 'package:brom/features/brom/presentation/adventure_table_screen.dart';
 import 'package:brom/features/brom/presentation/advisor_chat_screen.dart';
+import 'package:brom/features/brom/presentation/brom_memory_screen.dart';
 import 'package:brom/features/brom/presentation/brom_screen.dart';
 import 'package:brom/features/brom/presentation/session_zero_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaign_detail_screen.dart';
@@ -116,6 +117,7 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
         path: '/brom/new',
         builder: (context, state) => SessionZeroScreen(
           initialCharacterId: state.uri.queryParameters['characterId'],
+          initialMode: state.uri.queryParameters['mode'] ?? 'oneShot',
         ),
       ),
       GoRoute(
@@ -125,6 +127,13 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
           adventureId: Uri.decodeComponent(
             state.pathParameters['adventureId']!,
           ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/brom/memory/:scopeId',
+        builder: (context, state) => BromMemoryScreen(
+          scopeId: Uri.decodeComponent(state.pathParameters['scopeId']!),
         ),
       ),
       GoRoute(

@@ -772,6 +772,55 @@
   "bromAdvisorEmpty": "Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.",
   "bromOneShotSectionTitle": "Aventuras One-shot",
   "bromOneShotNewButton": "Nova One-shot",
+  "bromCampaignNewButton": "Nova Campanha",
+  "bromModeOneShot": "One-shot",
+  "bromModeCampaign": "Campanha com Brom",
+  "bromCampaignSessionBadge": "Campanha · Sessão {number}",
+  "@bromCampaignSessionBadge": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bromCampaignSessionTitle": "Sessão {number}",
+  "@bromCampaignSessionTitle": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bromEndSessionAction": "Encerrar Sessão {number}",
+  "@bromEndSessionAction": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bromEndSessionConfirmBody": "Gerar a crônica no diário da campanha, consolidar memórias e pausar entre sessões?",
+  "bromIntermissionTitle": "Intermissão · Sessão {number} concluída",
+  "@bromIntermissionTitle": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bromStartNextSessionButton": "Iniciar Sessão {number}",
+  "@bromStartNextSessionButton": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bromLevelUpBetweenSessions": "Subir de nível",
+  "bromOpenMemoryAction": "Memória do Brom",
+  "bromOpenCampaignAction": "Abrir campanha",
+  "bromOpenBromTableAction": "Abrir Mesa do Brom",
+  "bromMemoryTitle": "Memória do Brom",
+  "bromMemoryEmpty": "Nenhuma memória registrada ainda. Ao encerrar sessões ou usar ferramentas de registro, fatos aparecerão aqui.",
+  "bromMemoryEditedBadge": "Editado por você",
+  "bromMemoryAddButton": "Nova memória",
+  "bromMemoryEditTitle": "Editar memória",
+  "bromMemoryKindLabel": "Categoria",
+  "bromMemoryTitleLabel": "Título",
+  "bromMemoryBodyLabel": "Descrição / fato consolidado",
+  "bromMemoryKeywordsLabel": "Palavras-chave (separadas por vírgula)",
+  "bromMemoryFilterAll": "Todos",
+  "campaignTabMemory": "Memória",
   "bromOneShotEmpty": "Nenhuma aventura one-shot iniciada ainda. Escolha um personagem e faça uma Sessão Zero rápida.",
   "bromOneShotActiveBadge": "Em andamento",
   "bromOneShotCompletedBadge": "Concluída",
@@ -1017,7 +1066,7 @@
   "homeBackupReminderLater": "Depois",
 
   "aboutTitle": "Sobre o Brom",
-  "aboutVersionLabel": "Versão 0.6.1 · D&D 5e SRD 5.1",
+  "aboutVersionLabel": "Versão 0.7.0 · D&D 5e SRD 5.1",
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",

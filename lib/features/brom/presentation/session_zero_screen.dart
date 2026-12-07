@@ -9,9 +9,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 class SessionZeroScreen extends ConsumerStatefulWidget {
-  const SessionZeroScreen({super.key, this.initialCharacterId});
+  const SessionZeroScreen({
+    super.key,
+    this.initialCharacterId,
+    this.initialMode = 'oneShot',
+  });
 
   final String? initialCharacterId;
+  final String initialMode;
 
   @override
   ConsumerState<SessionZeroScreen> createState() => _SessionZeroScreenState();
@@ -22,6 +27,7 @@ class _SessionZeroScreenState extends ConsumerState<SessionZeroScreen> {
   final _lineCtrl = TextEditingController();
   final _veilCtrl = TextEditingController();
 
+  late String _mode;
   String? _selectedCharacterId;
   AdventureTone _tone = AdventureTone.heroic;
   AdventureDuration _duration = AdventureDuration.short;
@@ -43,6 +49,7 @@ class _SessionZeroScreenState extends ConsumerState<SessionZeroScreen> {
   @override
   void initState() {
     super.initState();
+    _mode = widget.initialMode == 'campaign' ? 'campaign' : 'oneShot';
     _selectedCharacterId = widget.initialCharacterId;
   }
 
@@ -129,8 +136,47 @@ class _SessionZeroScreenState extends ConsumerState<SessionZeroScreen> {
           ? buildCompanionPreset(sheet.totalLevel)
           : null;
 
+      String? createdCampaignId;
+      if (_mode == 'campaign') {
+        createdCampaignId = const Uuid().v4();
+        final campaignDoc = CampaignDocument(
+          id: createdCampaignId,
+          name: generated.blueprint.title,
+          synopsis: generated.blueprint.premise,
+          gmName: 'Brom',
+          gmIsBrom: true,
+          sources: const ['srd-5.1'],
+          status: CampaignStatus.active,
+          characterIds: [charDoc.id],
+          createdAt: now,
+          updatedAt: now,
+        );
+        await ref.read(campaignRepositoryProvider).save(campaignDoc);
+
+        final memRepo = ref.read(memoryRepositoryProvider);
+        for (var i = 0; i < generated.blueprint.npcs.length; i++) {
+          final npc = generated.blueprint.npcs[i];
+          await memRepo.save(
+            MemoryEntry(
+              id: 'mem_${createdCampaignId}_npc_$i',
+              scopeId: createdCampaignId,
+              kind: MemoryEntryKind.npc,
+              title: npc.name,
+              body: '${npc.role}. ${npc.motivation}'.trim(),
+              keywords: [npc.name, npc.role],
+              sessionIndex: 1,
+              updatedAt: now,
+            ),
+          );
+        }
+      }
+
       final doc = AdventureDocument(
         id: const Uuid().v4(),
+        mode: _mode,
+        campaignId: createdCampaignId,
+        sessionNumber: 1,
+        sessionActive: true,
         title: generated.blueprint.title,
         characterId: charDoc.id,
         sessionZero: sessionZero,
@@ -227,6 +273,22 @@ class _SessionZeroScreenState extends ConsumerState<SessionZeroScreen> {
               ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: 'oneShot',
+                        label: Text(l10n.bromModeOneShot),
+                      ),
+                      ButtonSegment(
+                        value: 'campaign',
+                        label: Text(l10n.bromModeCampaign),
+                      ),
+                    ],
+                    selected: {_mode},
+                    onSelectionChanged: (s) => setState(() => _mode = s.first),
+                  ),
+                  const SizedBox(height: 16),
                   Text(
                     l10n.bromSessionZeroCharLabel,
                     style: Theme.of(context).textTheme.titleMedium,

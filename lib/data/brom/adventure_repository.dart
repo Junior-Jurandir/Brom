@@ -11,6 +11,8 @@ class AdventureSummary {
     required this.title,
     required this.mode,
     required this.characterId,
+    this.campaignId,
+    this.sessionNumber = 1,
     required this.status,
     required this.turnCount,
     required this.totalTokens,
@@ -21,13 +23,15 @@ class AdventureSummary {
   final String title;
   final String mode;
   final String characterId;
+  final String? campaignId;
+  final int sessionNumber;
   final AdventureStatus status;
   final int turnCount;
   final int totalTokens;
   final DateTime updatedAt;
 }
 
-/// Local SQLite persistence for Brom adventures (`RF-BRM-010`).
+/// Local SQLite persistence for Brom adventures (`RF-BRM-010`, `RF-BRM-020`).
 class AdventureRepository {
   AdventureRepository(this._db);
 
@@ -46,6 +50,8 @@ class AdventureRepository {
           title: r.title,
           mode: r.mode,
           characterId: r.characterId,
+          campaignId: r.campaignId,
+          sessionNumber: doc?.sessionNumber ?? 1,
           status: r.status == AdventureStatus.completed.name
               ? AdventureStatus.completed
               : AdventureStatus.active,
@@ -63,6 +69,35 @@ class AdventureRepository {
       if (r == null) return null;
       return _decode(r.documentJson);
     });
+  }
+
+  Stream<AdventureDocument?> watchByCampaignId(String campaignId) {
+    final query = _db.select(_db.adventures)
+      ..where((t) => t.campaignId.equals(campaignId))
+      ..orderBy([
+        (t) => OrderingTerm(expression: t.updatedAt, mode: OrderingMode.desc),
+      ])
+      ..limit(1);
+    return query.watchSingleOrNull().map((r) {
+      if (r == null) return null;
+      return _decode(r.documentJson);
+    });
+  }
+
+  Future<AdventureDocument?> getByCampaignId(String campaignId) async {
+    final row =
+        await (_db.select(_db.adventures)
+              ..where((t) => t.campaignId.equals(campaignId))
+              ..orderBy([
+                (t) => OrderingTerm(
+                  expression: t.updatedAt,
+                  mode: OrderingMode.desc,
+                ),
+              ])
+              ..limit(1))
+            .getSingleOrNull();
+    if (row == null) return null;
+    return _decode(row.documentJson);
   }
 
   Future<AdventureDocument?> getById(String id) async {

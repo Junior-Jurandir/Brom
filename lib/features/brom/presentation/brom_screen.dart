@@ -142,10 +142,21 @@ class BromScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
-              FilledButton.icon(
-                onPressed: () => context.push('/brom/new'),
-                icon: const Icon(Icons.auto_stories_outlined, size: 18),
-                label: Text(l10n.bromOneShotNewButton),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  FilledButton.tonalIcon(
+                    onPressed: () => context.push('/brom/new?mode=campaign'),
+                    icon: const Icon(Icons.explore_outlined, size: 18),
+                    label: Text(l10n.bromCampaignNewButton),
+                  ),
+                  FilledButton.icon(
+                    onPressed: () => context.push('/brom/new?mode=oneShot'),
+                    icon: const Icon(Icons.auto_stories_outlined, size: 18),
+                    label: Text(l10n.bromOneShotNewButton),
+                  ),
+                ],
               ),
             ],
           ),
@@ -185,9 +196,9 @@ class BromScreen extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
+                          '${adv.mode == 'campaign' ? l10n.bromCampaignSessionBadge(adv.sessionNumber) : l10n.bromModeOneShot} · '
                           '${adv.status == AdventureStatus.completed ? l10n.bromOneShotCompletedBadge : l10n.bromOneShotActiveBadge} · '
-                          '${l10n.bromOneShotTurnsLabel(adv.turnCount)} · '
-                          '${l10n.bromAdvisorTokensLabel(adv.totalTokens)}',
+                          '${l10n.bromOneShotTurnsLabel(adv.turnCount)}',
                         ),
                         trailing: IconButton(
                           tooltip: l10n.commonDelete,

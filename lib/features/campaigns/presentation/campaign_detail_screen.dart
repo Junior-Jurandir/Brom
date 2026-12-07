@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:brom/app/providers.dart';
 import 'package:brom/core/widgets/simple_markdown_view.dart';
+import 'package:brom/features/brom/presentation/brom_memory_screen.dart';
 import 'package:brom/features/campaigns/presentation/campaign_import_export_helper.dart';
 import 'package:brom/features/export/character_json_service.dart';
 import 'package:brom/l10n/app_localizations.dart';
@@ -38,7 +39,7 @@ class CampaignDetailScreen extends ConsumerWidget {
         }
 
         return DefaultTabController(
-          length: 3,
+          length: campaign.gmIsBrom ? 4 : 3,
           child: Scaffold(
             appBar: AppBar(
               title: Text(campaign.name, overflow: TextOverflow.ellipsis),
@@ -110,6 +111,7 @@ class CampaignDetailScreen extends ConsumerWidget {
                   Tab(text: l10n.campaignTabParty),
                   Tab(text: l10n.campaignTabDiary),
                   Tab(text: l10n.campaignTabNotes),
+                  if (campaign.gmIsBrom) Tab(text: l10n.campaignTabMemory),
                 ],
               ),
             ),
@@ -118,6 +120,7 @@ class CampaignDetailScreen extends ConsumerWidget {
                 _PartyTab(campaign: campaign),
                 _DiaryTab(campaign: campaign),
                 _NotesTab(campaign: campaign),
+                if (campaign.gmIsBrom) BromMemoryListView(scopeId: campaign.id),
               ],
             ),
           ),
@@ -254,6 +257,9 @@ class _PartyTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final allChars = ref.watch(charactersProvider).value ?? const [];
+    final linkedAdventure = campaign.gmIsBrom
+        ? ref.watch(adventureByCampaignProvider(campaign.id)).value
+        : null;
     final charsById = {for (final c in allChars) c.id: c};
     final gmLabel = campaign.gmIsBrom
         ? l10n.campaignsGmBrom
@@ -310,6 +316,16 @@ class _PartyTab extends ConsumerWidget {
                           visualDensity: VisualDensity.compact,
                         ),
                     ],
+                  ),
+                ],
+                if (linkedAdventure != null) ...[
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: () => context.push(
+                      '/brom/adventure/${Uri.encodeComponent(linkedAdventure.id)}',
+                    ),
+                    icon: const Icon(Icons.local_fire_department),
+                    label: Text(l10n.bromOpenBromTableAction),
                   ),
                 ],
               ],

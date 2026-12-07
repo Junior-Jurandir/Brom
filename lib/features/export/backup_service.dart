@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:brom/data/brom/adventure_repository.dart';
+import 'package:brom/data/brom/memory_repository.dart';
 import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
@@ -70,6 +71,7 @@ class BackupDocument {
     required this.characters,
     this.campaigns = const [],
     this.adventures = const [],
+    this.memories = const [],
     required this.preferences,
   });
 
@@ -83,6 +85,7 @@ class BackupDocument {
   final List<CharacterDocument> characters;
   final List<BackupCampaignPayload> campaigns;
   final List<AdventureDocument> adventures;
+  final List<MemoryEntry> memories;
   final Map<String, String> preferences;
 }
 
@@ -123,14 +126,17 @@ class BackupService {
     this._characterRepo, [
     CampaignRepository? campaignRepo,
     AdventureRepository? adventureRepo,
+    MemoryRepository? memoryRepo,
   ]) : _campaignRepo = campaignRepo ?? CampaignRepository(_db),
-       _adventureRepo = adventureRepo ?? AdventureRepository(_db);
+       _adventureRepo = adventureRepo ?? AdventureRepository(_db),
+       _memoryRepo = memoryRepo ?? MemoryRepository(_db);
 
   final AppDatabase _db;
   final ContentRepository _contentRepo;
   final CharacterRepository _characterRepo;
   final CampaignRepository _campaignRepo;
   final AdventureRepository _adventureRepo;
+  final MemoryRepository _memoryRepo;
 
   Future<String> exportBackupJson({DateTime? now}) async {
     final timestamp = now ?? DateTime.now();
@@ -177,6 +183,7 @@ class BackupService {
     final characters = await _characterRepo.getAllDocuments();
     final campaigns = await _campaignRepo.getAllDocuments();
     final adventures = await _adventureRepo.getAllDocuments();
+    final memories = await _memoryRepo.getAllEntries();
     final campaignsPayload = <Map<String, dynamic>>[];
     for (final c in campaigns) {
       final sessions = await _campaignRepo.getSessions(c.id);
@@ -220,6 +227,7 @@ class BackupService {
             .toList(),
         'campaigns': campaignsPayload,
         'adventures': adventures.map((a) => a.toJson()).toList(),
+        'memories': memories.map((m) => m.toJson()).toList(),
         'preferences': preferences,
       },
     };
@@ -424,6 +432,20 @@ class BackupService {
       }
     }
 
+    final memories = <MemoryEntry>[];
+    if (rawData['memories'] is List<Object?>) {
+      for (final m in rawData['memories'] as List<Object?>) {
+        if (m is! Map<String, Object?>) continue;
+        try {
+          memories.add(MemoryEntry.fromJson(Map<String, dynamic>.from(m)));
+        } on Object catch (e) {
+          return BackupParseResult.invalid([
+            'Erro ao ler memória do Brom no backup: $e',
+          ]);
+        }
+      }
+    }
+
     final preferences = <String, String>{};
     if (rawData['preferences'] is Map<String, Object?>) {
       for (final entry
@@ -446,6 +468,7 @@ class BackupService {
         characters: characters,
         campaigns: campaigns,
         adventures: adventures,
+        memories: memories,
         preferences: preferences,
       ),
     );
@@ -487,6 +510,7 @@ class BackupService {
         await _db.delete(_db.campaignCharacters).go();
         await _db.delete(_db.campaigns).go();
         await _db.delete(_db.adventures).go();
+        await _db.delete(_db.memoryEntries).go();
       }
 
       for (final pack in backup.importedPacks) {
@@ -609,6 +633,18 @@ class BackupService {
             mode == BackupRestoreMode.replaceAll ||
             adv.updatedAt.isAfter(existing.updatedAt)) {
           await _adventureRepo.save(adv);
+        }
+      }
+
+      for (final mem in backup.memories) {
+        if (mode == BackupRestoreMode.replaceAll) {
+          await _memoryRepo.save(mem);
+        } else {
+          final scopeExisting = await _memoryRepo.getByScope(mem.scopeId);
+          final cur = scopeExisting.where((e) => e.id == mem.id).firstOrNull;
+          if (cur == null || mem.updatedAt.isAfter(cur.updatedAt)) {
+            await _memoryRepo.save(mem);
+          }
         }
       }
 

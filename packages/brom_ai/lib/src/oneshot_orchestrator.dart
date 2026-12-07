@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:brom_ai/src/adventure_models.dart';
 import 'package:brom_ai/src/dual_protocol_parser.dart';
 import 'package:brom_ai/src/llm_provider.dart';
+import 'package:brom_ai/src/memory_models.dart';
 import 'package:brom_ai/src/oneshot_context_builder.dart';
 import 'package:brom_ai/src/oneshot_tools.dart';
 import 'package:brom_ai/src/srd_monsters.dart';
@@ -80,6 +81,27 @@ class OneShotTurnDone extends OneShotStreamEvent {
 class OneShotError extends OneShotStreamEvent {
   const OneShotError(this.failure);
   final LlmFailure failure;
+}
+
+/// Output produced when ending a campaign session (`RF-BRM-021`, `RF-CAM-007`).
+class SessionEndResult {
+  const SessionEndResult({
+    required this.adventure,
+    required this.sessionNumber,
+    required this.sessionTitle,
+    required this.chronicleSummary,
+    required this.extractedMemories,
+    required this.inputTokens,
+    required this.outputTokens,
+  });
+
+  final AdventureDocument adventure;
+  final int sessionNumber;
+  final String sessionTitle;
+  final String chronicleSummary;
+  final List<MemoryEntry> extractedMemories;
+  final int inputTokens;
+  final int outputTokens;
 }
 
 /// Coordinates Brom One-shot adventures (`RF-BRM-001`..`014`, `06-brom-mestre-ia.md`).
@@ -197,6 +219,7 @@ class BromOneShotOrchestrator {
     required AdventureDocument adventure,
     required CharacterDocument character,
     required ContentIndex content,
+    List<MemoryEntry> longTermMemories = const [],
     UnitSystem unitSystem = UnitSystem.metric,
     DateTime? now,
   }) {
@@ -208,6 +231,7 @@ class BromOneShotOrchestrator {
       adventure: adventure,
       character: character,
       content: content,
+      longTermMemories: longTermMemories,
       unitSystem: unitSystem,
       now: timestamp,
       extraDirective:
@@ -224,6 +248,7 @@ class BromOneShotOrchestrator {
     required CharacterDocument character,
     required ContentIndex content,
     required String playerMessage,
+    List<MemoryEntry> longTermMemories = const [],
     UnitSystem unitSystem = UnitSystem.metric,
     DateTime? now,
   }) {
@@ -249,6 +274,8 @@ class BromOneShotOrchestrator {
       adventure: withPlayerTurn,
       character: character,
       content: content,
+      longTermMemories: longTermMemories,
+      latestQueryText: trimmed,
       unitSystem: unitSystem,
       now: timestamp,
     );
@@ -268,6 +295,7 @@ class BromOneShotOrchestrator {
     List<int>? allRolls,
     required int modifier,
     required bool isPhysicalDie,
+    List<MemoryEntry> longTermMemories = const [],
     UnitSystem unitSystem = UnitSystem.metric,
     DateTime? now,
   }) async* {
@@ -338,6 +366,8 @@ class BromOneShotOrchestrator {
       adventure: clearedAdv,
       character: character,
       content: content,
+      longTermMemories: longTermMemories,
+      latestQueryText: pendingRoll.reason,
       unitSystem: unitSystem,
       now: timestamp,
       extraDirective: directive,
@@ -353,6 +383,7 @@ class BromOneShotOrchestrator {
     required AdventureDocument adventure,
     required CharacterDocument character,
     required ContentIndex content,
+    List<MemoryEntry> longTermMemories = const [],
     String topic = '',
     UnitSystem unitSystem = UnitSystem.metric,
     DateTime? now,
@@ -407,9 +438,216 @@ class BromOneShotOrchestrator {
       adventure: updatedAdv,
       character: character,
       content: content,
+      longTermMemories: longTermMemories,
       unitSystem: unitSystem,
       now: timestamp,
       extraDirective: directive,
+    );
+  }
+
+  /// Summarizes the current campaign session into a diary chronicle and structured
+  /// [MemoryEntry] records (`RF-BRM-021`, `RF-CAM-007`), pausing the campaign between sessions.
+  Future<SessionEndResult> endCampaignSession({
+    required String apiKey,
+    required String model,
+    required AdventureDocument adventure,
+    required CharacterDocument character,
+    required ContentIndex content,
+    List<MemoryEntry> longTermMemories = const [],
+    DateTime? now,
+  }) async {
+    final timestamp = now ?? DateTime.now();
+    final scopeId = adventure.campaignId ?? adventure.id;
+    final sessionNum = adventure.sessionNumber;
+    final sheet = computeSheet(character, content);
+    var inTok = 0;
+    var outTok = 0;
+
+    Map<String, Object?>? parsedMap;
+    try {
+      final msgs = contextBuilder.buildMessages(
+        adventure: adventure,
+        character: character,
+        sheet: sheet,
+        content: content,
+        useNativeTools: false,
+        longTermMemories: longTermMemories,
+        extraDirective:
+            'A Sessão $sessionNum da campanha chegou ao fim. Retorne APENAS um único objeto JSON válido com: '
+            '{"sessionTitle":"título curto da sessão","chronicle":"resumo em 2 parágrafos Markdown em pt-BR","memories":[{"kind":"npc|location|faction|quest|fact","title":"nome","body":"fato consolidado","keywords":["palavra1","palavra2"]}]}.',
+      );
+      final resp = await provider.generateJson(
+        LlmRequest(
+          apiKey: apiKey,
+          model: model,
+          messages: msgs,
+          temperature: 0.4,
+          maxOutputTokens: 1000,
+        ),
+      );
+      inTok += resp.estimatedInputTokens;
+      outTok += resp.estimatedOutputTokens;
+      parsedMap = _tryParseJsonMap(resp.text);
+      if (parsedMap == null) {
+        final repair = await provider.generateJson(
+          LlmRequest(
+            apiKey: apiKey,
+            model: model,
+            messages: [
+              const LlmMessage(
+                role: LlmRole.system,
+                content:
+                    'Corrija e retorne APENAS JSON válido com sessionTitle, chronicle e memories.',
+              ),
+              LlmMessage(role: LlmRole.user, content: resp.text),
+            ],
+            temperature: 0.1,
+            maxOutputTokens: 800,
+          ),
+        );
+        inTok += repair.estimatedInputTokens;
+        outTok += repair.estimatedOutputTokens;
+        parsedMap = _tryParseJsonMap(repair.text);
+      }
+    } on LlmFailure {
+      parsedMap = null;
+    }
+
+    final defaultTitle = 'Sessão $sessionNum · ${adventure.title}';
+    final sessionTitle =
+        (parsedMap?['sessionTitle'] as String?)?.trim().isNotEmpty == true
+        ? (parsedMap!['sessionTitle']! as String).trim()
+        : defaultTitle;
+    final rawChronicle =
+        (parsedMap?['chronicle'] as String?)?.trim().isNotEmpty == true
+        ? (parsedMap!['chronicle']! as String).trim()
+        : _buildDeterministicChronicle(adventure, character.name);
+
+    final extracted = <MemoryEntry>[
+      MemoryEntry(
+        id: 'mem_${scopeId}_chronicle_$sessionNum',
+        scopeId: scopeId,
+        kind: MemoryEntryKind.chronicle,
+        title: sessionTitle,
+        body: rawChronicle,
+        keywords: ['sessao $sessionNum', character.name],
+        sessionIndex: sessionNum,
+        updatedAt: timestamp,
+      ),
+    ];
+
+    final rawMemories = parsedMap?['memories'];
+    var memSeq = 0;
+    if (rawMemories is List<Object?>) {
+      for (final item in rawMemories) {
+        if (item is! Map<String, Object?>) continue;
+        final title = (item['title'] as String?)?.trim() ?? '';
+        final body = (item['body'] as String?)?.trim() ?? '';
+        if (title.isEmpty || body.isEmpty) continue;
+        memSeq++;
+        final kws = [
+          if (item['keywords'] is List<Object?>)
+            for (final k in item['keywords']! as List<Object?>)
+              if (k is String && k.trim().isNotEmpty) k.trim(),
+        ];
+        extracted.add(
+          MemoryEntry(
+            id: 'mem_${scopeId}_s${sessionNum}_${memSeq}_${timestamp.microsecondsSinceEpoch}',
+            scopeId: scopeId,
+            kind: MemoryEntryKind.parse(item['kind'] as String?),
+            title: title,
+            body: body,
+            keywords: kws.isEmpty ? [title] : kws,
+            sessionIndex: sessionNum,
+            updatedAt: timestamp,
+          ),
+        );
+      }
+    } else {
+      for (final m in adventure.worldState.memories) {
+        final title = (m['title'] as String?)?.trim() ?? '';
+        final body = (m['body'] as String?)?.trim() ?? '';
+        if (title.isEmpty) continue;
+        memSeq++;
+        final kws = (m['keywords'] as List<Object?>? ?? const [])
+            .whereType<String>()
+            .toList();
+        extracted.add(
+          MemoryEntry(
+            id: 'mem_${scopeId}_s${sessionNum}_w$memSeq',
+            scopeId: scopeId,
+            kind: MemoryEntryKind.parse(m['kind'] as String?),
+            title: title,
+            body: body,
+            keywords: kws.isEmpty ? [title] : kws,
+            sessionIndex: sessionNum,
+            updatedAt: timestamp,
+          ),
+        );
+      }
+    }
+
+    final updatedAdv = adventure.copyWith(
+      sessionActive: false,
+      rollingSummary: rawChronicle,
+      worldState: adventure.worldState.copyWith(
+        clearPendingRoll: true,
+        clearCombat: true,
+        memories: const [],
+      ),
+      totalInputTokens: adventure.totalInputTokens + inTok,
+      totalOutputTokens: adventure.totalOutputTokens + outTok,
+      updatedAt: timestamp,
+    );
+
+    return SessionEndResult(
+      adventure: updatedAdv,
+      sessionNumber: sessionNum,
+      sessionTitle: sessionTitle,
+      chronicleSummary: rawChronicle,
+      extractedMemories: extracted,
+      inputTokens: inTok,
+      outputTokens: outTok,
+    );
+  }
+
+  /// Starts the next campaign session (`sessionNumber + 1`) with long-term memory recap (`RF-BRM-020`, `RF-BRM-021`).
+  Stream<OneShotStreamEvent> startNextCampaignSession({
+    required String apiKey,
+    required String model,
+    required bool useNativeTools,
+    required AdventureDocument adventure,
+    required CharacterDocument character,
+    required ContentIndex content,
+    required List<MemoryEntry> longTermMemories,
+    UnitSystem unitSystem = UnitSystem.metric,
+    DateTime? now,
+  }) {
+    final timestamp = now ?? DateTime.now();
+    final nextSession = adventure.sessionNumber + 1;
+    final prepared = adventure.copyWith(
+      sessionNumber: nextSession,
+      sessionActive: true,
+      turns: const [],
+      worldState: adventure.worldState.copyWith(
+        clearPendingRoll: true,
+        clearCombat: true,
+      ),
+      updatedAt: timestamp,
+    );
+    return _runLoop(
+      apiKey: apiKey,
+      model: model,
+      useNativeTools: useNativeTools,
+      adventure: prepared,
+      character: character,
+      content: content,
+      longTermMemories: longTermMemories,
+      latestQueryText: prepared.rollingSummary,
+      unitSystem: unitSystem,
+      now: timestamp,
+      extraDirective:
+          'Inicie a Sessão $nextSession da campanha com um breve "Anteriormente..." baseado na memória e no resumo acumulado, apresente a nova cena inicial em 2 a 4 parágrafos curtos e devolva o controle ao jogador ("O que você faz?").',
     );
   }
 
@@ -481,6 +719,8 @@ class BromOneShotOrchestrator {
     required AdventureDocument adventure,
     required CharacterDocument character,
     required ContentIndex content,
+    List<MemoryEntry> longTermMemories = const [],
+    String latestQueryText = '',
     required UnitSystem unitSystem,
     required DateTime now,
     String? extraDirective,
@@ -495,6 +735,8 @@ class BromOneShotOrchestrator {
       sheet: sheet,
       content: content,
       useNativeTools: useNativeTools,
+      longTermMemories: longTermMemories,
+      latestQueryText: latestQueryText,
       extraDirective: extraDirective,
     );
 
@@ -856,7 +1098,7 @@ class BromOneShotOrchestrator {
     return adv.copyWith(rollingSummary: compact);
   }
 
-  AdventureBlueprint? _tryParseBlueprintJson(String raw) {
+  Map<String, Object?>? _tryParseJsonMap(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return null;
     final fenced = RegExp(
@@ -872,12 +1114,34 @@ class BromOneShotOrchestrator {
     try {
       final decoded = jsonDecode(candidate);
       if (decoded is Map<String, Object?>) {
-        return AdventureBlueprint.fromJson(Map<String, dynamic>.from(decoded));
+        return decoded;
       }
     } on FormatException {
       return null;
     }
     return null;
+  }
+
+  AdventureBlueprint? _tryParseBlueprintJson(String raw) {
+    final map = _tryParseJsonMap(raw);
+    if (map == null) return null;
+    return AdventureBlueprint.fromJson(Map<String, dynamic>.from(map));
+  }
+
+  String _buildDeterministicChronicle(
+    AdventureDocument adv,
+    String characterName,
+  ) {
+    final highlights = <String>[
+      for (final t in adv.turns)
+        if (t.content.trim().isNotEmpty)
+          '- **${t.role == 'player' ? characterName : 'Brom'}:** '
+              '${t.content.trim().split('\n').first.trim()}',
+    ];
+    if (highlights.isEmpty) {
+      return 'Sessão ${adv.sessionNumber} da campanha "${adv.title}" concluída por $characterName.';
+    }
+    return highlights.take(6).join('\n');
   }
 
   AdventureBlueprint _fallbackBlueprint(

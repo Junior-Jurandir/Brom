@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:brom_ai/src/adventure_models.dart';
 import 'package:brom_ai/src/llm_provider.dart';
+import 'package:brom_ai/src/memory_manager.dart';
+import 'package:brom_ai/src/memory_models.dart';
 import 'package:content_model/content_model.dart';
 import 'package:dnd_rules/dnd_rules.dart';
 
@@ -23,14 +25,21 @@ class OneShotContextBuilder {
     required ComputedSheet sheet,
     required ContentIndex content,
     required bool useNativeTools,
+    List<MemoryEntry> longTermMemories = const [],
+    String latestQueryText = '',
     String? extraDirective,
   }) {
+    final resolvedQuery = latestQueryText.trim().isNotEmpty
+        ? latestQueryText.trim()
+        : (adventure.turns.lastOrNull?.content ?? '');
     final systemPrompt = _buildSystemPrompt(
       adventure: adventure,
       character: character,
       sheet: sheet,
       content: content,
       useNativeTools: useNativeTools,
+      longTermMemories: longTermMemories,
+      latestQueryText: resolvedQuery,
     );
 
     final systemMsg = LlmMessage(role: LlmRole.system, content: systemPrompt);
@@ -78,6 +87,8 @@ class OneShotContextBuilder {
     required ComputedSheet sheet,
     required ContentIndex content,
     required bool useNativeTools,
+    List<MemoryEntry> longTermMemories = const [],
+    String latestQueryText = '',
   }) {
     final buf = StringBuffer()
       ..writeln(
@@ -140,7 +151,25 @@ class OneShotContextBuilder {
       }
     }
 
-    if (adventure.worldState.memories.isNotEmpty) {
+    if (longTermMemories.isNotEmpty) {
+      final sceneText = adventure.blueprint.scenes
+          .where((s) => s.id == adventure.worldState.currentSceneId)
+          .map((s) => '${s.title} ${s.summary}')
+          .join(' ');
+      final selected = MemoryManager.selectRelevant(
+        longTermMemories,
+        queryText: latestQueryText,
+        sceneText: sceneText,
+        currentSessionIndex: adventure.sessionNumber,
+        maxTokens: 800,
+      );
+      if (selected.isNotEmpty) {
+        buf
+          ..writeln()
+          ..writeln('### Bloco 5 · Memória Relevante da Campanha')
+          ..writeln(MemoryManager.formatMemoryBlock(selected));
+      }
+    } else if (adventure.worldState.memories.isNotEmpty) {
       buf
         ..writeln()
         ..writeln('### Bloco 5 · Memória da Aventura');

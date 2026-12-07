@@ -786,6 +786,8 @@ class AdventureDocument {
     required this.id,
     this.schemaVersion = 1,
     this.mode = 'oneShot',
+    this.sessionNumber = 1,
+    this.sessionActive = true,
     required this.title,
     required this.characterId,
     this.campaignId,
@@ -807,6 +809,8 @@ class AdventureDocument {
   final String id;
   final int schemaVersion;
   final String mode;
+  final int sessionNumber;
+  final bool sessionActive;
   final String title;
   final String characterId;
   final String? campaignId;
@@ -824,10 +828,13 @@ class AdventureDocument {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  bool get isCampaign => mode == 'campaign';
   int get totalTokens => totalInputTokens + totalOutputTokens;
 
   AdventureDocument copyWith({
     String? title,
+    int? sessionNumber,
+    bool? sessionActive,
     AdventureStatus? status,
     SessionZeroConfig? sessionZero,
     AdventureBlueprint? blueprint,
@@ -845,6 +852,8 @@ class AdventureDocument {
       id: id,
       schemaVersion: schemaVersion,
       mode: mode,
+      sessionNumber: sessionNumber ?? this.sessionNumber,
+      sessionActive: sessionActive ?? this.sessionActive,
       title: title ?? this.title,
       characterId: characterId,
       campaignId: campaignId,
@@ -868,6 +877,8 @@ class AdventureDocument {
     'id': id,
     'schemaVersion': schemaVersion,
     'mode': mode,
+    'sessionNumber': sessionNumber,
+    'sessionActive': sessionActive,
     'title': title,
     'characterId': characterId,
     'campaignId': campaignId,
@@ -899,6 +910,8 @@ class AdventureDocument {
       id: (json['id'] as String?) ?? 'adv_1',
       schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
       mode: (json['mode'] as String?) ?? 'oneShot',
+      sessionNumber: (json['sessionNumber'] as num?)?.toInt() ?? 1,
+      sessionActive: (json['sessionActive'] as bool?) ?? true,
       title: (json['title'] as String?) ?? 'Aventura com Brom',
       characterId: (json['characterId'] as String?) ?? '',
       campaignId: json['campaignId'] as String?,

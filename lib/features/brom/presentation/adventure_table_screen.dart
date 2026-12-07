@@ -13,6 +13,7 @@ import 'package:dnd_rules/dnd_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 class AdventureTableScreen extends ConsumerStatefulWidget {
   const AdventureTableScreen({super.key, required this.adventureId});
@@ -147,6 +148,45 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
         .read(characterRepositoryProvider)
         .save(charDoc, summary: buildCharacterSummary(charDoc, content));
     await ref.read(adventureRepositoryProvider).save(advDoc);
+    if (advDoc.worldState.memories.isNotEmpty) {
+      final scopeId = advDoc.campaignId ?? advDoc.id;
+      final now = DateTime.now();
+      final mirrored = <MemoryEntry>[
+        for (var i = 0; i < advDoc.worldState.memories.length; i++)
+          if ((advDoc.worldState.memories[i]['title'] as String?)
+                  ?.trim()
+                  .isNotEmpty ==
+              true)
+            MemoryEntry(
+              id: 'mem_${scopeId}_s${advDoc.sessionNumber}_live_$i',
+              scopeId: scopeId,
+              kind: MemoryEntryKind.parse(
+                advDoc.worldState.memories[i]['kind'] as String?,
+              ),
+              title: (advDoc.worldState.memories[i]['title'] as String).trim(),
+              body:
+                  (advDoc.worldState.memories[i]['body'] as String?)?.trim() ??
+                  '',
+              keywords:
+                  (advDoc.worldState.memories[i]['keywords']
+                              as List<Object?>? ??
+                          const [])
+                      .whereType<String>()
+                      .toList(),
+              sessionIndex: advDoc.sessionNumber,
+              updatedAt: now,
+            ),
+      ];
+      await ref
+          .read(memoryRepositoryProvider)
+          .upsertPreservingUserEdits(mirrored);
+    }
+  }
+
+  Future<List<MemoryEntry>> _loadScopeMemories(AdventureDocument adv) {
+    return ref
+        .read(memoryRepositoryProvider)
+        .getByScope(adv.campaignId ?? adv.id);
   }
 
   Future<void> _startOpening(
@@ -161,6 +201,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
     final (cfg, apiKey) = creds;
     final unitSystem =
         ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final memories = await _loadScopeMemories(adv);
+    if (!mounted) return;
     final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
     final orchestrator = BromOneShotOrchestrator(provider: provider);
 
@@ -179,6 +221,7 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
           adventure: adv,
           character: charDoc,
           content: content,
+          longTermMemories: memories,
           unitSystem: unitSystem,
         ),
         content: content,
@@ -205,6 +248,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
     final (cfg, apiKey) = creds;
     final unitSystem =
         ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final memories = await _loadScopeMemories(adv);
+    if (!mounted) return;
     final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
     final orchestrator = BromOneShotOrchestrator(provider: provider);
 
@@ -226,6 +271,7 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
           character: charDoc,
           content: content,
           playerMessage: text,
+          longTermMemories: memories,
           unitSystem: unitSystem,
         ),
         content: content,
@@ -281,6 +327,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
     final (cfg, apiKey) = creds;
     final unitSystem =
         ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final memories = await _loadScopeMemories(adventure);
+    if (!mounted) return;
     final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
     final orchestrator = BromOneShotOrchestrator(provider: provider);
 
@@ -304,6 +352,7 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
           allRolls: submission.all,
           modifier: modifier,
           isPhysicalDie: submission.isPhysical,
+          longTermMemories: memories,
           unitSystem: unitSystem,
         ),
         content: content,
@@ -359,6 +408,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
     final (cfg, apiKey) = creds;
     final unitSystem =
         ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final memories = await _loadScopeMemories(adv);
+    if (!mounted) return;
     final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
     final orchestrator = BromOneShotOrchestrator(provider: provider);
 
@@ -377,7 +428,156 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
           adventure: adv,
           character: charDoc,
           content: content,
+          longTermMemories: memories,
           topic: topic,
+          unitSystem: unitSystem,
+        ),
+        content: content,
+        initialCharacter: charDoc,
+        initialAdventure: adv,
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _endCampaignSession(
+    AdventureDocument adv,
+    CharacterDocument charDoc,
+    ContentIndex content,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dlgCtx) => AlertDialog(
+        title: Text(l10n.bromEndSessionAction(adv.sessionNumber)),
+        content: Text(l10n.bromEndSessionConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dlgCtx).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dlgCtx).pop(true),
+            child: Text(l10n.commonConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final cfg =
+        ref.read(aiConfigControllerProvider).value ?? AiConfigState.defaults();
+    final apiKey =
+        await ref.read(secureKeyStoreProvider).readApiKey(cfg.activeProvider) ??
+        'fake-offline';
+    if (!mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      final memories = await _loadScopeMemories(adv);
+      final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
+      final orchestrator = BromOneShotOrchestrator(provider: provider);
+      final result = await orchestrator.endCampaignSession(
+        apiKey: apiKey,
+        model: cfg.activeModel,
+        adventure: adv,
+        character: charDoc,
+        content: content,
+        longTermMemories: memories,
+      );
+
+      await ref.read(adventureRepositoryProvider).save(result.adventure);
+      await ref
+          .read(memoryRepositoryProvider)
+          .upsertPreservingUserEdits(result.extractedMemories);
+
+      if (adv.campaignId != null) {
+        final campRepo = ref.read(campaignRepositoryProvider);
+        final now = DateTime.now();
+        await campRepo.saveSession(
+          SessionLogDocument(
+            id: const Uuid().v4(),
+            campaignId: adv.campaignId!,
+            number: result.sessionNumber,
+            date: now,
+            title: result.sessionTitle,
+            summary: result.chronicleSummary,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+
+        final existingNotes = await campRepo.getNotes(adv.campaignId!);
+        for (final m in result.extractedMemories) {
+          final noteKind = switch (m.kind) {
+            MemoryEntryKind.npc => CampaignNoteKind.npc,
+            MemoryEntryKind.location => CampaignNoteKind.location,
+            MemoryEntryKind.faction => CampaignNoteKind.faction,
+            MemoryEntryKind.quest => CampaignNoteKind.quest,
+            MemoryEntryKind.fact => CampaignNoteKind.note,
+            MemoryEntryKind.chronicle => null,
+          };
+          if (noteKind == null) continue;
+          final normTitle = normalizeForSearch(m.title);
+          final alreadyExists = existingNotes.any(
+            (n) =>
+                n.kind == noteKind && normalizeForSearch(n.title) == normTitle,
+          );
+          if (alreadyExists) continue;
+          await campRepo.saveNote(
+            CampaignNoteDocument(
+              id: const Uuid().v4(),
+              campaignId: adv.campaignId!,
+              kind: noteKind,
+              title: m.title,
+              body: m.body,
+              questStatus: noteKind == CampaignNoteKind.quest
+                  ? QuestStatus.open
+                  : null,
+              tags: m.keywords,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+        }
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _startNextSession(
+    AdventureDocument adv,
+    CharacterDocument charDoc,
+    ContentIndex content,
+  ) async {
+    if (_busy) return;
+    final creds = await _requireApiConfig();
+    if (creds == null || !mounted) return;
+    final (cfg, apiKey) = creds;
+    final unitSystem =
+        ref.read(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final memories = await _loadScopeMemories(adv);
+    if (!mounted) return;
+    final provider = ref.read(llmProviderFactoryProvider)(cfg.activeProvider);
+    final orchestrator = BromOneShotOrchestrator(provider: provider);
+
+    setState(() {
+      _busy = true;
+      _lastError = null;
+      _streamingText = '';
+      _activeToolName = null;
+    });
+    try {
+      await _consumeStream(
+        orchestrator.startNextCampaignSession(
+          apiKey: apiKey,
+          model: cfg.activeModel,
+          useNativeTools: cfg.activeUseNativeTools,
+          adventure: adv,
+          character: charDoc,
+          content: content,
+          longTermMemories: memories,
           unitSystem: unitSystem,
         ),
         content: content,
@@ -657,6 +857,25 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                           await ref
                               .read(adventureRepositoryProvider)
                               .save(updated);
+                        case 'end_session':
+                          await _endCampaignSession(adv, charDoc, content);
+                        case 'memory':
+                          if (context.mounted) {
+                            final scope = adv.campaignId ?? adv.id;
+                            unawaited(
+                              context.push(
+                                '/brom/memory/${Uri.encodeComponent(scope)}',
+                              ),
+                            );
+                          }
+                        case 'open_campaign':
+                          if (context.mounted && adv.campaignId != null) {
+                            unawaited(
+                              context.push(
+                                '/campaigns/${Uri.encodeComponent(adv.campaignId!)}',
+                              ),
+                            );
+                          }
                         case 'finish':
                           await _finishAdventure(adv, charDoc, content);
                         case 'export_md':
@@ -668,6 +887,24 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                       }
                     },
                     itemBuilder: (_) => [
+                      if (adv.isCampaign &&
+                          adv.sessionActive &&
+                          adv.status == AdventureStatus.active)
+                        PopupMenuItem(
+                          value: 'end_session',
+                          child: Text(
+                            l10n.bromEndSessionAction(adv.sessionNumber),
+                          ),
+                        ),
+                      PopupMenuItem(
+                        value: 'memory',
+                        child: Text(l10n.bromOpenMemoryAction),
+                      ),
+                      if (adv.campaignId != null)
+                        PopupMenuItem(
+                          value: 'open_campaign',
+                          child: Text(l10n.bromOpenCampaignAction),
+                        ),
                       PopupMenuItem(
                         value: 'toggle_dc',
                         child: Text(
@@ -707,6 +944,14 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
+                        if (adv.isCampaign)
+                          Chip(
+                            visualDensity: VisualDensity.compact,
+                            label: Text(
+                              l10n.bromCampaignSessionTitle(adv.sessionNumber),
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                          ),
                         Text(
                           '${charDoc.name} · CA ${sheet.armorClass.total}',
                           style: Theme.of(context).textTheme.labelMedium,
@@ -923,6 +1168,103 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                                   : null,
                             ),
                           ),
+                        if (adv.isCampaign &&
+                            !adv.sessionActive &&
+                            adv.status == AdventureStatus.active)
+                          Card(
+                            color: colors.primaryContainer,
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Text(
+                                    l10n.bromIntermissionTitle(
+                                      adv.sessionNumber,
+                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          color: colors.onPrimaryContainer,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  if (adv.rollingSummary.trim().isNotEmpty) ...[
+                                    SimpleMarkdownView(
+                                      data: adv.rollingSummary,
+                                    ),
+                                    const SizedBox(height: 10),
+                                  ],
+                                  Text(
+                                    '${charDoc.name} · Nível ${sheet.totalLevel} · ${charDoc.xp} XP',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          color: colors.onPrimaryContainer,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      FilledButton.icon(
+                                        onPressed: _busy
+                                            ? null
+                                            : () => _startNextSession(
+                                                adv,
+                                                charDoc,
+                                                content,
+                                              ),
+                                        icon: const Icon(
+                                          Icons.play_arrow_outlined,
+                                        ),
+                                        label: Text(
+                                          l10n.bromStartNextSessionButton(
+                                            adv.sessionNumber + 1,
+                                          ),
+                                        ),
+                                      ),
+                                      FilledButton.tonalIcon(
+                                        onPressed: () => context.push(
+                                          '/characters/${Uri.encodeComponent(charDoc.id)}/level-up',
+                                        ),
+                                        icon: const Icon(Icons.upgrade),
+                                        label: Text(
+                                          l10n.bromLevelUpBetweenSessions,
+                                        ),
+                                      ),
+                                      OutlinedButton.icon(
+                                        onPressed: () {
+                                          final scope =
+                                              adv.campaignId ?? adv.id;
+                                          context.push(
+                                            '/brom/memory/${Uri.encodeComponent(scope)}',
+                                          );
+                                        },
+                                        icon: const Icon(
+                                          Icons.psychology_outlined,
+                                        ),
+                                        label: Text(l10n.bromOpenMemoryAction),
+                                      ),
+                                      OutlinedButton.icon(
+                                        onPressed: () =>
+                                            _exportMarkdown(adv, charDoc.name),
+                                        icon: const Icon(
+                                          Icons.download_outlined,
+                                        ),
+                                        label: Text(
+                                          l10n.bromTableExportMarkdown,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         if (adv.status == AdventureStatus.completed)
                           Card(
                             color: colors.secondaryContainer,
@@ -957,7 +1299,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                     ),
                   ),
                   if (pendingRoll != null &&
-                      adv.status == AdventureStatus.active)
+                      adv.status == AdventureStatus.active &&
+                      (!adv.isCampaign || adv.sessionActive))
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
@@ -996,7 +1339,8 @@ class _AdventureTableScreenState extends ConsumerState<AdventureTableScreen> {
                         ],
                       ),
                     ),
-                  if (adv.status == AdventureStatus.active) ...[
+                  if (adv.status == AdventureStatus.active &&
+                      (!adv.isCampaign || adv.sessionActive)) ...[
                     if (suggestions.isNotEmpty)
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,

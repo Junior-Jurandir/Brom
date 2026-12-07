@@ -1495,6 +1495,91 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bromOneShotNewButton => 'Nova One-shot';
 
   @override
+  String get bromCampaignNewButton => 'Nova Campanha';
+
+  @override
+  String get bromModeOneShot => 'One-shot';
+
+  @override
+  String get bromModeCampaign => 'Campanha com Brom';
+
+  @override
+  String bromCampaignSessionBadge(int number) {
+    return 'Campanha · Sessão $number';
+  }
+
+  @override
+  String bromCampaignSessionTitle(int number) {
+    return 'Sessão $number';
+  }
+
+  @override
+  String bromEndSessionAction(int number) {
+    return 'Encerrar Sessão $number';
+  }
+
+  @override
+  String get bromEndSessionConfirmBody =>
+      'Gerar a crônica no diário da campanha, consolidar memórias e pausar entre sessões?';
+
+  @override
+  String bromIntermissionTitle(int number) {
+    return 'Intermissão · Sessão $number concluída';
+  }
+
+  @override
+  String bromStartNextSessionButton(int number) {
+    return 'Iniciar Sessão $number';
+  }
+
+  @override
+  String get bromLevelUpBetweenSessions => 'Subir de nível';
+
+  @override
+  String get bromOpenMemoryAction => 'Memória do Brom';
+
+  @override
+  String get bromOpenCampaignAction => 'Abrir campanha';
+
+  @override
+  String get bromOpenBromTableAction => 'Abrir Mesa do Brom';
+
+  @override
+  String get bromMemoryTitle => 'Memória do Brom';
+
+  @override
+  String get bromMemoryEmpty =>
+      'Nenhuma memória registrada ainda. Ao encerrar sessões ou usar ferramentas de registro, fatos aparecerão aqui.';
+
+  @override
+  String get bromMemoryEditedBadge => 'Editado por você';
+
+  @override
+  String get bromMemoryAddButton => 'Nova memória';
+
+  @override
+  String get bromMemoryEditTitle => 'Editar memória';
+
+  @override
+  String get bromMemoryKindLabel => 'Categoria';
+
+  @override
+  String get bromMemoryTitleLabel => 'Título';
+
+  @override
+  String get bromMemoryBodyLabel => 'Descrição / fato consolidado';
+
+  @override
+  String get bromMemoryKeywordsLabel =>
+      'Palavras-chave (separadas por vírgula)';
+
+  @override
+  String get bromMemoryFilterAll => 'Todos';
+
+  @override
+  String get campaignTabMemory => 'Memória';
+
+  @override
   String get bromOneShotEmpty =>
       'Nenhuma aventura one-shot iniciada ainda. Escolha um personagem e faça uma Sessão Zero rápida.';
 
@@ -2007,7 +2092,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre o Brom';
 
   @override
-  String get aboutVersionLabel => 'Versão 0.6.1 · D&D 5e SRD 5.1';
+  String get aboutVersionLabel => 'Versão 0.7.0 · D&D 5e SRD 5.1';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

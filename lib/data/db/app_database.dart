@@ -144,6 +144,23 @@ class Adventures extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Long-term memory entries for Brom campaigns (`RF-BRM-021`, `RF-BRM-022`).
+@DataClassName('MemoryEntryRow')
+class MemoryEntries extends Table {
+  TextColumn get id => text()();
+  TextColumn get scopeId => text()();
+  TextColumn get kind => text()();
+  TextColumn get title => text()();
+  TextColumn get body => text()();
+  TextColumn get keywordsJson => text()();
+  IntColumn get sessionIndex => integer().withDefault(const Constant(1))();
+  BoolColumn get editedByUser => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     AppSettings,
@@ -157,6 +174,7 @@ class Adventures extends Table {
     CampaignNotes,
     AdvisorThreads,
     Adventures,
+    MemoryEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -166,7 +184,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -193,6 +211,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6) {
         await m.createTable(adventures);
+      }
+      if (from < 7) {
+        await m.createTable(memoryEntries);
       }
     },
   );

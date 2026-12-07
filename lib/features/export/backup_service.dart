@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:brom/data/brom/adventure_repository.dart';
 import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:brom/features/export/character_json_service.dart';
+import 'package:brom_ai/brom_ai.dart';
 import 'package:content_model/content_model.dart';
 import 'package:drift/drift.dart';
 
@@ -67,6 +69,7 @@ class BackupDocument {
     required this.favorites,
     required this.characters,
     this.campaigns = const [],
+    this.adventures = const [],
     required this.preferences,
   });
 
@@ -79,6 +82,7 @@ class BackupDocument {
   final List<String> favorites;
   final List<CharacterDocument> characters;
   final List<BackupCampaignPayload> campaigns;
+  final List<AdventureDocument> adventures;
   final Map<String, String> preferences;
 }
 
@@ -118,12 +122,15 @@ class BackupService {
     this._contentRepo,
     this._characterRepo, [
     CampaignRepository? campaignRepo,
-  ]) : _campaignRepo = campaignRepo ?? CampaignRepository(_db);
+    AdventureRepository? adventureRepo,
+  ]) : _campaignRepo = campaignRepo ?? CampaignRepository(_db),
+       _adventureRepo = adventureRepo ?? AdventureRepository(_db);
 
   final AppDatabase _db;
   final ContentRepository _contentRepo;
   final CharacterRepository _characterRepo;
   final CampaignRepository _campaignRepo;
+  final AdventureRepository _adventureRepo;
 
   Future<String> exportBackupJson({DateTime? now}) async {
     final timestamp = now ?? DateTime.now();
@@ -169,6 +176,7 @@ class BackupService {
     final favorites = await _contentRepo.getFavoriteIds();
     final characters = await _characterRepo.getAllDocuments();
     final campaigns = await _campaignRepo.getAllDocuments();
+    final adventures = await _adventureRepo.getAllDocuments();
     final campaignsPayload = <Map<String, dynamic>>[];
     for (final c in campaigns) {
       final sessions = await _campaignRepo.getSessions(c.id);
@@ -211,7 +219,7 @@ class BackupService {
             )
             .toList(),
         'campaigns': campaignsPayload,
-        'adventures': const <Object?>[],
+        'adventures': adventures.map((a) => a.toJson()).toList(),
         'preferences': preferences,
       },
     };
@@ -400,6 +408,22 @@ class BackupService {
       }
     }
 
+    final adventures = <AdventureDocument>[];
+    if (rawData['adventures'] is List<Object?>) {
+      for (final a in rawData['adventures'] as List<Object?>) {
+        if (a is! Map<String, Object?>) continue;
+        try {
+          adventures.add(
+            AdventureDocument.fromJson(Map<String, dynamic>.from(a)),
+          );
+        } on Object catch (e) {
+          return BackupParseResult.invalid([
+            'Erro ao ler aventura do Brom no backup: $e',
+          ]);
+        }
+      }
+    }
+
     final preferences = <String, String>{};
     if (rawData['preferences'] is Map<String, Object?>) {
       for (final entry
@@ -421,6 +445,7 @@ class BackupService {
         favorites: favorites,
         characters: characters,
         campaigns: campaigns,
+        adventures: adventures,
         preferences: preferences,
       ),
     );
@@ -461,6 +486,7 @@ class BackupService {
         await _db.delete(_db.sessionLogs).go();
         await _db.delete(_db.campaignCharacters).go();
         await _db.delete(_db.campaigns).go();
+        await _db.delete(_db.adventures).go();
       }
 
       for (final pack in backup.importedPacks) {
@@ -574,6 +600,15 @@ class BackupService {
               n.updatedAt.isAfter(cur.updatedAt)) {
             await _campaignRepo.saveNote(n);
           }
+        }
+      }
+
+      for (final adv in backup.adventures) {
+        final existing = await _adventureRepo.getById(adv.id);
+        if (existing == null ||
+            mode == BackupRestoreMode.replaceAll ||
+            adv.updatedAt.isAfter(existing.updatedAt)) {
+          await _adventureRepo.save(adv);
         }
       }
 

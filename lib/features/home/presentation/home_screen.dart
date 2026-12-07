@@ -2,6 +2,7 @@ import 'package:brom/app/providers.dart';
 import 'package:brom/app/theme/brom_theme.dart';
 import 'package:brom/features/export/presentation/backup_actions.dart';
 import 'package:brom/l10n/app_localizations.dart';
+import 'package:brom_ai/brom_ai.dart';
 import 'package:content_model/content_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,10 @@ class HomeScreen extends ConsumerWidget {
     final packs = ref.watch(contentPacksProvider).value ?? const [];
     final chars = ref.watch(charactersProvider).value ?? const [];
     final camps = ref.watch(campaignsProvider).value ?? const [];
+    final adventures = ref.watch(adventuresProvider).value ?? const [];
+    final activeAdventure = adventures
+        .where((a) => a.status == AdventureStatus.active)
+        .firstOrNull;
     final spellsCount = ref.watch(activeSpellsProvider).value?.length ?? 0;
     final itemsCount = ref.watch(activeItemsProvider).value?.length ?? 0;
     final showBackupReminder = ref.watch(backupReminderProvider).value ?? false;
@@ -132,9 +137,17 @@ class HomeScreen extends ConsumerWidget {
                 color: colors.primary,
               ),
               title: Text(l10n.homeContinueBromTitle),
-              subtitle: Text(l10n.homeContinueBromSubtitle),
+              subtitle: Text(
+                activeAdventure != null
+                    ? l10n.homeContinueBromActiveSubtitle(activeAdventure.title)
+                    : l10n.homeContinueBromSubtitle,
+              ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.go('/brom'),
+              onTap: () => activeAdventure != null
+                  ? context.push(
+                      '/brom/adventure/${Uri.encodeComponent(activeAdventure.id)}',
+                    )
+                  : context.go('/brom'),
             ),
           ),
           const SizedBox(height: 8),

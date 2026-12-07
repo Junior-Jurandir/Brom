@@ -935,7 +935,7 @@ final class BackupServiceProvider
   }
 }
 
-String _$backupServiceHash() => r'cbcb313f362c05d46355ae39a5aaba753e5d383a';
+String _$backupServiceHash() => r'e83508284e21828a1c1385b269de27e613924fab';
 
 @ProviderFor(lastBackupAt)
 final lastBackupAtProvider = LastBackupAtProvider._();
@@ -1219,6 +1219,172 @@ final class AdvisorThreadByIdFamily extends $Family
 
   @override
   String toString() => r'advisorThreadByIdProvider';
+}
+
+@ProviderFor(adventureRepository)
+final adventureRepositoryProvider = AdventureRepositoryProvider._();
+
+final class AdventureRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AdventureRepository,
+          AdventureRepository,
+          AdventureRepository
+        >
+    with $Provider<AdventureRepository> {
+  AdventureRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'adventureRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$adventureRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AdventureRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AdventureRepository create(Ref ref) {
+    return adventureRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AdventureRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AdventureRepository>(value),
+    );
+  }
+}
+
+String _$adventureRepositoryHash() =>
+    r'e0e30352d17d0d0444d432eddd5025cd7cfbd737';
+
+@ProviderFor(adventures)
+final adventuresProvider = AdventuresProvider._();
+
+final class AdventuresProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<AdventureSummary>>,
+          List<AdventureSummary>,
+          Stream<List<AdventureSummary>>
+        >
+    with
+        $FutureModifier<List<AdventureSummary>>,
+        $StreamProvider<List<AdventureSummary>> {
+  AdventuresProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'adventuresProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$adventuresHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<AdventureSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<AdventureSummary>> create(Ref ref) {
+    return adventures(ref);
+  }
+}
+
+String _$adventuresHash() => r'9c016ea553aeba75e44ffbd50b58120256d976ce';
+
+@ProviderFor(adventureById)
+final adventureByIdProvider = AdventureByIdFamily._();
+
+final class AdventureByIdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<AdventureDocument?>,
+          AdventureDocument?,
+          Stream<AdventureDocument?>
+        >
+    with
+        $FutureModifier<AdventureDocument?>,
+        $StreamProvider<AdventureDocument?> {
+  AdventureByIdProvider._({
+    required AdventureByIdFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'adventureByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$adventureByIdHash();
+
+  @override
+  String toString() {
+    return r'adventureByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<AdventureDocument?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<AdventureDocument?> create(Ref ref) {
+    final argument = this.argument as String;
+    return adventureById(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AdventureByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$adventureByIdHash() => r'fcd85f39ac0148add1bc28968eca8fd1f6d381d8';
+
+final class AdventureByIdFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<AdventureDocument?>, String> {
+  AdventureByIdFamily._()
+    : super(
+        retry: null,
+        name: r'adventureByIdProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  AdventureByIdProvider call(String id) =>
+      AdventureByIdProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'adventureByIdProvider';
 }
 
 @ProviderFor(AiConfigController)

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:brom/core/platform/file_export.dart';
+import 'package:brom/data/brom/adventure_repository.dart';
 import 'package:brom/data/brom/advisor_repository.dart';
 import 'package:brom/data/campaigns/campaign_repository.dart';
 import 'package:brom/data/characters/character_repository.dart';
@@ -223,6 +224,7 @@ BackupService backupService(Ref ref) {
     ref.watch(contentRepositoryProvider),
     ref.watch(characterRepositoryProvider),
     ref.watch(campaignRepositoryProvider),
+    ref.watch(adventureRepositoryProvider),
   );
 }
 
@@ -259,6 +261,21 @@ Stream<List<AdvisorThreadSummary>> advisorThreads(Ref ref) {
 @riverpod
 Stream<AdvisorThreadDocument?> advisorThreadById(Ref ref, String id) {
   return ref.watch(advisorRepositoryProvider).watchById(id);
+}
+
+@Riverpod(keepAlive: true)
+AdventureRepository adventureRepository(Ref ref) {
+  return AdventureRepository(ref.watch(appDatabaseProvider));
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<AdventureSummary>> adventures(Ref ref) {
+  return ref.watch(adventureRepositoryProvider).watchAll();
+}
+
+@riverpod
+Stream<AdventureDocument?> adventureById(Ref ref, String id) {
+  return ref.watch(adventureRepositoryProvider).watchById(id);
 }
 
 @Riverpod(keepAlive: true)

@@ -129,6 +129,21 @@ class AdvisorThreads extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Persisted Brom one-shot / campaign adventures (`RF-BRM-010`).
+class Adventures extends Table {
+  TextColumn get id => text()();
+  TextColumn get mode => text().withDefault(const Constant('oneShot'))();
+  TextColumn get title => text()();
+  TextColumn get characterId => text()();
+  TextColumn get campaignId => text().nullable()();
+  TextColumn get status => text()();
+  TextColumn get documentJson => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     AppSettings,
@@ -141,6 +156,7 @@ class AdvisorThreads extends Table {
     SessionLogs,
     CampaignNotes,
     AdvisorThreads,
+    Adventures,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -150,7 +166,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -174,6 +190,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 5) {
         await m.createTable(advisorThreads);
+      }
+      if (from < 6) {
+        await m.createTable(adventures);
       }
     },
   );

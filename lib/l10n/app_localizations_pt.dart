@@ -1451,6 +1451,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abrir a mesa do Mestre IA e iniciar uma aventura.';
 
   @override
+  String homeContinueBromActiveSubtitle(String title) {
+    return 'Retomar \"$title\"';
+  }
+
+  @override
   String get bromTitle => 'Brom · Mestre e Conselheiro';
 
   @override
@@ -1482,6 +1487,200 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bromAdvisorEmpty =>
       'Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.';
+
+  @override
+  String get bromOneShotSectionTitle => 'Aventuras One-shot';
+
+  @override
+  String get bromOneShotNewButton => 'Nova One-shot';
+
+  @override
+  String get bromOneShotEmpty =>
+      'Nenhuma aventura one-shot iniciada ainda. Escolha um personagem e faça uma Sessão Zero rápida.';
+
+  @override
+  String get bromOneShotActiveBadge => 'Em andamento';
+
+  @override
+  String get bromOneShotCompletedBadge => 'Concluída';
+
+  @override
+  String bromOneShotTurnsLabel(int turns) {
+    return '$turns turno(s)';
+  }
+
+  @override
+  String get bromSessionZeroTitle => 'Sessão Zero · One-shot';
+
+  @override
+  String get bromSessionZeroCharLabel => 'Personagem';
+
+  @override
+  String get bromSessionZeroNoCharsTitle => 'Nenhum personagem salvo';
+
+  @override
+  String get bromSessionZeroNoCharsBody =>
+      'Crie ou importe um personagem antes de iniciar uma one-shot com o Brom.';
+
+  @override
+  String get bromSessionZeroCreateCharAction => 'Criar personagem';
+
+  @override
+  String bromSessionZeroCompanionToggle(String name) {
+    return 'Incluir companheiro PNJ ($name)';
+  }
+
+  @override
+  String get bromSessionZeroCompanionRecommended =>
+      'Recomendado para aventuras solo de nível 1–2.';
+
+  @override
+  String get bromSessionZeroToneLabel => 'Tom da aventura';
+
+  @override
+  String get bromSessionZeroDurationLabel => 'Duração estimada';
+
+  @override
+  String get bromSessionZeroThemeLabel => 'Tema ou gancho opcional';
+
+  @override
+  String get bromSessionZeroThemeHint =>
+      'Ex.: resgate em ruínas submersas, mistério na estalagem...';
+
+  @override
+  String get bromSessionZeroLinesLabel => 'Linhas (proibições absolutas)';
+
+  @override
+  String get bromSessionZeroVeilsLabel => 'Véus (tratar fora de cena)';
+
+  @override
+  String get bromSessionZeroCustomSafetyHint => 'Adicionar tema...';
+
+  @override
+  String get bromSessionZeroShowDcToggle => 'Mostrar CD dos testes';
+
+  @override
+  String get bromSessionZeroShowDcHint =>
+      'Desative para manter a dificuldade oculta até o resultado.';
+
+  @override
+  String get bromSessionZeroStartButton => 'Iniciar aventura';
+
+  @override
+  String get bromSessionZeroPreparing =>
+      'Brom está tecendo o roteiro oculto...';
+
+  @override
+  String get bromSessionZeroMissingKeyTitle => 'Chave de IA necessária';
+
+  @override
+  String get bromSessionZeroMissingKeyBody =>
+      'Configure uma chave (Groq, Hugging Face ou Anthropic) em Configurações para jogar com o Brom.';
+
+  @override
+  String bromTableHpPill(int current, int max) {
+    return 'PV $current/$max';
+  }
+
+  @override
+  String get bromTableQuickSheetTitle => 'Resumo rápido da ficha';
+
+  @override
+  String get bromTableOpenFullSheet => 'Abrir ficha completa';
+
+  @override
+  String bromTableCombatRound(int round) {
+    return 'Combate · Rodada $round';
+  }
+
+  @override
+  String get bromTableNextTurnAction => 'Próximo turno';
+
+  @override
+  String get bromTableEndCombatAction => 'Encerrar combate';
+
+  @override
+  String bromTablePendingRollBanner(String reason) {
+    return 'Brom pediu um teste ($reason). Toque para rolar.';
+  }
+
+  @override
+  String get bromTableRollNowButton => 'Rolar agora';
+
+  @override
+  String get bromTableRollAppTab => 'Rolar no app';
+
+  @override
+  String get bromTableRollPhysicalTab => 'Dado físico';
+
+  @override
+  String get bromTableRollPhysicalLabel => 'Resultado natural do d20 (1–20)';
+
+  @override
+  String get bromTableRollSubmitButton => 'Confirmar rolagem';
+
+  @override
+  String get bromTableRollAgainButton => 'Rolar d20';
+
+  @override
+  String get bromTableHiddenDcLabel => 'CD oculta';
+
+  @override
+  String bromTableShownDcLabel(int dc) {
+    return 'CD $dc';
+  }
+
+  @override
+  String get bromTableUndoAction => 'Desfazer';
+
+  @override
+  String get bromTableUndoneTag => 'Desfeito';
+
+  @override
+  String get bromTableUndoDoneSnackbar => 'Último evento desfeito na ficha.';
+
+  @override
+  String get bromTableXCardTooltip => 'Carta X (segurança de mesa)';
+
+  @override
+  String get bromTableXCardTitle => 'Acionar Carta X?';
+
+  @override
+  String get bromTableXCardBody =>
+      'O Brom interromperá imediatamente esta cena sem questionar e mudará para um caminho seguro.';
+
+  @override
+  String get bromTableXCardTopicLabel => 'Tema ou elemento a evitar (opcional)';
+
+  @override
+  String get bromTableXCardConfirm => 'Redirecionar cena';
+
+  @override
+  String get bromTableInputHint => 'O que você faz?';
+
+  @override
+  String get bromTableFinishAdventure => 'Encerrar aventura';
+
+  @override
+  String get bromTableFinishConfirmBody =>
+      'Gerar o resumo final e marcar esta one-shot como concluída?';
+
+  @override
+  String get bromTableExportMarkdown => 'Exportar crônica (.md)';
+
+  @override
+  String bromTableExportSuccess(String filename) {
+    return 'Crônica \"$filename\" pronta.';
+  }
+
+  @override
+  String get bromTableClosingSummaryTitle => 'Crônica Final da Aventura';
+
+  @override
+  String get bromTableToggleShowDc => 'Mostrar CD dos testes';
+
+  @override
+  String get bromTableHideDc => 'Ocultar CD dos testes';
 
   @override
   String get bromOneShotSoonTitle =>
@@ -1808,8 +2007,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre o Brom';
 
   @override
-  String get aboutVersionLabel =>
-      'Versão 0.6.0 (Marco M6A · Base de IA e Brom Conselheiro)';
+  String get aboutVersionLabel => 'Versão 0.6.1 · D&D 5e SRD 5.1';
 
   @override
   String get aboutSrdLicenseTitle => 'Licença SRD 5.1 (CC-BY-4.0)';

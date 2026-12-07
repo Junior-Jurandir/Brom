@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:brom/app/providers.dart';
 import 'package:brom/app/theme/brom_theme.dart';
 import 'package:brom/l10n/app_localizations.dart';
+import 'package:brom_ai/brom_ai.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -17,6 +18,7 @@ class BromScreen extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     final cfgAsync = ref.watch(aiConfigControllerProvider);
     final threadsAsync = ref.watch(advisorThreadsProvider);
+    final adventuresAsync = ref.watch(adventuresProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -136,6 +138,80 @@ class BromScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
+                  l10n.bromOneShotSectionTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              FilledButton.icon(
+                onPressed: () => context.push('/brom/new'),
+                icon: const Icon(Icons.auto_stories_outlined, size: 18),
+                label: Text(l10n.bromOneShotNewButton),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          adventuresAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) =>
+                Card(child: ListTile(title: Text(l10n.commonErrorLoading))),
+            data: (adventures) {
+              if (adventures.isEmpty) {
+                return Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(l10n.bromOneShotEmpty),
+                  ),
+                );
+              }
+              return Column(
+                children: [
+                  for (final adv in adventures)
+                    Card(
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor:
+                              adv.status == AdventureStatus.completed
+                              ? colors.secondaryContainer
+                              : colors.tertiaryContainer,
+                          foregroundColor:
+                              adv.status == AdventureStatus.completed
+                              ? colors.onSecondaryContainer
+                              : colors.onTertiaryContainer,
+                          child: const Icon(Icons.local_fire_department),
+                        ),
+                        title: Text(
+                          adv.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(
+                          '${adv.status == AdventureStatus.completed ? l10n.bromOneShotCompletedBadge : l10n.bromOneShotActiveBadge} · '
+                          '${l10n.bromOneShotTurnsLabel(adv.turnCount)} · '
+                          '${l10n.bromAdvisorTokensLabel(adv.totalTokens)}',
+                        ),
+                        trailing: IconButton(
+                          tooltip: l10n.commonDelete,
+                          onPressed: () => unawaited(
+                            ref
+                                .read(adventureRepositoryProvider)
+                                .delete(adv.id),
+                          ),
+                          icon: const Icon(Icons.delete_outline, size: 18),
+                        ),
+                        onTap: () => context.push(
+                          '/brom/adventure/${Uri.encodeComponent(adv.id)}',
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
                   l10n.bromAdvisorSectionTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
@@ -195,17 +271,6 @@ class BromScreen extends ConsumerWidget {
                 ],
               );
             },
-          ),
-          const SizedBox(height: 16),
-          Card(
-            child: ListTile(
-              leading: Icon(
-                Icons.auto_stories_outlined,
-                color: colors.tertiary,
-              ),
-              title: Text(l10n.bromOneShotSoonTitle),
-              subtitle: Text(l10n.bromOneShotSoonBody),
-            ),
           ),
         ],
       ),

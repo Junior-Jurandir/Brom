@@ -2647,6 +2647,12 @@ abstract class AppLocalizations {
   /// **'Abrir a mesa do Mestre IA e iniciar uma aventura.'**
   String get homeContinueBromSubtitle;
 
+  /// No description provided for @homeContinueBromActiveSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Retomar \"{title}\"'**
+  String homeContinueBromActiveSubtitle(String title);
+
   /// No description provided for @bromTitle.
   ///
   /// In pt, this message translates to:
@@ -2700,6 +2706,348 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhuma consulta salva ainda. Comece uma conversa sobre sua ficha, campanha ou regras do SRD 5.1.'**
   String get bromAdvisorEmpty;
+
+  /// No description provided for @bromOneShotSectionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aventuras One-shot'**
+  String get bromOneShotSectionTitle;
+
+  /// No description provided for @bromOneShotNewButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova One-shot'**
+  String get bromOneShotNewButton;
+
+  /// No description provided for @bromOneShotEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma aventura one-shot iniciada ainda. Escolha um personagem e faça uma Sessão Zero rápida.'**
+  String get bromOneShotEmpty;
+
+  /// No description provided for @bromOneShotActiveBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em andamento'**
+  String get bromOneShotActiveBadge;
+
+  /// No description provided for @bromOneShotCompletedBadge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluída'**
+  String get bromOneShotCompletedBadge;
+
+  /// No description provided for @bromOneShotTurnsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'{turns} turno(s)'**
+  String bromOneShotTurnsLabel(int turns);
+
+  /// No description provided for @bromSessionZeroTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sessão Zero · One-shot'**
+  String get bromSessionZeroTitle;
+
+  /// No description provided for @bromSessionZeroCharLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personagem'**
+  String get bromSessionZeroCharLabel;
+
+  /// No description provided for @bromSessionZeroNoCharsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum personagem salvo'**
+  String get bromSessionZeroNoCharsTitle;
+
+  /// No description provided for @bromSessionZeroNoCharsBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie ou importe um personagem antes de iniciar uma one-shot com o Brom.'**
+  String get bromSessionZeroNoCharsBody;
+
+  /// No description provided for @bromSessionZeroCreateCharAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar personagem'**
+  String get bromSessionZeroCreateCharAction;
+
+  /// No description provided for @bromSessionZeroCompanionToggle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Incluir companheiro PNJ ({name})'**
+  String bromSessionZeroCompanionToggle(String name);
+
+  /// No description provided for @bromSessionZeroCompanionRecommended.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recomendado para aventuras solo de nível 1–2.'**
+  String get bromSessionZeroCompanionRecommended;
+
+  /// No description provided for @bromSessionZeroToneLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tom da aventura'**
+  String get bromSessionZeroToneLabel;
+
+  /// No description provided for @bromSessionZeroDurationLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração estimada'**
+  String get bromSessionZeroDurationLabel;
+
+  /// No description provided for @bromSessionZeroThemeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema ou gancho opcional'**
+  String get bromSessionZeroThemeLabel;
+
+  /// No description provided for @bromSessionZeroThemeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: resgate em ruínas submersas, mistério na estalagem...'**
+  String get bromSessionZeroThemeHint;
+
+  /// No description provided for @bromSessionZeroLinesLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas (proibições absolutas)'**
+  String get bromSessionZeroLinesLabel;
+
+  /// No description provided for @bromSessionZeroVeilsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Véus (tratar fora de cena)'**
+  String get bromSessionZeroVeilsLabel;
+
+  /// No description provided for @bromSessionZeroCustomSafetyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar tema...'**
+  String get bromSessionZeroCustomSafetyHint;
+
+  /// No description provided for @bromSessionZeroShowDcToggle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar CD dos testes'**
+  String get bromSessionZeroShowDcToggle;
+
+  /// No description provided for @bromSessionZeroShowDcHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desative para manter a dificuldade oculta até o resultado.'**
+  String get bromSessionZeroShowDcHint;
+
+  /// No description provided for @bromSessionZeroStartButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciar aventura'**
+  String get bromSessionZeroStartButton;
+
+  /// No description provided for @bromSessionZeroPreparing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brom está tecendo o roteiro oculto...'**
+  String get bromSessionZeroPreparing;
+
+  /// No description provided for @bromSessionZeroMissingKeyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave de IA necessária'**
+  String get bromSessionZeroMissingKeyTitle;
+
+  /// No description provided for @bromSessionZeroMissingKeyBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configure uma chave (Groq, Hugging Face ou Anthropic) em Configurações para jogar com o Brom.'**
+  String get bromSessionZeroMissingKeyBody;
+
+  /// No description provided for @bromTableHpPill.
+  ///
+  /// In pt, this message translates to:
+  /// **'PV {current}/{max}'**
+  String bromTableHpPill(int current, int max);
+
+  /// No description provided for @bromTableQuickSheetTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo rápido da ficha'**
+  String get bromTableQuickSheetTitle;
+
+  /// No description provided for @bromTableOpenFullSheet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir ficha completa'**
+  String get bromTableOpenFullSheet;
+
+  /// No description provided for @bromTableCombatRound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Combate · Rodada {round}'**
+  String bromTableCombatRound(int round);
+
+  /// No description provided for @bromTableNextTurnAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo turno'**
+  String get bromTableNextTurnAction;
+
+  /// No description provided for @bromTableEndCombatAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar combate'**
+  String get bromTableEndCombatAction;
+
+  /// No description provided for @bromTablePendingRollBanner.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brom pediu um teste ({reason}). Toque para rolar.'**
+  String bromTablePendingRollBanner(String reason);
+
+  /// No description provided for @bromTableRollNowButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar agora'**
+  String get bromTableRollNowButton;
+
+  /// No description provided for @bromTableRollAppTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar no app'**
+  String get bromTableRollAppTab;
+
+  /// No description provided for @bromTableRollPhysicalTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dado físico'**
+  String get bromTableRollPhysicalTab;
+
+  /// No description provided for @bromTableRollPhysicalLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resultado natural do d20 (1–20)'**
+  String get bromTableRollPhysicalLabel;
+
+  /// No description provided for @bromTableRollSubmitButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar rolagem'**
+  String get bromTableRollSubmitButton;
+
+  /// No description provided for @bromTableRollAgainButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rolar d20'**
+  String get bromTableRollAgainButton;
+
+  /// No description provided for @bromTableHiddenDcLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'CD oculta'**
+  String get bromTableHiddenDcLabel;
+
+  /// No description provided for @bromTableShownDcLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'CD {dc}'**
+  String bromTableShownDcLabel(int dc);
+
+  /// No description provided for @bromTableUndoAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get bromTableUndoAction;
+
+  /// No description provided for @bromTableUndoneTag.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfeito'**
+  String get bromTableUndoneTag;
+
+  /// No description provided for @bromTableUndoDoneSnackbar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Último evento desfeito na ficha.'**
+  String get bromTableUndoDoneSnackbar;
+
+  /// No description provided for @bromTableXCardTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carta X (segurança de mesa)'**
+  String get bromTableXCardTooltip;
+
+  /// No description provided for @bromTableXCardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acionar Carta X?'**
+  String get bromTableXCardTitle;
+
+  /// No description provided for @bromTableXCardBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Brom interromperá imediatamente esta cena sem questionar e mudará para um caminho seguro.'**
+  String get bromTableXCardBody;
+
+  /// No description provided for @bromTableXCardTopicLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema ou elemento a evitar (opcional)'**
+  String get bromTableXCardTopicLabel;
+
+  /// No description provided for @bromTableXCardConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Redirecionar cena'**
+  String get bromTableXCardConfirm;
+
+  /// No description provided for @bromTableInputHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você faz?'**
+  String get bromTableInputHint;
+
+  /// No description provided for @bromTableFinishAdventure.
+  ///
+  /// In pt, this message translates to:
+  /// **'Encerrar aventura'**
+  String get bromTableFinishAdventure;
+
+  /// No description provided for @bromTableFinishConfirmBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar o resumo final e marcar esta one-shot como concluída?'**
+  String get bromTableFinishConfirmBody;
+
+  /// No description provided for @bromTableExportMarkdown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar crônica (.md)'**
+  String get bromTableExportMarkdown;
+
+  /// No description provided for @bromTableExportSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crônica \"{filename}\" pronta.'**
+  String bromTableExportSuccess(String filename);
+
+  /// No description provided for @bromTableClosingSummaryTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crônica Final da Aventura'**
+  String get bromTableClosingSummaryTitle;
+
+  /// No description provided for @bromTableToggleShowDc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar CD dos testes'**
+  String get bromTableToggleShowDc;
+
+  /// No description provided for @bromTableHideDc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocultar CD dos testes'**
+  String get bromTableHideDc;
 
   /// No description provided for @bromOneShotSoonTitle.
   ///
@@ -3262,7 +3610,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutVersionLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Versão 0.6.0 (Marco M6A · Base de IA e Brom Conselheiro)'**
+  /// **'Versão 0.6.1 · D&D 5e SRD 5.1'**
   String get aboutVersionLabel;
 
   /// No description provided for @aboutSrdLicenseTitle.

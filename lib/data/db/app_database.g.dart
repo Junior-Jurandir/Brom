@@ -3992,6 +3992,523 @@ class AdvisorThreadsCompanion extends UpdateCompanion<AdvisorThread> {
   }
 }
 
+class $AdventuresTable extends Adventures
+    with TableInfo<$AdventuresTable, Adventure> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AdventuresTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+    'mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('oneShot'),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _characterIdMeta = const VerificationMeta(
+    'characterId',
+  );
+  @override
+  late final GeneratedColumn<String> characterId = GeneratedColumn<String>(
+    'character_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _documentJsonMeta = const VerificationMeta(
+    'documentJson',
+  );
+  @override
+  late final GeneratedColumn<String> documentJson = GeneratedColumn<String>(
+    'document_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    mode,
+    title,
+    characterId,
+    campaignId,
+    status,
+    documentJson,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'adventures';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Adventure> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('mode')) {
+      context.handle(
+        _modeMeta,
+        mode.isAcceptableOrUnknown(data['mode']!, _modeMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('character_id')) {
+      context.handle(
+        _characterIdMeta,
+        characterId.isAcceptableOrUnknown(
+          data['character_id']!,
+          _characterIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_characterIdMeta);
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('document_json')) {
+      context.handle(
+        _documentJsonMeta,
+        documentJson.isAcceptableOrUnknown(
+          data['document_json']!,
+          _documentJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_documentJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Adventure map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Adventure(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      mode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mode'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      characterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}character_id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      documentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AdventuresTable createAlias(String alias) {
+    return $AdventuresTable(attachedDatabase, alias);
+  }
+}
+
+class Adventure extends DataClass implements Insertable<Adventure> {
+  final String id;
+  final String mode;
+  final String title;
+  final String characterId;
+  final String? campaignId;
+  final String status;
+  final String documentJson;
+  final DateTime updatedAt;
+  const Adventure({
+    required this.id,
+    required this.mode,
+    required this.title,
+    required this.characterId,
+    this.campaignId,
+    required this.status,
+    required this.documentJson,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['mode'] = Variable<String>(mode);
+    map['title'] = Variable<String>(title);
+    map['character_id'] = Variable<String>(characterId);
+    if (!nullToAbsent || campaignId != null) {
+      map['campaign_id'] = Variable<String>(campaignId);
+    }
+    map['status'] = Variable<String>(status);
+    map['document_json'] = Variable<String>(documentJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  AdventuresCompanion toCompanion(bool nullToAbsent) {
+    return AdventuresCompanion(
+      id: Value(id),
+      mode: Value(mode),
+      title: Value(title),
+      characterId: Value(characterId),
+      campaignId: campaignId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(campaignId),
+      status: Value(status),
+      documentJson: Value(documentJson),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory Adventure.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Adventure(
+      id: serializer.fromJson<String>(json['id']),
+      mode: serializer.fromJson<String>(json['mode']),
+      title: serializer.fromJson<String>(json['title']),
+      characterId: serializer.fromJson<String>(json['characterId']),
+      campaignId: serializer.fromJson<String?>(json['campaignId']),
+      status: serializer.fromJson<String>(json['status']),
+      documentJson: serializer.fromJson<String>(json['documentJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'mode': serializer.toJson<String>(mode),
+      'title': serializer.toJson<String>(title),
+      'characterId': serializer.toJson<String>(characterId),
+      'campaignId': serializer.toJson<String?>(campaignId),
+      'status': serializer.toJson<String>(status),
+      'documentJson': serializer.toJson<String>(documentJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  Adventure copyWith({
+    String? id,
+    String? mode,
+    String? title,
+    String? characterId,
+    Value<String?> campaignId = const Value.absent(),
+    String? status,
+    String? documentJson,
+    DateTime? updatedAt,
+  }) => Adventure(
+    id: id ?? this.id,
+    mode: mode ?? this.mode,
+    title: title ?? this.title,
+    characterId: characterId ?? this.characterId,
+    campaignId: campaignId.present ? campaignId.value : this.campaignId,
+    status: status ?? this.status,
+    documentJson: documentJson ?? this.documentJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  Adventure copyWithCompanion(AdventuresCompanion data) {
+    return Adventure(
+      id: data.id.present ? data.id.value : this.id,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      title: data.title.present ? data.title.value : this.title,
+      characterId: data.characterId.present
+          ? data.characterId.value
+          : this.characterId,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      status: data.status.present ? data.status.value : this.status,
+      documentJson: data.documentJson.present
+          ? data.documentJson.value
+          : this.documentJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Adventure(')
+          ..write('id: $id, ')
+          ..write('mode: $mode, ')
+          ..write('title: $title, ')
+          ..write('characterId: $characterId, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('status: $status, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    mode,
+    title,
+    characterId,
+    campaignId,
+    status,
+    documentJson,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Adventure &&
+          other.id == this.id &&
+          other.mode == this.mode &&
+          other.title == this.title &&
+          other.characterId == this.characterId &&
+          other.campaignId == this.campaignId &&
+          other.status == this.status &&
+          other.documentJson == this.documentJson &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AdventuresCompanion extends UpdateCompanion<Adventure> {
+  final Value<String> id;
+  final Value<String> mode;
+  final Value<String> title;
+  final Value<String> characterId;
+  final Value<String?> campaignId;
+  final Value<String> status;
+  final Value<String> documentJson;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const AdventuresCompanion({
+    this.id = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.title = const Value.absent(),
+    this.characterId = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.documentJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AdventuresCompanion.insert({
+    required String id,
+    this.mode = const Value.absent(),
+    required String title,
+    required String characterId,
+    this.campaignId = const Value.absent(),
+    required String status,
+    required String documentJson,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       characterId = Value(characterId),
+       status = Value(status),
+       documentJson = Value(documentJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<Adventure> custom({
+    Expression<String>? id,
+    Expression<String>? mode,
+    Expression<String>? title,
+    Expression<String>? characterId,
+    Expression<String>? campaignId,
+    Expression<String>? status,
+    Expression<String>? documentJson,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (mode != null) 'mode': mode,
+      if (title != null) 'title': title,
+      if (characterId != null) 'character_id': characterId,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (status != null) 'status': status,
+      if (documentJson != null) 'document_json': documentJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AdventuresCompanion copyWith({
+    Value<String>? id,
+    Value<String>? mode,
+    Value<String>? title,
+    Value<String>? characterId,
+    Value<String?>? campaignId,
+    Value<String>? status,
+    Value<String>? documentJson,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AdventuresCompanion(
+      id: id ?? this.id,
+      mode: mode ?? this.mode,
+      title: title ?? this.title,
+      characterId: characterId ?? this.characterId,
+      campaignId: campaignId ?? this.campaignId,
+      status: status ?? this.status,
+      documentJson: documentJson ?? this.documentJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (characterId.present) {
+      map['character_id'] = Variable<String>(characterId.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (documentJson.present) {
+      map['document_json'] = Variable<String>(documentJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdventuresCompanion(')
+          ..write('id: $id, ')
+          ..write('mode: $mode, ')
+          ..write('title: $title, ')
+          ..write('characterId: $characterId, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('status: $status, ')
+          ..write('documentJson: $documentJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4006,6 +4523,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SessionLogsTable sessionLogs = $SessionLogsTable(this);
   late final $CampaignNotesTable campaignNotes = $CampaignNotesTable(this);
   late final $AdvisorThreadsTable advisorThreads = $AdvisorThreadsTable(this);
+  late final $AdventuresTable adventures = $AdventuresTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4021,6 +4539,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sessionLogs,
     campaignNotes,
     advisorThreads,
+    adventures,
   ];
 }
 
@@ -6265,6 +6784,273 @@ typedef $$AdvisorThreadsTableProcessedTableManager =
       AdvisorThread,
       PrefetchHooks Function()
     >;
+typedef $$AdventuresTableCreateCompanionBuilder = AdventuresCompanion Function({
+  required String id,
+  Value<String> mode,
+  required String title,
+  required String characterId,
+  Value<String?> campaignId,
+  required String status,
+  required String documentJson,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$AdventuresTableUpdateCompanionBuilder = AdventuresCompanion Function({
+  Value<String> id,
+  Value<String> mode,
+  Value<String> title,
+  Value<String> characterId,
+  Value<String?> campaignId,
+  Value<String> status,
+  Value<String> documentJson,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$AdventuresTableFilterComposer
+    extends Composer<_$AppDatabase, $AdventuresTable> {
+  $$AdventuresTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AdventuresTableOrderingComposer
+    extends Composer<_$AppDatabase, $AdventuresTable> {
+  $$AdventuresTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AdventuresTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AdventuresTable> {
+  $$AdventuresTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get mode =>
+      $composableBuilder(column: $table.mode, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get characterId => $composableBuilder(
+    column: $table.characterId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get campaignId => $composableBuilder(
+    column: $table.campaignId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get documentJson => $composableBuilder(
+    column: $table.documentJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AdventuresTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AdventuresTable,
+          Adventure,
+          $$AdventuresTableFilterComposer,
+          $$AdventuresTableOrderingComposer,
+          $$AdventuresTableAnnotationComposer,
+          $$AdventuresTableCreateCompanionBuilder,
+          $$AdventuresTableUpdateCompanionBuilder,
+          (
+            Adventure,
+            BaseReferences<_$AppDatabase, $AdventuresTable, Adventure>,
+          ),
+          Adventure,
+          PrefetchHooks Function()
+        > {
+  $$AdventuresTableTableManager(_$AppDatabase db, $AdventuresTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AdventuresTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AdventuresTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AdventuresTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> characterId = const Value.absent(),
+                Value<String?> campaignId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> documentJson = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AdventuresCompanion(
+                id: id,
+                mode: mode,
+                title: title,
+                characterId: characterId,
+                campaignId: campaignId,
+                status: status,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String> mode = const Value.absent(),
+                required String title,
+                required String characterId,
+                Value<String?> campaignId = const Value.absent(),
+                required String status,
+                required String documentJson,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AdventuresCompanion.insert(
+                id: id,
+                mode: mode,
+                title: title,
+                characterId: characterId,
+                campaignId: campaignId,
+                status: status,
+                documentJson: documentJson,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AdventuresTable, Adventure>(table),
+                  BaseReferences<_$AppDatabase, $AdventuresTable, Adventure>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AdventuresTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AdventuresTable,
+      Adventure,
+      $$AdventuresTableFilterComposer,
+      $$AdventuresTableOrderingComposer,
+      $$AdventuresTableAnnotationComposer,
+      $$AdventuresTableCreateCompanionBuilder,
+      $$AdventuresTableUpdateCompanionBuilder,
+      (Adventure, BaseReferences<_$AppDatabase, $AdventuresTable, Adventure>),
+      Adventure,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6289,4 +7075,6 @@ class $AppDatabaseManager {
       $$CampaignNotesTableTableManager(_db, _db.campaignNotes);
   $$AdvisorThreadsTableTableManager get advisorThreads =>
       $$AdvisorThreadsTableTableManager(_db, _db.advisorThreads);
+  $$AdventuresTableTableManager get adventures =>
+      $$AdventuresTableTableManager(_db, _db.adventures);
 }

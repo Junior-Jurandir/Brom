@@ -7,7 +7,7 @@ import 'package:uuid/uuid.dart';
 
 const String characterExportFormat = 'brom.character';
 const int currentCharacterSchemaVersion = 1;
-const String bromAppVersion = '0.5.0';
+const String bromAppVersion = '0.6.1';
 
 /// Reference to a pack declared in `requiredPacks` of an exported character.
 class RequiredPackRef {

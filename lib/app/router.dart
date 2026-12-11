@@ -1,5 +1,6 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/app/shell/app_shell.dart';
+import 'package:brom/features/auth/presentation/account_screen.dart';
 import 'package:brom/features/brom/presentation/adventure_table_screen.dart';
 import 'package:brom/features/brom/presentation/advisor_chat_screen.dart';
 import 'package:brom/features/brom/presentation/brom_memory_screen.dart';
@@ -111,6 +112,11 @@ GoRouter createRouter(WidgetRef ref, {required Listenable refreshListenable}) {
         parentNavigatorKey: _rootNavigatorKey,
         path: '/settings/ai',
         builder: (context, state) => const AiSettingsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/settings/account',
+        builder: (context, state) => const AccountScreen(),
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,

@@ -110,6 +110,12 @@ class CharacterRepository {
     return rows.map(_decodeRow).whereType<CharacterDocument>().toList();
   }
 
+  /// Returns precomputed summary labels keyed by character id.
+  Future<Map<String, String>> getAllSummariesById() async {
+    final rows = await _db.select(_db.characters).get();
+    return {for (final r in rows) r.id: r.summary};
+  }
+
   /// Inserts or updates [doc] with its precomputed listing [summary].
   Future<void> save(CharacterDocument doc, {required String summary}) async {
     final totalLevel = doc.levels.isEmpty ? 1 : doc.levels.length;
@@ -126,6 +132,7 @@ class CharacterRepository {
             updatedAt: doc.updatedAt,
           ),
         );
+    await _db.clearTombstone('characters', doc.id);
     await _markLocalChange();
   }
 
@@ -154,8 +161,11 @@ class CharacterRepository {
   }
 
   /// Deletes character [id].
-  Future<void> delete(String id) async {
+  Future<void> delete(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.characters)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('characters', id);
+    }
     await _markLocalChange();
   }
 

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Supported BYOK LLM providers for Brom.
 enum LlmProviderId {
   groq('Groq', 'https://api.groq.com/openai/v1'),
@@ -172,3 +174,38 @@ abstract interface class LlmProvider {
 
 /// Helper to estimate token count cleanly (~4 chars per token).
 int estimateTokenCount(String text) => (text.length + 3) ~/ 4;
+
+/// Extracts a concise, sanitized error detail from a provider JSON error body.
+String? extractProviderErrorDetail(String body, {String? secretToRedact}) {
+  final trimmed = body.trim();
+  if (trimmed.isEmpty) return null;
+
+  String? rawMessage;
+  try {
+    final decoded = jsonDecode(trimmed);
+    if (decoded is Map<String, Object?>) {
+      final err = decoded['error'];
+      if (err is Map<String, Object?> && err['message'] is String) {
+        rawMessage = err['message'] as String;
+      } else if (err is String) {
+        rawMessage = err;
+      } else if (decoded['message'] is String) {
+        rawMessage = decoded['message'] as String;
+      }
+    }
+  } on FormatException {
+    return null;
+  }
+
+  if (rawMessage == null) return null;
+  var normalized = rawMessage.replaceAll(RegExp(r'\s+'), ' ').trim();
+  final secret = secretToRedact?.trim();
+  if (secret != null && secret.isNotEmpty) {
+    normalized = normalized.replaceAll(secret, '[REDACTED]');
+  }
+  if (normalized.isEmpty) return null;
+  if (normalized.length > 200) {
+    return '${normalized.substring(0, 200)}…';
+  }
+  return normalized;
+}

@@ -128,10 +128,14 @@ class AdventureRepository {
             updatedAt: doc.updatedAt,
           ),
         );
+    await _db.clearTombstone('adventures', doc.id);
   }
 
-  Future<void> delete(String id) async {
+  Future<void> delete(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.adventures)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('adventures', id);
+    }
   }
 
   AdventureDocument? _decode(String raw) {

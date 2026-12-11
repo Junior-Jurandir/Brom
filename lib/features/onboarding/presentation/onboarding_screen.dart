@@ -1,16 +1,47 @@
 import 'package:brom/app/providers.dart';
 import 'package:brom/app/theme/brom_theme.dart';
+import 'package:brom/features/auth/presentation/widgets/cloud_auth_form.dart';
 import 'package:brom/features/sources/presentation/pack_import_helper.dart';
 import 'package:brom/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class OnboardingScreen extends ConsumerWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  bool _continuingAsGuest = false;
+
+  Future<void> _finishOnboarding() async {
+    await ref.read(onboardingControllerProvider.notifier).completeOnboarding();
+    if (mounted) {
+      context.go('/');
+    }
+  }
+
+  Future<void> _continueAsGuest() async {
+    if (_continuingAsGuest) return;
+    setState(() {
+      _continuingAsGuest = true;
+    });
+    try {
+      await _finishOnboarding();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _continuingAsGuest = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
@@ -24,7 +55,7 @@ class OnboardingScreen extends ConsumerWidget {
               children: [
                 Icon(
                   Icons.local_fire_department,
-                  size: 64,
+                  size: 56,
                   color: colors.primary,
                 ),
                 const SizedBox(height: 12),
@@ -38,6 +69,56 @@ class OnboardingScreen extends ConsumerWidget {
                   l10n.onboardingSubtitle,
                   style: BromTypography.narrative(context),
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                CloudAuthForm(
+                  onAuthenticated: _finishOnboarding,
+                  secondaryActionBuilder: (context, submitting) {
+                    final disabled = submitting || _continuingAsGuest;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            const Expanded(child: Divider()),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Text(
+                                l10n.onboardingOrDivider,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: colors.onSurfaceVariant),
+                              ),
+                            ),
+                            const Expanded(child: Divider()),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: disabled ? null : _continueAsGuest,
+                          icon: _continuingAsGuest
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.person_outline),
+                          label: Text(l10n.onboardingContinueAsGuest),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.onboardingGuestHint,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
                 _InfoCard(
@@ -55,28 +136,16 @@ class OnboardingScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _InfoCard(
-                  icon: Icons.save_outlined,
+                  icon: Icons.cloud_sync_outlined,
                   iconColor: colors.primary,
                   title: l10n.onboardingBackupTitle,
                   body: l10n.onboardingBackupBody,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: () => pickAndImportContentPack(context, ref),
                   icon: const Icon(Icons.upload_file),
                   label: Text(l10n.onboardingImportOptional),
-                ),
-                const SizedBox(height: 12),
-                FilledButton(
-                  onPressed: () async {
-                    await ref
-                        .read(onboardingControllerProvider.notifier)
-                        .completeOnboarding();
-                    if (context.mounted) {
-                      context.go('/');
-                    }
-                  },
-                  child: Text(l10n.onboardingStart),
                 ),
               ],
             ),

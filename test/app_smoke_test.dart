@@ -27,13 +27,15 @@ void main() {
 
       // Onboarding screen appears on first launch
       expect(find.text('Bem-vindo ao Brom'), findsOneWidget);
-      final startBtn = find.text('Começar aventura');
+      expect(find.text('Entrar e sincronizar'), findsOneWidget);
+      final guestBtn = find.text('Continuar como convidado');
+      expect(guestBtn, findsOneWidget);
       await tester.scrollUntilVisible(
-        startBtn,
+        guestBtn,
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(startBtn);
+      await tester.tap(guestBtn);
       await tester.pumpAndSettle();
 
       // 5 main destinations in pt-BR

@@ -111,11 +111,12 @@ class CampaignRepository {
               mode: InsertMode.insertOrIgnore,
             );
       }
+      await _db.clearTombstone('campaigns', doc.id);
     });
     await _markLocalChange();
   }
 
-  Future<void> delete(String id) async {
+  Future<void> delete(String id, {bool recordTombstone = true}) async {
     await _db.transaction(() async {
       await (_db.delete(
         _db.campaignNotes,
@@ -128,6 +129,9 @@ class CampaignRepository {
       )..where((t) => t.campaignId.equals(id))).go();
       await (_db.delete(_db.campaigns)..where((t) => t.id.equals(id))).go();
     });
+    if (recordTombstone) {
+      await _db.recordTombstone('campaigns', id);
+    }
     await _markLocalChange();
   }
 
@@ -229,6 +233,11 @@ class CampaignRepository {
     );
   }
 
+  Future<List<SessionLogDocument>> getAllSessions() async {
+    final rows = await _db.select(_db.sessionLogs).get();
+    return rows.map(_decodeSessionRow).whereType<SessionLogDocument>().toList();
+  }
+
   Future<List<SessionLogDocument>> getSessions(String campaignId) async {
     final rows =
         await (_db.select(_db.sessionLogs)
@@ -267,11 +276,15 @@ class CampaignRepository {
             updatedAt: log.updatedAt,
           ),
         );
+    await _db.clearTombstone('session_logs', log.id);
     await _markLocalChange();
   }
 
-  Future<void> deleteSession(String id) async {
+  Future<void> deleteSession(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.sessionLogs)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('session_logs', id);
+    }
     await _markLocalChange();
   }
 
@@ -368,6 +381,11 @@ class CampaignRepository {
     );
   }
 
+  Future<List<CampaignNoteDocument>> getAllNotes() async {
+    final rows = await _db.select(_db.campaignNotes).get();
+    return rows.map(_decodeNoteRow).whereType<CampaignNoteDocument>().toList();
+  }
+
   Future<List<CampaignNoteDocument>> getNotes(String campaignId) async {
     final rows =
         await (_db.select(_db.campaignNotes)
@@ -390,11 +408,15 @@ class CampaignRepository {
             updatedAt: note.updatedAt,
           ),
         );
+    await _db.clearTombstone('campaign_notes', note.id);
     await _markLocalChange();
   }
 
-  Future<void> deleteNote(String id) async {
+  Future<void> deleteNote(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.campaignNotes)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('campaign_notes', id);
+    }
     await _markLocalChange();
   }
 

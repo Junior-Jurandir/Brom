@@ -22,6 +22,7 @@ class HomeScreen extends ConsumerWidget {
     final activeAdventure = adventures
         .where((a) => a.status == AdventureStatus.active)
         .firstOrNull;
+    final cloudUser = ref.watch(cloudUserProvider).value;
     final spellsCount = ref.watch(activeSpellsProvider).value?.length ?? 0;
     final itemsCount = ref.watch(activeItemsProvider).value?.length ?? 0;
     final showBackupReminder = ref.watch(backupReminderProvider).value ?? false;
@@ -36,6 +37,15 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          IconButton(
+            tooltip: l10n.homeAccountTooltip,
+            onPressed: () => context.push('/settings/account'),
+            icon: Icon(
+              cloudUser == null
+                  ? Icons.cloud_off_outlined
+                  : Icons.cloud_done_outlined,
+            ),
+          ),
           IconButton(
             tooltip: l10n.homeOpenSettings,
             onPressed: () => context.push('/settings'),

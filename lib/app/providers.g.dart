@@ -1613,7 +1613,7 @@ final class AiConfigControllerProvider
 }
 
 String _$aiConfigControllerHash() =>
-    r'16127964665281696b5ca38b18610dc16b1c6f0d';
+    r'3d06e4dd6ef16c2f1cf1f5f53305e7a1d355e719';
 
 abstract class _$AiConfigController extends $AsyncNotifier<AiConfigState> {
   FutureOr<AiConfigState> build();
@@ -1658,7 +1658,7 @@ final class ThemeModeControllerProvider
 }
 
 String _$themeModeControllerHash() =>
-    r'5727488d76081a571266a6de195d1d4e8fefc216';
+    r'0492a97da55d0988f2b073dc8bf928f955b984cc';
 
 abstract class _$ThemeModeController extends $AsyncNotifier<ThemeMode> {
   FutureOr<ThemeMode> build();
@@ -1703,7 +1703,7 @@ final class UnitSystemControllerProvider
 }
 
 String _$unitSystemControllerHash() =>
-    r'f50618c2d52e28f1819b161d92d7dade2a710dc0';
+    r'c2f63eaa7abeadd67a6a19400545310a3a44f33a';
 
 abstract class _$UnitSystemController extends $AsyncNotifier<UnitSystem> {
   FutureOr<UnitSystem> build();
@@ -1748,7 +1748,7 @@ final class OnboardingControllerProvider
 }
 
 String _$onboardingControllerHash() =>
-    r'0a9a24346c51264d195584c4894e9970c29b1bdc';
+    r'd4f1e4408cc274db82b05a55c8116266cb69aa96';
 
 abstract class _$OnboardingController extends $AsyncNotifier<bool> {
   FutureOr<bool> build();
@@ -1761,6 +1761,272 @@ abstract class _$OnboardingController extends $AsyncNotifier<bool> {
             as $ClassProviderElement<
               AnyNotifier<AsyncValue<bool>, bool>,
               AsyncValue<bool>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(supabaseClient)
+final supabaseClientProvider = SupabaseClientProvider._();
+
+final class SupabaseClientProvider
+    extends
+        $FunctionalProvider<SupabaseClient?, SupabaseClient?, SupabaseClient?>
+    with $Provider<SupabaseClient?> {
+  SupabaseClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'supabaseClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$supabaseClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<SupabaseClient?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SupabaseClient? create(Ref ref) {
+    return supabaseClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SupabaseClient? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SupabaseClient?>(value),
+    );
+  }
+}
+
+String _$supabaseClientHash() => r'94ed9e1a7b745ad84ec84fbb9ff0111facb29a2e';
+
+@ProviderFor(cloudAuthService)
+final cloudAuthServiceProvider = CloudAuthServiceProvider._();
+
+final class CloudAuthServiceProvider
+    extends
+        $FunctionalProvider<
+          CloudAuthService,
+          CloudAuthService,
+          CloudAuthService
+        >
+    with $Provider<CloudAuthService> {
+  CloudAuthServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cloudAuthServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cloudAuthServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<CloudAuthService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  CloudAuthService create(Ref ref) {
+    return cloudAuthService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CloudAuthService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CloudAuthService>(value),
+    );
+  }
+}
+
+String _$cloudAuthServiceHash() => r'cedc1851b2f5ff7f29731cfe1a8da57ff1db6a71';
+
+@ProviderFor(cloudUser)
+final cloudUserProvider = CloudUserProvider._();
+
+final class CloudUserProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CloudUser?>,
+          CloudUser?,
+          Stream<CloudUser?>
+        >
+    with $FutureModifier<CloudUser?>, $StreamProvider<CloudUser?> {
+  CloudUserProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cloudUserProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cloudUserHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<CloudUser?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<CloudUser?> create(Ref ref) {
+    return cloudUser(ref);
+  }
+}
+
+String _$cloudUserHash() => r'b3601d740320471c9942f89b544371d7fce263ba';
+
+@ProviderFor(cloudSyncBackend)
+final cloudSyncBackendProvider = CloudSyncBackendProvider._();
+
+final class CloudSyncBackendProvider
+    extends
+        $FunctionalProvider<
+          CloudSyncBackend?,
+          CloudSyncBackend?,
+          CloudSyncBackend?
+        >
+    with $Provider<CloudSyncBackend?> {
+  CloudSyncBackendProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cloudSyncBackendProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cloudSyncBackendHash();
+
+  @$internal
+  @override
+  $ProviderElement<CloudSyncBackend?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CloudSyncBackend? create(Ref ref) {
+    return cloudSyncBackend(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CloudSyncBackend? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CloudSyncBackend?>(value),
+    );
+  }
+}
+
+String _$cloudSyncBackendHash() => r'a3074692b665a4cfa5006e9fe92bfddbc510bc98';
+
+@ProviderFor(supabaseSyncService)
+final supabaseSyncServiceProvider = SupabaseSyncServiceProvider._();
+
+final class SupabaseSyncServiceProvider
+    extends
+        $FunctionalProvider<
+          SupabaseSyncService?,
+          SupabaseSyncService?,
+          SupabaseSyncService?
+        >
+    with $Provider<SupabaseSyncService?> {
+  SupabaseSyncServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'supabaseSyncServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$supabaseSyncServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<SupabaseSyncService?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SupabaseSyncService? create(Ref ref) {
+    return supabaseSyncService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SupabaseSyncService? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SupabaseSyncService?>(value),
+    );
+  }
+}
+
+String _$supabaseSyncServiceHash() =>
+    r'337f0d5c49fe243a96457ad3975c7233bc22c950';
+
+@ProviderFor(CloudSyncController)
+final cloudSyncControllerProvider = CloudSyncControllerProvider._();
+
+final class CloudSyncControllerProvider
+    extends $AsyncNotifierProvider<CloudSyncController, CloudSyncState> {
+  CloudSyncControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cloudSyncControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cloudSyncControllerHash();
+
+  @$internal
+  @override
+  CloudSyncController create() => CloudSyncController();
+}
+
+String _$cloudSyncControllerHash() =>
+    r'25b08da7f4a912228b66c1384271229e31eee566';
+
+abstract class _$CloudSyncController extends $AsyncNotifier<CloudSyncState> {
+  FutureOr<CloudSyncState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<CloudSyncState>, CloudSyncState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<CloudSyncState>, CloudSyncState>,
+              AsyncValue<CloudSyncState>,
               Object?,
               Object?
             >;

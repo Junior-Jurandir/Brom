@@ -46,3 +46,8 @@ android/key.properties
 
 # Web
 /web/.dart_tool/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example

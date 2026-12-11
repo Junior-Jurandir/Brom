@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:brom/core/config/supabase_config.dart';
 import 'package:brom/core/platform/file_export.dart';
 import 'package:brom/data/brom/adventure_repository.dart';
 import 'package:brom/data/brom/advisor_repository.dart';
@@ -9,12 +10,16 @@ import 'package:brom/data/characters/character_repository.dart';
 import 'package:brom/data/content/content_repository.dart';
 import 'package:brom/data/db/app_database.dart';
 import 'package:brom/data/secure/secure_key_store.dart';
+import 'package:brom/data/sync/cloud_auth_service.dart';
+import 'package:brom/data/sync/cloud_sync_backend.dart';
+import 'package:brom/data/sync/supabase_sync_service.dart';
 import 'package:brom/features/export/backup_service.dart';
 import 'package:brom_ai/brom_ai.dart';
 import 'package:content_model/content_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'providers.g.dart';
 
@@ -22,6 +27,14 @@ const String _themeModeSettingKey = 'theme_mode';
 const String _unitSystemSettingKey = 'unit_system';
 const String _onboardingSettingKey = 'onboarding_completed';
 const String _aiConfigSettingKey = 'ai_config_json';
+const String _profileUpdatedSettingKey = 'profile_prefs_updated_at';
+
+Future<void> _markProfilePrefsUpdated(AppDatabase db) {
+  return db.setSetting(
+    _profileUpdatedSettingKey,
+    DateTime.now().toUtc().toIso8601String(),
+  );
+}
 
 /// Non-secret AI provider and model selection persisted in [AppSettings] (never holds API keys).
 class AiConfigState {
@@ -92,7 +105,7 @@ class AiConfigState {
       for (final p in LlmProviderId.values) {
         final v = (json['models']! as Map<String, Object?>)[p.name];
         if (v is String && v.trim().isNotEmpty) {
-          models[p] = v.trim();
+          models[p] = migrateRetiredModelId(p, v);
         }
       }
     }
@@ -312,9 +325,9 @@ class AiConfigController extends _$AiConfigController {
 
   Future<void> _save(AiConfigState next) async {
     state = AsyncData(next);
-    await ref
-        .read(appDatabaseProvider)
-        .setSetting(_aiConfigSettingKey, jsonEncode(next.toJson()));
+    final db = ref.read(appDatabaseProvider);
+    await db.setSetting(_aiConfigSettingKey, jsonEncode(next.toJson()));
+    await _markProfilePrefsUpdated(db);
   }
 
   Future<void> setProvider(LlmProviderId provider) async {
@@ -353,6 +366,7 @@ class ThemeModeController extends _$ThemeModeController {
     state = AsyncData(mode);
     final db = ref.read(appDatabaseProvider);
     await db.setSetting(_themeModeSettingKey, _encode(mode));
+    await _markProfilePrefsUpdated(db);
   }
 
   static ThemeMode _decode(String? raw) {
@@ -385,6 +399,7 @@ class UnitSystemController extends _$UnitSystemController {
     state = AsyncData(system);
     final db = ref.read(appDatabaseProvider);
     await db.setSetting(_unitSystemSettingKey, system.name);
+    await _markProfilePrefsUpdated(db);
   }
 }
 
@@ -394,12 +409,157 @@ class OnboardingController extends _$OnboardingController {
   Future<bool> build() async {
     final db = ref.watch(appDatabaseProvider);
     final saved = await db.getSetting(_onboardingSettingKey);
-    return saved == 'true';
+    if (saved == 'true') return true;
+    return ref.read(cloudAuthServiceProvider).currentUser != null;
   }
 
   Future<void> completeOnboarding() async {
     state = const AsyncData(true);
     final db = ref.read(appDatabaseProvider);
     await db.setSetting(_onboardingSettingKey, 'true');
+    await _markProfilePrefsUpdated(db);
+  }
+}
+
+class CloudSyncState {
+  const CloudSyncState({
+    this.isSyncing = false,
+    this.lastSyncedAt,
+    this.lastReport,
+    this.lastError,
+  });
+
+  final bool isSyncing;
+  final DateTime? lastSyncedAt;
+  final SyncReport? lastReport;
+  final String? lastError;
+
+  CloudSyncState copyWith({
+    bool? isSyncing,
+    DateTime? lastSyncedAt,
+    SyncReport? lastReport,
+    String? lastError,
+    bool clearError = false,
+  }) {
+    return CloudSyncState(
+      isSyncing: isSyncing ?? this.isSyncing,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      lastReport: lastReport ?? this.lastReport,
+      lastError: clearError ? null : (lastError ?? this.lastError),
+    );
+  }
+}
+
+@Riverpod(keepAlive: true)
+SupabaseClient? supabaseClient(Ref ref) {
+  return SupabaseConfig.isInitialized ? Supabase.instance.client : null;
+}
+
+@Riverpod(keepAlive: true)
+CloudAuthService cloudAuthService(Ref ref) {
+  final client = ref.watch(supabaseClientProvider);
+  if (client != null) {
+    return SupabaseCloudAuthService(client);
+  }
+  return OfflineCloudAuthService();
+}
+
+@Riverpod(keepAlive: true)
+Stream<CloudUser?> cloudUser(Ref ref) async* {
+  final auth = ref.watch(cloudAuthServiceProvider);
+  yield auth.currentUser;
+  yield* auth.onAuthStateChange;
+}
+
+@Riverpod(keepAlive: true)
+CloudSyncBackend? cloudSyncBackend(Ref ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client != null ? SupabaseCloudSyncBackend(client) : null;
+}
+
+@Riverpod(keepAlive: true)
+SupabaseSyncService? supabaseSyncService(Ref ref) {
+  final backend = ref.watch(cloudSyncBackendProvider);
+  if (backend == null) return null;
+  return SupabaseSyncService(
+    db: ref.watch(appDatabaseProvider),
+    backend: backend,
+    contentRepository: ref.watch(contentRepositoryProvider),
+    characterRepository: ref.watch(characterRepositoryProvider),
+    campaignRepository: ref.watch(campaignRepositoryProvider),
+    advisorRepository: ref.watch(advisorRepositoryProvider),
+    adventureRepository: ref.watch(adventureRepositoryProvider),
+    memoryRepository: ref.watch(memoryRepositoryProvider),
+  );
+}
+
+@Riverpod(keepAlive: true)
+class CloudSyncController extends _$CloudSyncController {
+  String? _lastAutoSyncedUserId;
+  Future<SyncReport?>? _inFlightSync;
+
+  @override
+  Future<CloudSyncState> build() async {
+    final db = ref.watch(appDatabaseProvider);
+    final rawLast = await db.getSetting(SupabaseSyncService.lastSyncSettingKey);
+    final lastSyncedAt = rawLast == null ? null : DateTime.tryParse(rawLast);
+
+    ref.listen<AsyncValue<CloudUser?>>(cloudUserProvider, (prev, next) {
+      final user = next.value;
+      if (user == null) {
+        _lastAutoSyncedUserId = null;
+      } else if (user.id != _lastAutoSyncedUserId) {
+        _lastAutoSyncedUserId = user.id;
+        Future.microtask(syncNow);
+      }
+    }, fireImmediately: true);
+
+    return CloudSyncState(lastSyncedAt: lastSyncedAt);
+  }
+
+  Future<SyncReport?> syncNow() {
+    final existing = _inFlightSync;
+    if (existing != null) return existing;
+
+    final future = _runSync().whenComplete(() {
+      _inFlightSync = null;
+    });
+    _inFlightSync = future;
+    return future;
+  }
+
+  Future<SyncReport?> _runSync() async {
+    if (!ref.mounted) return null;
+    final user =
+        ref.read(cloudAuthServiceProvider).currentUser ??
+        ref.read(cloudUserProvider).value;
+    final service = ref.read(supabaseSyncServiceProvider);
+    if (user == null || service == null) return null;
+
+    final current = state.value ?? const CloudSyncState();
+    if (current.isSyncing) return null;
+
+    state = AsyncData(current.copyWith(isSyncing: true, clearError: true));
+    try {
+      final report = await service.syncAll(user.id);
+      if (!ref.mounted) return report;
+      state = AsyncData(
+        CloudSyncState(
+          isSyncing: false,
+          lastSyncedAt: report.syncedAt,
+          lastReport: report,
+        ),
+      );
+      return report;
+    } on Object catch (e) {
+      if (!ref.mounted) return null;
+      state = AsyncData(
+        (state.value ?? const CloudSyncState()).copyWith(
+          isSyncing: false,
+          lastError: e.toString(),
+        ),
+      );
+      return null;
+    }
   }
 }

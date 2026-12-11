@@ -231,4 +231,26 @@ void main() {
       await tester.runAsync(db.close);
     },
   );
+
+  test('AiConfigState.fromJson migrates retired Groq model IDs and preserves custom ones', () {
+    final migrated = AiConfigState.fromJson({
+      'activeProvider': 'groq',
+      'models': {
+        'groq': 'llama-3.3-70b-versatile',
+        'anthropic': 'claude-haiku-4-5-20251001',
+      },
+      'nativeTools': {'groq': true},
+    });
+    expect(migrated.modelFor(LlmProviderId.groq), 'openai/gpt-oss-120b');
+    expect(
+      migrated.modelFor(LlmProviderId.anthropic),
+      'claude-haiku-4-5-20251001',
+    );
+
+    final custom = AiConfigState.fromJson({
+      'activeProvider': 'groq',
+      'models': {'groq': 'custom/my-groq-model'},
+    });
+    expect(custom.modelFor(LlmProviderId.groq), 'custom/my-groq-model');
+  });
 }

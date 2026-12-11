@@ -161,6 +161,16 @@ class MemoryEntries extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Tombstones recording local deletions so offline deletes propagate to Supabase.
+class SyncTombstones extends Table {
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  DateTimeColumn get deletedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {entityType, entityId};
+}
+
 @DriftDatabase(
   tables: [
     AppSettings,
@@ -175,6 +185,7 @@ class MemoryEntries extends Table {
     AdvisorThreads,
     Adventures,
     MemoryEntries,
+    SyncTombstones,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -184,7 +195,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -215,6 +226,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 7) {
         await m.createTable(memoryEntries);
       }
+      if (from < 8) {
+        await m.createTable(syncTombstones);
+      }
     },
   );
 
@@ -238,5 +252,35 @@ class AppDatabase extends _$AppDatabase {
     await into(appSettings).insertOnConflictUpdate(
       AppSettingsCompanion.insert(key: key, value: value),
     );
+  }
+
+  Future<void> recordTombstone(
+    String entityType,
+    String entityId, {
+    DateTime? deletedAt,
+  }) async {
+    await into(syncTombstones).insertOnConflictUpdate(
+      SyncTombstonesCompanion.insert(
+        entityType: entityType,
+        entityId: entityId,
+        deletedAt: deletedAt ?? DateTime.now().toUtc(),
+      ),
+    );
+  }
+
+  Future<List<SyncTombstone>> getTombstones([String? entityType]) {
+    if (entityType == null) {
+      return select(syncTombstones).get();
+    }
+    return (select(
+      syncTombstones,
+    )..where((t) => t.entityType.equals(entityType))).get();
+  }
+
+  Future<void> clearTombstone(String entityType, String entityId) async {
+    await (delete(syncTombstones)..where(
+          (t) => t.entityType.equals(entityType) & t.entityId.equals(entityId),
+        ))
+        .go();
   }
 }

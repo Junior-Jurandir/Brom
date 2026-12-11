@@ -155,6 +155,10 @@ class ContentRepository {
       });
     }
 
+    await _ensureMyContentPack();
+  }
+
+  Future<void> _ensureMyContentPack() async {
     final existingMine = await (_db.select(
       _db.contentPacks,
     )..where((p) => p.id.equals(myContentPackId))).getSingleOrNull();
@@ -330,9 +334,16 @@ class ContentRepository {
     return encoded;
   }
 
-  Future<void> setPackEnabled(String packId, bool enabled) async {
+  Future<void> setPackEnabled(
+    String packId,
+    bool enabled, {
+    bool markUpdated = true,
+  }) async {
     await (_db.update(_db.contentPacks)..where((p) => p.id.equals(packId)))
         .write(ContentPacksCompanion(enabled: Value(enabled)));
+    if (markUpdated) {
+      await _markPackUpdated(packId);
+    }
   }
 
   Future<PackImportOutcome> importPackJson(
@@ -387,6 +398,8 @@ class ContentRepository {
       });
     });
 
+    await _db.clearTombstone('user_content_packs', manifest.id);
+    await _markPackUpdated(manifest.id);
     await _markLocalChange();
 
     return PackImportOutcome.success(
@@ -396,7 +409,10 @@ class ContentRepository {
     );
   }
 
-  Future<void> deleteImportedPack(String packId) async {
+  Future<void> deleteImportedPack(
+    String packId, {
+    bool recordTombstone = true,
+  }) async {
     if (packId == srdPackId || packId == myContentPackId) {
       throw ArgumentError('Cannot delete built-in or My Content pack.');
     }
@@ -408,6 +424,87 @@ class ContentRepository {
         _db.contentPacks,
       )..where((p) => p.id.equals(packId))).go();
     });
+    if (recordTombstone) {
+      await _db.recordTombstone('user_content_packs', packId);
+      await _markLocalChange();
+    }
+  }
+
+  Future<ContentPackDocument?> getPackDocument(String packId) async {
+    final pack = await (_db.select(
+      _db.contentPacks,
+    )..where((p) => p.id.equals(packId))).getSingleOrNull();
+    if (pack == null) return null;
+    final manifest = ContentPackManifest.fromJson(
+      Map<String, dynamic>.from(
+        jsonDecode(pack.manifestJson) as Map<String, Object?>,
+      ),
+    );
+    final spells = await getPackSpells(packId);
+    final items = await getPackItems(packId);
+    return ContentPackDocument(
+      manifest: manifest,
+      spells: spells,
+      items: items,
+    );
+  }
+
+  Future<String?> exportPackDocumentJson(String packId) async {
+    final doc = await getPackDocument(packId);
+    return doc == null ? null : jsonEncode(doc.toJson());
+  }
+
+  Future<void> replaceMyContentFromSync({
+    required ContentPackDocument doc,
+    required bool enabled,
+    required DateTime updatedAt,
+  }) async {
+    await _ensureMyContentPack();
+    await _db.transaction(() async {
+      await (_db.delete(
+        _db.contentEntries,
+      )..where((e) => e.packId.equals(myContentPackId))).go();
+      await (_db.update(_db.contentPacks)
+            ..where((p) => p.id.equals(myContentPackId)))
+          .write(ContentPacksCompanion(enabled: Value(enabled)));
+      await _db.batch((batch) {
+        batch.insertAll(_db.contentEntries, [
+          for (final s in doc.spells)
+            _spellToCompanion(
+              s.copyWith(source: myContentPackId, isCustom: true),
+            ),
+          for (final i in doc.items)
+            _itemToCompanion(
+              i.copyWith(source: myContentPackId, isCustom: true),
+            ),
+        ], mode: InsertMode.insertOrReplace);
+      });
+    });
+    await _db.clearTombstone('user_content_packs', myContentPackId);
+    await setPackUpdatedAt(myContentPackId, updatedAt);
+  }
+
+  Future<DateTime?> getPackUpdatedAt(String packId) async {
+    final raw = await _db.getSetting(_packUpdatedSettingKey(packId));
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  Future<void> setPackUpdatedAt(String packId, DateTime updatedAt) {
+    return _db.setSetting(
+      _packUpdatedSettingKey(packId),
+      updatedAt.toUtc().toIso8601String(),
+    );
+  }
+
+  Future<DateTime> ensurePackUpdatedAt(String packId) async {
+    final existing = await getPackUpdatedAt(packId);
+    if (existing != null) return existing;
+    final pack = await (_db.select(
+      _db.contentPacks,
+    )..where((p) => p.id.equals(packId))).getSingleOrNull();
+    final fallback = (pack?.importedAt ?? DateTime.now()).toUtc();
+    await setPackUpdatedAt(packId, fallback);
+    return fallback;
   }
 
   Stream<ContentIndex> watchActiveContentIndex() {
@@ -549,6 +646,7 @@ class ContentRepository {
     await _db
         .into(_db.contentEntries)
         .insertOnConflictUpdate(_spellToCompanion(saved));
+    await _markPackUpdated(myContentPackId);
     await _markLocalChange();
     return saved;
   }
@@ -573,6 +671,8 @@ class ContentRepository {
     await (_db.delete(
       _db.contentEntries,
     )..where((e) => e.id.equals(id) & e.packId.equals(myContentPackId))).go();
+    await _markPackUpdated(myContentPackId);
+    await _markLocalChange();
   }
 
   Future<ItemEntry> saveCustomItem(ItemEntry item) async {
@@ -592,6 +692,7 @@ class ContentRepository {
     await _db
         .into(_db.contentEntries)
         .insertOnConflictUpdate(_itemToCompanion(saved));
+    await _markPackUpdated(myContentPackId);
     await _markLocalChange();
     return saved;
   }
@@ -616,6 +717,8 @@ class ContentRepository {
     await (_db.delete(
       _db.contentEntries,
     )..where((e) => e.id.equals(id) & e.packId.equals(myContentPackId))).go();
+    await _markPackUpdated(myContentPackId);
+    await _markLocalChange();
   }
 
   Stream<Set<String>> watchFavoriteIds() {
@@ -633,6 +736,8 @@ class ContentRepository {
       await (_db.delete(
         _db.favorites,
       )..where((f) => f.entryId.equals(entryId))).go();
+      await _db.recordTombstone('user_favorites', entryId);
+      await _markLocalChange();
       return false;
     }
     await _db
@@ -643,7 +748,36 @@ class ContentRepository {
             createdAt: DateTime.now(),
           ),
         );
+    await _db.clearTombstone('user_favorites', entryId);
+    await _markLocalChange();
     return true;
+  }
+
+  Future<List<Favorite>> getFavoritesWithTimestamps() {
+    return _db.select(_db.favorites).get();
+  }
+
+  Future<void> upsertFavoriteForSync(String entryId, DateTime createdAt) async {
+    await _db
+        .into(_db.favorites)
+        .insert(
+          FavoritesCompanion.insert(entryId: entryId, createdAt: createdAt),
+          mode: InsertMode.insertOrIgnore,
+        );
+    await _db.clearTombstone('user_favorites', entryId);
+  }
+
+  Future<void> deleteFavoriteForSync(String entryId) async {
+    await (_db.delete(
+      _db.favorites,
+    )..where((f) => f.entryId.equals(entryId))).go();
+  }
+
+  static String _packUpdatedSettingKey(String packId) =>
+      'content_pack_updated_at:$packId';
+
+  Future<void> _markPackUpdated(String packId) {
+    return setPackUpdatedAt(packId, DateTime.now().toUtc());
   }
 
   Future<void> _markLocalChange() {

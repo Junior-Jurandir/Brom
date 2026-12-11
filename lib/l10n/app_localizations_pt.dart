@@ -97,17 +97,24 @@ class AppLocalizationsPt extends AppLocalizations {
       'Livros protegidos não vêm no app, mas você pode importar pacotes próprios ou da sua mesa (.brompack.json) e criar magias/itens personalizados.';
 
   @override
-  String get onboardingBackupTitle => 'Tudo salvo no seu dispositivo';
+  String get onboardingBackupTitle => 'Offline-first com nuvem opcional';
 
   @override
   String get onboardingBackupBody =>
-      'Não há servidor ou conta. Especialmente no navegador, lembre-se de exportar backups periodicamente para não perder suas fichas.';
+      'Jogue como convidado no dispositivo ou entre com sua conta para sincronizar fichas, campanhas e memórias no Supabase. Você também pode exportar backups manuais quando quiser.';
 
   @override
   String get onboardingImportOptional => 'Importar pacote (.brompack.json)';
 
   @override
-  String get onboardingStart => 'Começar aventura';
+  String get onboardingContinueAsGuest => 'Continuar como convidado';
+
+  @override
+  String get onboardingGuestHint =>
+      'Seus dados ficam salvos offline neste dispositivo. Você pode entrar ou criar uma conta depois em Configurações.';
+
+  @override
+  String get onboardingOrDivider => 'ou';
 
   @override
   String get homeGreetingTitle => 'Bem-vindo à lareira, viajante';
@@ -2107,4 +2114,111 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get aboutTranslationBody =>
       'Traduções baseadas no módulo decito/dnd5e-pt-br (decito, java3040, MagelaCE), usadas com permissão.';
+
+  @override
+  String get settingsAccountTile => 'Conta e sincronização (Supabase)';
+
+  @override
+  String get settingsAccountSignedOutSubtitle =>
+      'Modo convidado/offline · dados apenas neste dispositivo';
+
+  @override
+  String settingsAccountSignedInSubtitle(String email) {
+    return 'Conectado como $email';
+  }
+
+  @override
+  String get homeAccountTooltip => 'Conta e sincronização na nuvem';
+
+  @override
+  String get accountTitle => 'Conta e Sincronização';
+
+  @override
+  String get accountSignInTab => 'Entrar';
+
+  @override
+  String get accountSignUpTab => 'Criar conta';
+
+  @override
+  String get accountEmailLabel => 'E-mail';
+
+  @override
+  String get accountPasswordLabel => 'Senha';
+
+  @override
+  String get accountPasswordHint => 'Mínimo de 6 caracteres';
+
+  @override
+  String get accountSignInAction => 'Entrar e sincronizar';
+
+  @override
+  String get accountSignUpAction => 'Criar conta';
+
+  @override
+  String get accountSignOutAction => 'Sair da conta';
+
+  @override
+  String get accountContinueOfflineAction => 'Continuar offline';
+
+  @override
+  String get accountGuestCardTitle => 'Modo offline ativo';
+
+  @override
+  String get accountGuestCardBody =>
+      'Suas fichas, campanhas e memórias continuam salvas localmente. Entre com e-mail e senha para sincronizar com o Postgres na nuvem com isolamento por usuário (RLS).';
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'Conectado como $email';
+  }
+
+  @override
+  String get accountConfirmEmailInfo =>
+      'Conta criada! Confira seu e-mail para confirmar o cadastro antes de entrar.';
+
+  @override
+  String get accountSyncSectionTitle => 'Sincronização bidirecional';
+
+  @override
+  String get accountSyncNowAction => 'Sincronizar agora';
+
+  @override
+  String get accountSyncingLabel => 'Sincronizando dados...';
+
+  @override
+  String get accountLastSyncNever => 'Última sincronização: nunca realizada';
+
+  @override
+  String accountLastSyncAt(String date) {
+    return 'Última sincronização: $date';
+  }
+
+  @override
+  String accountSyncSuccessReport(int pushed, int pulled, int deleted) {
+    return 'Sincronizado: $pushed enviado(s), $pulled recebido(s), $deleted removido(s).';
+  }
+
+  @override
+  String get accountSyncUpToDate =>
+      'Tudo em dia entre este dispositivo e a nuvem.';
+
+  @override
+  String accountSyncError(String error) {
+    return 'Falha ao sincronizar: $error';
+  }
+
+  @override
+  String get accountSecurityNote =>
+      'Isolamento e privacidade: o acesso no Supabase é protegido por políticas RLS por usuário autenticado. Suas chaves de API de IA (BYOK) permanecem exclusivamente no dispositivo (nunca sobem para a nuvem).';
+
+  @override
+  String get accountValidationEmailRequired => 'Informe um e-mail válido.';
+
+  @override
+  String get accountValidationPasswordShort =>
+      'A senha deve ter pelo menos 6 caracteres.';
+
+  @override
+  String get accountOfflineUnavailable =>
+      'Sincronização em nuvem indisponível neste ambiente offline.';
 }

@@ -20,6 +20,7 @@ Este diretório registra as decisões técnicas e de produto importantes do proj
 | [0006](0006-exportacao-pdf-layout-proprio.md) | Exportação de ficha em PDF com layout próprio de 3 páginas | Aceita | 2026-12-05 |
 | [0007](0007-spikes-m0-web-cors-drift-pdf.md) | Resultados dos spikes do M0 (Web CORS, Secure Storage, Drift WASM e PDF) | Aceita | 2026-12-06 |
 | [0008](0008-brom-conselheiro-e-contexto-srd-campanha.md) | Brom Conselheiro com contexto de SRD, Ficha e Campanha (M6A / M6B) | Aceita | 2026-12-06 |
+| [0009](0009-supabase-postgres-auth-rls.md) | Persistência em nuvem opcional com Supabase Postgres, Auth e RLS | Aceita | 2026-12-07 |
 
 ---
 

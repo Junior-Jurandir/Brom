@@ -60,7 +60,9 @@ class AnthropicProvider implements LlmProvider {
 
       if (response.statusCode != 200) {
         final body = await response.stream.bytesToString();
-        yield LlmStreamError(_mapHttpError(response.statusCode, body));
+        yield LlmStreamError(
+          _mapHttpError(response.statusCode, body, apiKey: request.apiKey),
+        );
         return;
       }
 
@@ -186,7 +188,7 @@ class AnthropicProvider implements LlmProvider {
       }
       final body = await response.stream.bytesToString();
       if (response.statusCode != 200) {
-        throw _mapHttpError(response.statusCode, body);
+        throw _mapHttpError(response.statusCode, body, apiKey: request.apiKey);
       }
 
       final decoded = jsonDecode(body) as Map<String, Object?>;
@@ -354,7 +356,7 @@ class AnthropicProvider implements LlmProvider {
     };
   }
 
-  LlmFailure _mapHttpError(int status, String body) {
+  LlmFailure _mapHttpError(int status, String body, {String? apiKey}) {
     if (status == 401 || status == 403) {
       return const LlmFailure(
         LlmFailureKind.invalidKey,
@@ -375,9 +377,20 @@ class AnthropicProvider implements LlmProvider {
         'A conversa excedeu a janela de contexto do modelo.',
       );
     }
+    final detail = extractProviderErrorDetail(body, secretToRedact: apiKey);
+    if (status == 404) {
+      return LlmFailure(
+        LlmFailureKind.providerUnavailable,
+        detail != null
+            ? 'Modelo ou endpoint não encontrado na Anthropic (HTTP 404): $detail'
+            : 'Modelo ou endpoint não encontrado na Anthropic (HTTP 404). Verifique o ID do modelo nas Configurações.',
+      );
+    }
     return LlmFailure(
       LlmFailureKind.providerUnavailable,
-      'Erro da Anthropic (HTTP $status).',
+      detail != null
+          ? 'Erro da Anthropic (HTTP $status): $detail'
+          : 'Erro da Anthropic (HTTP $status).',
     );
   }
 

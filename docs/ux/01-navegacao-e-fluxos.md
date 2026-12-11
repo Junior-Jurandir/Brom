@@ -55,8 +55,10 @@ flowchart TD
 
 ```
 /                              → Início
+/onboarding                    → Boas-vindas (Entrar / Criar conta ou Continuar como convidado)
 /sources                       → Fontes de conteúdo
 /settings                      → Configurações
+/settings/account              → Conta e sincronização (Supabase)
 /settings/ai                   → Chaves e modelos de IA
 /settings/backup               → Backup
 /about                         → Sobre
@@ -88,12 +90,12 @@ Rotas com IDs devem funcionar como *deep links* na Web (atualizar a página não
 
 ```mermaid
 flowchart LR
-    A[Abrir app] --> B{Primeiro uso?}
+    A[Abrir app] --> B{Primeiro uso sem sessão?}
     B -- Sim --> C[Boas-vindas do Brom]
-    C --> D[Explica SRD 5.1 e pacotes]
-    D --> E[Seleciona fontes / importa pacote opcional]
-    E --> F[Lembrete: faça backups]
-    F --> G[Início]
+    C --> D{Entrar / Criar conta ou Convidado?}
+    D -- Entrar / Criar conta --> E[Autentica no Supabase e sincroniza] --> G[Início]
+    D -- Continuar como convidado --> F[Dados locais offline-first] --> G
+    C -. Opcional .-> P[Importa pacote .brompack.json]
     B -- Não --> G
 ```
 

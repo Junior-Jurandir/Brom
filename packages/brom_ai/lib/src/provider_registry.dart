@@ -21,3 +21,17 @@ LlmProvider createLlmProvider(LlmProviderId id, {http.Client? client}) {
 /// Curated recommended models for [id] surfaced in Settings.
 List<RecommendedModel> recommendedModelsFor(LlmProviderId id) =>
     createLlmProvider(id).recommendedModels;
+
+const Map<LlmProviderId, Map<String, String>> _retiredModelReplacements = {
+  LlmProviderId.groq: {
+    'llama-3.3-70b-versatile': 'openai/gpt-oss-120b',
+    'llama-3.1-8b-instant': 'openai/gpt-oss-20b',
+    'qwen/qwen3-32b': 'qwen/qwen3.8-27b',
+  },
+};
+
+/// Migrates known retired default model IDs for [id] to their active replacements.
+String migrateRetiredModelId(LlmProviderId id, String modelId) {
+  final trimmed = modelId.trim();
+  return _retiredModelReplacements[id]?[trimmed] ?? trimmed;
+}

@@ -34,8 +34,8 @@ Documentação completa: [README.md](README.md) → `docs/`.
 2. **Motor de regras é Dart puro.** `packages/dnd_rules` não importa Flutter, não faz I/O e é 100% determinístico (RNG injetável). Toda regra nova vem com teste unitário citando a seção do SRD.
 3. **Valores derivados não são persistidos.** Persistimos *escolhas* (raça, classes, atributos base, opções) e *estado* (PV atuais, espaços gastos, inventário). CA, modificadores, bônus etc. são sempre recalculados pelo motor.
 4. **A IA narra; o app decide.** O Brom nunca inventa resultados de dados nem altera a ficha diretamente. Toda rolagem, dano, cura, gasto de recurso ou item passa por uma *tool* determinística executada pelo app.
-5. **Chaves de API são sagradas.** Armazene somente via `flutter_secure_storage`. Nunca logue, nunca envie a terceiros além do provedor escolhido, nunca comite chaves (nem de teste).
-6. **Offline-first.** Nenhuma funcionalidade pode depender de servidor próprio. Rede só é usada para chamadas ao provedor de IA.
+5. **Chaves de API são sagradas.** Armazene chaves de provedores de IA (BYOK) somente via `flutter_secure_storage`, nunca em `AppSettings` nem no Supabase. Nunca logue, nunca envie a terceiros além do provedor escolhido, nunca comite chaves secretas (inclusive `SUPABASE_SECRET_KEY`).
+6. **Offline-first com sync opcional em nuvem.** Nenhuma funcionalidade de jogo pode exigir servidor próprio ou login obrigatório; o app funciona 100% offline no Drift e sincroniza bidirecionalmente com Supabase Postgres (Auth + RLS estrita) quando o usuário optar por entrar. Rede só é usada para chamadas ao provedor de IA (BYOK) e sync opcional com Supabase.
 7. **Android e Web sempre.** Código compartilhado não pode usar `dart:io` diretamente; use abstrações com *conditional imports*. Teste nas duas plataformas antes de concluir uma feature.
 8. **Schemas versionados.** Mudou o formato de personagem, pacote ou aventura? Incremente `schemaVersion`, escreva a migração e o teste, e atualize o documento técnico correspondente.
 9. **Glossário manda.** Textos de UI e prompts em pt-BR usam os termos de `docs/glossario.md` (ex.: *Salvaguarda*, *Círculo* de magia, dano *Ígneo*).
@@ -50,7 +50,7 @@ Documentação completa: [README.md](README.md) → `docs/`.
 
 ## 5. Stack (resumo, detalhes em `docs/tecnico/01-arquitetura.md`)
 
-Flutter 3.50.2 (stable) · Dart 3.14.2 · `material_ui` (`package:material_ui/material_ui.dart` — `package:flutter/material.dart` foi deprecado nesta versão) · Riverpod (com codegen) · go_router · freezed + json_serializable · Drift (SQLite; WASM na Web) · flutter_secure_storage · pdf + printing · share_plus · file_picker · http (com streaming SSE).
+Flutter 3.50.2 (stable) · Dart 3.14.2 · `material_ui` (`package:material_ui/material_ui.dart` — `package:flutter/material.dart` foi deprecado nesta versão) · Riverpod (com codegen) · go_router · freezed + json_serializable · Drift (SQLite; WASM na Web) · Supabase (`supabase_flutter`: Postgres + Auth + RLS) · flutter_secure_storage · pdf + printing · share_plus · file_picker · http (com streaming SSE).
 
 Novas dependências exigem justificativa no PR e verificação de suporte a **Android e Web**.
 
@@ -92,5 +92,5 @@ Uma tarefa só está pronta quando:
 - ❌ Usar dados `*24.json` (regras 2024) da pasta de tradução.
 - ❌ Colocar lógica de regra em widgets ou controllers. Ela vai para `packages/dnd_rules`.
 - ❌ Fazer o LLM calcular CA, bônus, dano ou resultado de dado.
-- ❌ Adicionar backend, analytics ou telemetria.
+- ❌ Adicionar backend próprio customizado, analytics ou telemetria, ou expor `SUPABASE_SECRET_KEY` no cliente.
 - ❌ Hardcodar tabelas de classe no código quando elas existem nos dados de conteúdo (o motor lê progressões dos pacotes).

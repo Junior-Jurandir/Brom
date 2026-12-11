@@ -226,3 +226,15 @@ Documento `CharacterDocument` (é exatamente o que vai no JSON exportado; ver [e
 | `adventure_turns` | id, adventureId, idx, role, contentJson |
 | `memory_entries` | id, scopeId, kind, title, body, keywords, sessionIndex |
 | `settings` | key, valueJson (exceto chaves de API, que ficam no secure storage) |
+| `sync_tombstones` *(v8)* | entityType, entityId, deletedAt (marcação local para propagação de exclusões na nuvem) |
+
+## 8. Espelho em nuvem no Supabase Postgres (`supabase/migrations/`)
+
+Quando conectado ao Supabase Auth (`supabase_flutter`), os registros do usuário são sincronizados bidirecionalmente (*last-write-wins* por `updated_at`, com `deleted_at` para exclusões) em tabelas escopadas por `user_id` (`auth.uid()`) e protegidas por **RLS estrita (`TO authenticated`, `(select auth.uid()) = user_id`)** com acesso `anon` revogado:
+
+- `profiles` (`id = auth.uid()`, `preferences` sem chaves de API)
+- `user_content_packs`, `user_favorites`
+- `characters`, `campaigns`, `session_logs`, `campaign_notes`
+- `advisor_threads`, `adventures`, `memory_entries`
+
+Chaves BYOK de IA (`SecureKeyStore`) nunca são persistidas nem enviadas ao Supabase.

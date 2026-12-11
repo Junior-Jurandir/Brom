@@ -13,7 +13,7 @@
 | **Campanhas** | Registro das campanhas, personagens vinculados, diário de sessões, PNJs e missões. |
 | **Brom (Mestre IA)** | Mestre de RPG com IA para one-shots solo e, futuramente, campanhas inteiras. Cada jogador usa sua própria chave de API (Groq, Hugging Face ou Anthropic). |
 
-O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; só as chamadas para a IA saem do aparelho, direto para o provedor escolhido pelo jogador.
+O app é **offline-first com sincronização opcional em nuvem (Supabase Postgres + Auth + RLS)**: todos os dados ficam salvos localmente no dispositivo (Drift SQLite/WASM) e, quando o jogador entra com sua conta, são sincronizados entre dispositivos mantendo suas **chaves BYOK de IA exclusivamente locais** (`flutter_secure_storage`).
 
 ---
 
@@ -37,7 +37,7 @@ O app é **offline-first e sem servidor**: todos os dados ficam no dispositivo; 
 
 ## 🚦 Status
 
-**Fase atual:** M7 (Brom Campanhas) concluído — marcos planejados M0–M7 entregues. Ver [Roadmap](docs/produto/04-roadmap.md).
+**Fase atual:** M7 (Brom Campanhas) + sincronização opcional em nuvem via **Supabase (Postgres + Auth + RLS)** implementados — marcos planejados M0–M7 entregues. Ver [Roadmap](docs/produto/04-roadmap.md) e [ADR 0009](docs/adr/0009-supabase-postgres-auth-rls.md).
 
 ## ⚖️ Licença e atribuição
 

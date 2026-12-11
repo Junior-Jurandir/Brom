@@ -17,6 +17,7 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(themeModeControllerProvider).value ?? ThemeMode.system;
     final currentUnits =
         ref.watch(unitSystemControllerProvider).value ?? UnitSystem.metric;
+    final cloudUser = ref.watch(cloudUserProvider).value;
     final lastBackupAt = ref.watch(lastBackupAtProvider).value;
     final backupStatusText = lastBackupAt == null
         ? l10n.settingsBackupNever
@@ -29,6 +30,24 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Card(
+            child: ListTile(
+              leading: Icon(
+                cloudUser == null
+                    ? Icons.cloud_off_outlined
+                    : Icons.cloud_done_outlined,
+              ),
+              title: Text(l10n.settingsAccountTile),
+              subtitle: Text(
+                cloudUser == null
+                    ? l10n.settingsAccountSignedOutSubtitle
+                    : l10n.settingsAccountSignedInSubtitle(cloudUser.email),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/settings/account'),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             l10n.settingsThemeSection,
             style: Theme.of(context).textTheme.titleMedium,

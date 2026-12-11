@@ -61,6 +61,7 @@ class MemoryRepository {
             updatedAt: entry.updatedAt,
           ),
         );
+    await _db.clearTombstone('memory_entries', entry.id);
   }
 
   /// Inserts or updates [incoming] entries without overwriting user-edited facts (`RF-BRM-022`).
@@ -96,11 +97,23 @@ class MemoryRepository {
     }
   }
 
-  Future<void> delete(String id) async {
+  Future<void> delete(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.memoryEntries)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('memory_entries', id);
+    }
   }
 
-  Future<void> deleteByScope(String scopeId) async {
+  Future<void> deleteByScope(
+    String scopeId, {
+    bool recordTombstone = true,
+  }) async {
+    if (recordTombstone) {
+      final rows = await getByScope(scopeId);
+      for (final row in rows) {
+        await _db.recordTombstone('memory_entries', row.id);
+      }
+    }
     await (_db.delete(
       _db.memoryEntries,
     )..where((t) => t.scopeId.equals(scopeId))).go();

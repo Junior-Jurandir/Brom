@@ -22,18 +22,18 @@ class OpenAiCompatibleProvider implements LlmProvider {
   List<RecommendedModel> get recommendedModels => switch (id) {
     LlmProviderId.groq => const [
       RecommendedModel(
-        id: 'llama-3.3-70b-versatile',
-        label: 'Llama 3.3 70B Versatile (Groq)',
+        id: 'openai/gpt-oss-120b',
+        label: 'GPT-OSS 120B (Groq)',
         supportsNativeTools: true,
       ),
       RecommendedModel(
-        id: 'llama-3.1-8b-instant',
-        label: 'Llama 3.1 8B Instant (Groq)',
+        id: 'openai/gpt-oss-20b',
+        label: 'GPT-OSS 20B Rápido (Groq)',
         supportsNativeTools: true,
       ),
       RecommendedModel(
-        id: 'qwen/qwen3-32b',
-        label: 'Qwen 3 32B (Groq)',
+        id: 'qwen/qwen3.8-27b',
+        label: 'Qwen 3.8 27B (Groq)',
         supportsNativeTools: true,
       ),
     ],
@@ -86,7 +86,9 @@ class OpenAiCompatibleProvider implements LlmProvider {
 
       if (response.statusCode != 200) {
         final body = await response.stream.bytesToString();
-        yield LlmStreamError(_mapHttpError(response.statusCode, body));
+        yield LlmStreamError(
+          _mapHttpError(response.statusCode, body, apiKey: request.apiKey),
+        );
         return;
       }
 
@@ -204,7 +206,7 @@ class OpenAiCompatibleProvider implements LlmProvider {
       }
       final body = await response.stream.bytesToString();
       if (response.statusCode != 200) {
-        throw _mapHttpError(response.statusCode, body);
+        throw _mapHttpError(response.statusCode, body, apiKey: request.apiKey);
       }
 
       final decoded = jsonDecode(body) as Map<String, Object?>;
@@ -262,7 +264,7 @@ class OpenAiCompatibleProvider implements LlmProvider {
             LlmMessage(role: LlmRole.user, content: 'Responda apenas: OK'),
           ],
           temperature: 0,
-          maxOutputTokens: 16,
+          maxOutputTokens: 64,
         ),
       );
       return ConnectionCheck(
@@ -374,7 +376,7 @@ class OpenAiCompatibleProvider implements LlmProvider {
     return calls;
   }
 
-  LlmFailure _mapHttpError(int status, String body) {
+  LlmFailure _mapHttpError(int status, String body, {String? apiKey}) {
     if (status == 401 || status == 403) {
       return const LlmFailure(
         LlmFailureKind.invalidKey,
@@ -397,9 +399,20 @@ class OpenAiCompatibleProvider implements LlmProvider {
         'A conversa excedeu a janela de contexto do modelo.',
       );
     }
+    final detail = extractProviderErrorDetail(body, secretToRedact: apiKey);
+    if (status == 404) {
+      return LlmFailure(
+        LlmFailureKind.providerUnavailable,
+        detail != null
+            ? 'Modelo ou endpoint não encontrado em ${id.displayName} (HTTP 404): $detail'
+            : 'Modelo ou endpoint não encontrado em ${id.displayName} (HTTP 404). Verifique o ID do modelo nas Configurações.',
+      );
+    }
     return LlmFailure(
       LlmFailureKind.providerUnavailable,
-      'Erro do provedor ${id.displayName} (HTTP $status).',
+      detail != null
+          ? 'Erro do provedor ${id.displayName} (HTTP $status): $detail'
+          : 'Erro do provedor ${id.displayName} (HTTP $status).',
     );
   }
 

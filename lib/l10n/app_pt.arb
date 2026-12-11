@@ -32,10 +32,12 @@
   "onboardingSrdBody": "O Brom traz o System Reference Document 5.1 (D&D 5e 2014) em português sob licença CC-BY-4.0, com 319 magias e centenas de itens.",
   "onboardingPacksTitle": "Conteúdo adicional e homebrew",
   "onboardingPacksBody": "Livros protegidos não vêm no app, mas você pode importar pacotes próprios ou da sua mesa (.brompack.json) e criar magias/itens personalizados.",
-  "onboardingBackupTitle": "Tudo salvo no seu dispositivo",
-  "onboardingBackupBody": "Não há servidor ou conta. Especialmente no navegador, lembre-se de exportar backups periodicamente para não perder suas fichas.",
+  "onboardingBackupTitle": "Offline-first com nuvem opcional",
+  "onboardingBackupBody": "Jogue como convidado no dispositivo ou entre com sua conta para sincronizar fichas, campanhas e memórias no Supabase. Você também pode exportar backups manuais quando quiser.",
   "onboardingImportOptional": "Importar pacote (.brompack.json)",
-  "onboardingStart": "Começar aventura",
+  "onboardingContinueAsGuest": "Continuar como convidado",
+  "onboardingGuestHint": "Seus dados ficam salvos offline neste dispositivo. Você pode entrar ou criar uma conta depois em Configurações.",
+  "onboardingOrDivider": "ou",
 
   "homeGreetingTitle": "Bem-vindo à lareira, viajante",
   "homeGreetingBody": "Consulte o compêndio em português, gerencie suas fontes de conteúdo e prepare seus heróis.",
@@ -1070,5 +1072,63 @@
   "aboutSrdLicenseTitle": "Licença SRD 5.1 (CC-BY-4.0)",
   "aboutSrdLicenseBody": "Este aplicativo utiliza material do System Reference Document 5.1 (\"SRD 5.1\") da Wizards of the Coast LLC, licenciado sob Creative Commons Attribution 4.0 International (CC-BY-4.0).",
   "aboutTranslationTitle": "Tradução pt-BR",
-  "aboutTranslationBody": "Traduções baseadas no módulo decito/dnd5e-pt-br (decito, java3040, MagelaCE), usadas com permissão."
+  "aboutTranslationBody": "Traduções baseadas no módulo decito/dnd5e-pt-br (decito, java3040, MagelaCE), usadas com permissão.",
+
+  "settingsAccountTile": "Conta e sincronização (Supabase)",
+  "settingsAccountSignedOutSubtitle": "Modo convidado/offline · dados apenas neste dispositivo",
+  "settingsAccountSignedInSubtitle": "Conectado como {email}",
+  "@settingsAccountSignedInSubtitle": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "homeAccountTooltip": "Conta e sincronização na nuvem",
+  "accountTitle": "Conta e Sincronização",
+  "accountSignInTab": "Entrar",
+  "accountSignUpTab": "Criar conta",
+  "accountEmailLabel": "E-mail",
+  "accountPasswordLabel": "Senha",
+  "accountPasswordHint": "Mínimo de 6 caracteres",
+  "accountSignInAction": "Entrar e sincronizar",
+  "accountSignUpAction": "Criar conta",
+  "accountSignOutAction": "Sair da conta",
+  "accountContinueOfflineAction": "Continuar offline",
+  "accountGuestCardTitle": "Modo offline ativo",
+  "accountGuestCardBody": "Suas fichas, campanhas e memórias continuam salvas localmente. Entre com e-mail e senha para sincronizar com o Postgres na nuvem com isolamento por usuário (RLS).",
+  "accountSignedInAs": "Conectado como {email}",
+  "@accountSignedInAs": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "accountConfirmEmailInfo": "Conta criada! Confira seu e-mail para confirmar o cadastro antes de entrar.",
+  "accountSyncSectionTitle": "Sincronização bidirecional",
+  "accountSyncNowAction": "Sincronizar agora",
+  "accountSyncingLabel": "Sincronizando dados...",
+  "accountLastSyncNever": "Última sincronização: nunca realizada",
+  "accountLastSyncAt": "Última sincronização: {date}",
+  "@accountLastSyncAt": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "accountSyncSuccessReport": "Sincronizado: {pushed} enviado(s), {pulled} recebido(s), {deleted} removido(s).",
+  "@accountSyncSuccessReport": {
+    "placeholders": {
+      "pushed": { "type": "int" },
+      "pulled": { "type": "int" },
+      "deleted": { "type": "int" }
+    }
+  },
+  "accountSyncUpToDate": "Tudo em dia entre este dispositivo e a nuvem.",
+  "accountSyncError": "Falha ao sincronizar: {error}",
+  "@accountSyncError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "accountSecurityNote": "Isolamento e privacidade: o acesso no Supabase é protegido por políticas RLS por usuário autenticado. Suas chaves de API de IA (BYOK) permanecem exclusivamente no dispositivo (nunca sobem para a nuvem).",
+  "accountValidationEmailRequired": "Informe um e-mail válido.",
+  "accountValidationPasswordShort": "A senha deve ter pelo menos 6 caracteres.",
+  "accountOfflineUnavailable": "Sincronização em nuvem indisponível neste ambiente offline."
 }

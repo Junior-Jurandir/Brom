@@ -116,7 +116,7 @@ void main() {
             .streamTurn(
               const LlmRequest(
                 apiKey: 'gsk-test',
-                model: 'llama-3.3-70b-versatile',
+                model: 'openai/gpt-oss-120b',
                 messages: [LlmMessage(role: LlmRole.user, content: 'Oi')],
                 tools: advisorToolDefinitions,
                 useNativeTools: true,
@@ -204,6 +204,107 @@ void main() {
       expect(done.toolCalls.single.name, 'inspect_character');
       expect(done.toolCalls.single.arguments['section'], 'combat');
     });
+
+    test('recommendedModelsFor Groq lists active production models', () {
+      final ids = recommendedModelsFor(
+        LlmProviderId.groq,
+      ).map((m) => m.id).toList();
+      expect(ids, [
+        'openai/gpt-oss-120b',
+        'openai/gpt-oss-20b',
+        'qwen/qwen3.8-27b',
+      ]);
+    });
+
+    test(
+      'migrateRetiredModelId maps retired Groq IDs and preserves custom IDs',
+      () {
+        expect(
+          migrateRetiredModelId(
+            LlmProviderId.groq,
+            ' llama-3.3-70b-versatile ',
+          ),
+          'openai/gpt-oss-120b',
+        );
+        expect(
+          migrateRetiredModelId(LlmProviderId.groq, 'llama-3.1-8b-instant'),
+          'openai/gpt-oss-20b',
+        );
+        expect(
+          migrateRetiredModelId(LlmProviderId.groq, 'qwen/qwen3-32b'),
+          'qwen/qwen3.8-27b',
+        );
+        expect(
+          migrateRetiredModelId(LlmProviderId.groq, 'openai/gpt-oss-120b'),
+          'openai/gpt-oss-120b',
+        );
+        expect(
+          migrateRetiredModelId(LlmProviderId.groq, 'custom/model-x'),
+          'custom/model-x',
+        );
+      },
+    );
+
+    test(
+      'OpenAiCompatibleProvider maps 404 model_not_found with redacted detail',
+      () async {
+        final client = MockClient.streaming(
+          (_, _) async => http.StreamedResponse(
+            Stream.value(
+              utf8.encode(
+                '{"error":{"message":"The model does not exist for key gsk-secret-999","type":"invalid_request_error","code":"model_not_found"}}',
+              ),
+            ),
+            404,
+          ),
+        );
+        final provider = OpenAiCompatibleProvider(
+          id: LlmProviderId.groq,
+          client: client,
+          retryDelays: const [],
+        );
+
+        final check = await provider.testConnection(
+          'gsk-secret-999',
+          'llama-3.3-70b-versatile',
+        );
+        expect(check.ok, isFalse);
+        expect(check.message, contains('HTTP 404'));
+        expect(check.message, contains('The model does not exist'));
+        expect(check.message, contains('[REDACTED]'));
+        expect(check.message, isNot(contains('gsk-secret-999')));
+      },
+    );
+
+    test(
+      'AnthropicProvider maps 404 not_found_error with redacted detail',
+      () async {
+        final client = MockClient.streaming(
+          (_, _) async => http.StreamedResponse(
+            Stream.value(
+              utf8.encode(
+                '{"type":"error","error":{"type":"not_found_error","message":"model: invalid-id with sk-ant-secret-1"}}',
+              ),
+            ),
+            404,
+          ),
+        );
+        final provider = AnthropicProvider(
+          client: client,
+          retryDelays: const [],
+        );
+
+        final check = await provider.testConnection(
+          'sk-ant-secret-1',
+          'invalid-id',
+        );
+        expect(check.ok, isFalse);
+        expect(check.message, contains('HTTP 404'));
+        expect(check.message, contains('model: invalid-id'));
+        expect(check.message, contains('[REDACTED]'));
+        expect(check.message, isNot(contains('sk-ant-secret-1')));
+      },
+    );
   });
 
   group('DualProtocolParser & Read-only Advisor Tools', () {

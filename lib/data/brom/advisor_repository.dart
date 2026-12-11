@@ -154,6 +154,11 @@ class AdvisorRepository {
     return _decodeRow(row);
   }
 
+  Future<List<AdvisorThreadDocument>> getAllThreads() async {
+    final rows = await _db.select(_db.advisorThreads).get();
+    return rows.map(_decodeRow).whereType<AdvisorThreadDocument>().toList();
+  }
+
   Future<void> save(AdvisorThreadDocument doc) async {
     await _db
         .into(_db.advisorThreads)
@@ -171,10 +176,14 @@ class AdvisorRepository {
             updatedAt: doc.updatedAt,
           ),
         );
+    await _db.clearTombstone('advisor_threads', doc.id);
   }
 
-  Future<void> delete(String id) async {
+  Future<void> delete(String id, {bool recordTombstone = true}) async {
     await (_db.delete(_db.advisorThreads)..where((t) => t.id.equals(id))).go();
+    if (recordTombstone) {
+      await _db.recordTombstone('advisor_threads', id);
+    }
   }
 
   AdvisorThreadDocument? _decodeRow(AdvisorThread? row) {

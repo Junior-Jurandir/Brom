@@ -262,13 +262,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingBackupTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Tudo salvo no seu dispositivo'**
+  /// **'Offline-first com nuvem opcional'**
   String get onboardingBackupTitle;
 
   /// No description provided for @onboardingBackupBody.
   ///
   /// In pt, this message translates to:
-  /// **'Não há servidor ou conta. Especialmente no navegador, lembre-se de exportar backups periodicamente para não perder suas fichas.'**
+  /// **'Jogue como convidado no dispositivo ou entre com sua conta para sincronizar fichas, campanhas e memórias no Supabase. Você também pode exportar backups manuais quando quiser.'**
   String get onboardingBackupBody;
 
   /// No description provided for @onboardingImportOptional.
@@ -277,11 +277,23 @@ abstract class AppLocalizations {
   /// **'Importar pacote (.brompack.json)'**
   String get onboardingImportOptional;
 
-  /// No description provided for @onboardingStart.
+  /// No description provided for @onboardingContinueAsGuest.
   ///
   /// In pt, this message translates to:
-  /// **'Começar aventura'**
-  String get onboardingStart;
+  /// **'Continuar como convidado'**
+  String get onboardingContinueAsGuest;
+
+  /// No description provided for @onboardingGuestHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados ficam salvos offline neste dispositivo. Você pode entrar ou criar uma conta depois em Configurações.'**
+  String get onboardingGuestHint;
+
+  /// No description provided for @onboardingOrDivider.
+  ///
+  /// In pt, this message translates to:
+  /// **'ou'**
+  String get onboardingOrDivider;
 
   /// No description provided for @homeGreetingTitle.
   ///
@@ -3780,6 +3792,186 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Traduções baseadas no módulo decito/dnd5e-pt-br (decito, java3040, MagelaCE), usadas com permissão.'**
   String get aboutTranslationBody;
+
+  /// No description provided for @settingsAccountTile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta e sincronização (Supabase)'**
+  String get settingsAccountTile;
+
+  /// No description provided for @settingsAccountSignedOutSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo convidado/offline · dados apenas neste dispositivo'**
+  String get settingsAccountSignedOutSubtitle;
+
+  /// No description provided for @settingsAccountSignedInSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectado como {email}'**
+  String settingsAccountSignedInSubtitle(String email);
+
+  /// No description provided for @homeAccountTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta e sincronização na nuvem'**
+  String get homeAccountTooltip;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta e Sincronização'**
+  String get accountTitle;
+
+  /// No description provided for @accountSignInTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get accountSignInTab;
+
+  /// No description provided for @accountSignUpTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get accountSignUpTab;
+
+  /// No description provided for @accountEmailLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get accountEmailLabel;
+
+  /// No description provided for @accountPasswordLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get accountPasswordLabel;
+
+  /// No description provided for @accountPasswordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mínimo de 6 caracteres'**
+  String get accountPasswordHint;
+
+  /// No description provided for @accountSignInAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar e sincronizar'**
+  String get accountSignInAction;
+
+  /// No description provided for @accountSignUpAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get accountSignUpAction;
+
+  /// No description provided for @accountSignOutAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da conta'**
+  String get accountSignOutAction;
+
+  /// No description provided for @accountContinueOfflineAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar offline'**
+  String get accountContinueOfflineAction;
+
+  /// No description provided for @accountGuestCardTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Modo offline ativo'**
+  String get accountGuestCardTitle;
+
+  /// No description provided for @accountGuestCardBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas fichas, campanhas e memórias continuam salvas localmente. Entre com e-mail e senha para sincronizar com o Postgres na nuvem com isolamento por usuário (RLS).'**
+  String get accountGuestCardBody;
+
+  /// No description provided for @accountSignedInAs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectado como {email}'**
+  String accountSignedInAs(String email);
+
+  /// No description provided for @accountConfirmEmailInfo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada! Confira seu e-mail para confirmar o cadastro antes de entrar.'**
+  String get accountConfirmEmailInfo;
+
+  /// No description provided for @accountSyncSectionTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização bidirecional'**
+  String get accountSyncSectionTitle;
+
+  /// No description provided for @accountSyncNowAction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar agora'**
+  String get accountSyncNowAction;
+
+  /// No description provided for @accountSyncingLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando dados...'**
+  String get accountSyncingLabel;
+
+  /// No description provided for @accountLastSyncNever.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última sincronização: nunca realizada'**
+  String get accountLastSyncNever;
+
+  /// No description provided for @accountLastSyncAt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última sincronização: {date}'**
+  String accountLastSyncAt(String date);
+
+  /// No description provided for @accountSyncSuccessReport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado: {pushed} enviado(s), {pulled} recebido(s), {deleted} removido(s).'**
+  String accountSyncSuccessReport(int pushed, int pulled, int deleted);
+
+  /// No description provided for @accountSyncUpToDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo em dia entre este dispositivo e a nuvem.'**
+  String get accountSyncUpToDate;
+
+  /// No description provided for @accountSyncError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao sincronizar: {error}'**
+  String accountSyncError(String error);
+
+  /// No description provided for @accountSecurityNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Isolamento e privacidade: o acesso no Supabase é protegido por políticas RLS por usuário autenticado. Suas chaves de API de IA (BYOK) permanecem exclusivamente no dispositivo (nunca sobem para a nuvem).'**
+  String get accountSecurityNote;
+
+  /// No description provided for @accountValidationEmailRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe um e-mail válido.'**
+  String get accountValidationEmailRequired;
+
+  /// No description provided for @accountValidationPasswordShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha deve ter pelo menos 6 caracteres.'**
+  String get accountValidationPasswordShort;
+
+  /// No description provided for @accountOfflineUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização em nuvem indisponível neste ambiente offline.'**
+  String get accountOfflineUnavailable;
 }
 
 class _AppLocalizationsDelegate

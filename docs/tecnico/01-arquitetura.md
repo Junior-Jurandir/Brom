@@ -2,7 +2,7 @@
 
 ## 1. Visão geral
 
-App Flutter **único** (Android + Web), offline-first, sem backend. Lógica de domínio crítica isolada em **pacotes Dart puros**, testáveis sem Flutter e reutilizáveis pelo pipeline de conteúdo e pelo Brom.
+App Flutter **único** (Android + Web), **offline-first** (Drift SQLite/WASM) com sincronização bidirecional opcional na nuvem via **Supabase (Postgres + Auth + RLS)**. Lógica de domínio crítica isolada em **pacotes Dart puros**, testáveis sem Flutter e reutilizáveis pelo pipeline de conteúdo e pelo Brom.
 
 ```mermaid
 flowchart TB
@@ -74,10 +74,12 @@ brom/
 │  │  ├─ result.dart
 │  │  └─ widgets/                    # componentes de design system
 │  ├─ data/
-│  │  ├─ db/                         # Drift: tabelas, DAOs, migrações
+│  │  ├─ db/                         # Drift: tabelas, DAOs, migrações (incl. sync_tombstones)
 │  │  ├─ content/                    # carregamento de pacotes, índice de busca
-│  │  └─ secure/                     # chaves de API
+│  │  ├─ sync/                       # Supabase Auth, backend PostgREST e sync bidirecional LWW
+│  │  └─ secure/                     # chaves de API BYOK (nunca sincronizadas)
 │  ├─ features/
+│  │  ├─ auth/                       # conta Supabase (e-mail/senha) e status de sincronização
 │  │  ├─ home/                       # painel + fontes de conteúdo
 │  │  ├─ sources/
 │  │  ├─ compendium/                 # magias e itens (leitura + personalizados)
